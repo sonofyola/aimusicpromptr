@@ -44,7 +44,7 @@
     "web": {
       "favicon": "./assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png",
       "bundler": "metro",
-      "output": "single",
+      "output": "static",
       "name": "AI Music Prompter",
       "shortName": "AI Prompter",
       "description": "Professional AI music prompt generator for Suno AI, Udio, Riffusion, MusicGen and other AI music tools",
