@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "yarn build",
+  "buildCommand": "expo export -p web",
   "outputDirectory": "dist",
   "rewrites": [
     {

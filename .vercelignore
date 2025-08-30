@@ -111,3 +111,4 @@ _redirects
 
 # Duplicate Vercel configs
 vercel-simple.json
+vercel-simple.json.backup
