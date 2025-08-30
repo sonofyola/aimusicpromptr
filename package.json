@@ -11,7 +11,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "build": "expo export -p web",
-    "vercel-build": "expo export -p web",
+    "vercel-build": "npm run build",
     "lint": "expo lint",
     "clear-cache": "node scripts/clear-cache.js",
     "dev": "expo start --clear --dev-client"
