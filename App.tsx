@@ -190,7 +190,7 @@ function AppContent() {
       case 'subscription':
         return <SubscriptionScreen />;
       case 'blog':
-        return <BlogScreen onNavigateToPrompter={() => setCurrentScreen('prompt')} />;
+        return <BlogScreen onNavigateToPrompt={() => setCurrentScreen('prompt')} />;
       case 'debug':
         return <AuthDebug />;
       default:
