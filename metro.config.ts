@@ -21,34 +21,9 @@ config.resolver.alias = {
   'missing-asset-registry-path': path.resolve(__dirname, 'utils/asset-registry.js'),
 };
 
-// Add asset search paths to include both assets/images and images directories
-config.resolver.assetExts = [
-  ...config.resolver.assetExts,
-  'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ttf', 'otf', 'woff', 'woff2'
-];
-
-// Enhanced server configuration with proper CORS handling
+// Try a minimal server configuration
 config.server = {
   port: 8081,
-  enhanceMiddleware: (middleware, server) => {
-    return (req, res, next) => {
-      // Set comprehensive CORS headers
-      res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
-      res.setHeader('Access-Control-Allow-Headers', '*');
-      res.setHeader('Access-Control-Allow-Credentials', 'false');
-      
-      // Handle preflight OPTIONS requests
-      if (req.method === 'OPTIONS') {
-        res.writeHead(200);
-        res.end();
-        return;
-      }
-      
-      // Continue with the original middleware
-      return middleware(req, res, next);
-    };
-  },
 };
 
 module.exports = wrapWithReanimatedMetroConfig(config);
