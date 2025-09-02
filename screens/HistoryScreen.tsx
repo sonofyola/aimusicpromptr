@@ -36,7 +36,7 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
   });
 
   console.log('🔍 Prompts array details:', {
-    prompts,
+    prompts: prompts.slice(0, 2), // Show first 2 prompts to avoid too much logging
     promptsType: typeof prompts,
     isArray: Array.isArray(prompts)
   });
@@ -103,78 +103,88 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
     }
   };
 
-  const renderPrompt = ({ item }: { item: any }) => (
-    <View style={styles.promptCard}>
-      <View style={styles.promptHeader}>
-        <View style={styles.promptInfo}>
-          <Text style={styles.promptName}>{item.name}</Text>
-          <Text style={styles.promptDate}>
-            {new Date(item.createdAt).toLocaleDateString()}
-          </Text>
+  const renderPrompt = ({ item }: { item: any }) => {
+    // Add safety check
+    if (!item) {
+      console.log('⚠️ Rendering null/undefined item');
+      return null;
+    }
+    
+    console.log('🔍 Rendering prompt item:', { id: item.id, name: item.name });
+    
+    return (
+      <View style={styles.promptCard}>
+        <View style={styles.promptHeader}>
+          <View style={styles.promptInfo}>
+            <Text style={styles.promptName}>{item.name || 'Untitled'}</Text>
+            <Text style={styles.promptDate}>
+              {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'No date'}
+            </Text>
+          </View>
+          <View style={styles.promptActions}>
+            <TouchableOpacity
+              style={[styles.actionButton, styles.viewButton]}
+              onPress={() => {
+                console.log('Eye button pressed for:', item.name);
+                console.log('Item data:', item);
+                handleViewPrompt(item);
+              }}
+              activeOpacity={0.7}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            >
+              <IconFallback name="eye" size={20} color={colors.primary} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => handleCopyPrompt(item.generatedPrompt)}
+              activeOpacity={0.7}
+            >
+              <IconFallback name="copy" size={20} color={colors.success} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => handleDeletePrompt(item.id, item.name)}
+              activeOpacity={0.7}
+            >
+              <IconFallback name="delete" size={20} color={colors.error} />
+            </TouchableOpacity>
+          </View>
         </View>
-        <View style={styles.promptActions}>
-          <TouchableOpacity
-            style={[styles.actionButton, styles.viewButton]}
-            onPress={() => {
-              console.log('Eye button pressed for:', item.name);
-              console.log('Item data:', item);
-              handleViewPrompt(item);
-            }}
-            activeOpacity={0.7}
-            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-          >
-            <IconFallback name="eye" size={20} color={colors.primary} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={() => handleCopyPrompt(item.generatedPrompt)}
-            activeOpacity={0.7}
-          >
-            <IconFallback name="copy" size={20} color={colors.success} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={() => handleDeletePrompt(item.id, item.name)}
-            activeOpacity={0.7}
-          >
-            <IconFallback name="delete" size={20} color={colors.error} />
-          </TouchableOpacity>
+        
+        {/* Preview of key settings */}
+        <View style={styles.promptPreview}>
+          {item.formData?.subject && (
+            <Text style={styles.previewText} numberOfLines={1}>
+              Subject: {item.formData.subject}
+            </Text>
+          )}
+          {item.formData?.genres_primary && item.formData.genres_primary.length > 0 && (
+            <Text style={styles.previewText} numberOfLines={1}>
+              Genres: {item.formData.genres_primary.join(', ')}
+            </Text>
+          )}
+          {item.formData?.tempo_bpm && (
+            <Text style={styles.previewText}>
+              Tempo: {item.formData.tempo_bpm}
+            </Text>
+          )}
+          {item.formData?.energy && (
+            <Text style={styles.previewText}>
+              Energy: {item.formData.energy}
+            </Text>
+          )}
         </View>
-      </View>
-      
-      {/* Preview of key settings */}
-      <View style={styles.promptPreview}>
-        {item.formData.subject && (
-          <Text style={styles.previewText} numberOfLines={1}>
-            Subject: {item.formData.subject}
-          </Text>
-        )}
-        {item.formData.genres_primary && item.formData.genres_primary.length > 0 && (
-          <Text style={styles.previewText} numberOfLines={1}>
-            Genres: {item.formData.genres_primary.join(', ')}
-          </Text>
-        )}
-        {item.formData.tempo_bpm && (
-          <Text style={styles.previewText}>
-            Tempo: {item.formData.tempo_bpm}
-          </Text>
-        )}
-        {item.formData.energy && (
-          <Text style={styles.previewText}>
-            Energy: {item.formData.energy}
-          </Text>
-        )}
-      </View>
 
-      {/* Generated prompt preview */}
-      <View style={styles.generatedPreview}>
-        <Text style={styles.generatedLabel}>Generated Prompt:</Text>
-        <Text style={styles.generatedText} numberOfLines={3}>
-          {item.generatedPrompt}
-        </Text>
+        {/* Generated prompt preview */}
+        <View style={styles.generatedPreview}>
+          <Text style={styles.generatedLabel}>Generated Prompt:</Text>
+          <Text style={styles.generatedText} numberOfLines={3}>
+            {item.generatedPrompt || 'No prompt generated'}
+          </Text>
+        </View>
       </View>
-    </View>
-  );
+    );
+  };
 
   if (isLoading) {
     return (
@@ -266,14 +276,20 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           )}
         </View>
       ) : (
-        <FlatList
-          data={prompts}
-          renderItem={renderPrompt}
-          keyExtractor={(item) => item.id}
-          style={styles.promptsList}
-          contentContainerStyle={styles.promptsContent}
-          showsVerticalScrollIndicator={false}
-        />
+        <View style={{ flex: 1 }}>
+          {/* Debug: Show raw count */}
+          <Text style={{ color: colors.text, padding: 10, textAlign: 'center' }}>
+            📋 Rendering {prompts.length} prompts
+          </Text>
+          <FlatList
+            data={prompts}
+            renderItem={renderPrompt}
+            keyExtractor={(item) => item.id}
+            style={styles.promptsList}
+            contentContainerStyle={styles.promptsContent}
+            showsVerticalScrollIndicator={false}
+          />
+        </View>
       )}
 
       {/* Custom Prompt Modal */}
