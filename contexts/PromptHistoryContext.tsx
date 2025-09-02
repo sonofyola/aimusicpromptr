@@ -26,8 +26,8 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
       userId: user?.id || user?.email 
     });
 
-    if (!db || !user) {
-      console.log('❌ No database or user available');
+    if (!db || !user || !isSignedIn) {
+      console.log('❌ No database, user, or not signed in');
       setPrompts([]);
       return;
     }
@@ -83,7 +83,7 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
     } finally {
       setIsLoading(false);
     }
-  }, [db, user]);
+  }, [db, user, isSignedIn]);
 
   useEffect(() => {
     console.log('🔄 PromptHistoryProvider effect triggered', { 

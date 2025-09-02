@@ -22,8 +22,12 @@ export default function TemplatesModal({ visible, onClose, onSelectTemplate }: T
       <Text style={styles.templateName}>{item.name}</Text>
       <Text style={styles.templateDescription}>{item.description}</Text>
       <View style={styles.templateDetails}>
-        <Text style={styles.templateGenre}>{item.formData.genre}</Text>
-        <Text style={styles.templateMood}>{item.formData.mood}</Text>
+        <Text style={styles.templateGenre}>
+          {item.formData.genres_primary?.[0] || 'Various'}
+        </Text>
+        <Text style={styles.templateMood}>
+          {item.formData.mood?.[0] || 'Various'}
+        </Text>
       </View>
     </TouchableOpacity>
   );

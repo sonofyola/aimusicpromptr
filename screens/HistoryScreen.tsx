@@ -95,24 +95,24 @@ export default function HistoryScreen() {
       
       {/* Preview of key settings */}
       <View style={styles.promptPreview}>
-        {item.formData.genre && (
+        {item.formData.subject && (
           <Text style={styles.previewText} numberOfLines={1}>
-            Genre: {item.formData.genre}
+            Subject: {item.formData.subject}
           </Text>
         )}
-        {item.formData.mood && (
+        {item.formData.genres_primary && item.formData.genres_primary.length > 0 && (
           <Text style={styles.previewText} numberOfLines={1}>
-            Mood: {item.formData.mood}
+            Genres: {item.formData.genres_primary.join(', ')}
           </Text>
         )}
-        {item.formData.tempo && (
+        {item.formData.tempo_bpm && (
           <Text style={styles.previewText}>
-            Tempo: {item.formData.tempo}
+            Tempo: {item.formData.tempo_bpm}
           </Text>
         )}
-        {item.formData.theme && (
-          <Text style={styles.previewText} numberOfLines={1}>
-            Theme: {item.formData.theme}
+        {item.formData.energy && (
+          <Text style={styles.previewText}>
+            Energy: {item.formData.energy}
           </Text>
         )}
       </View>

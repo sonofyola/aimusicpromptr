@@ -180,30 +180,10 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
 
   const handleSelectTemplate = (template: PromptTemplate) => {
     // Merge template data with current form data, ensuring proper types
-    setFormData(prev => {
-      const newData = { ...prev };
-      
-      // Map template data to the correct structure
-      if (template.formData.subject) newData.subject = template.formData.subject;
-      if (template.formData.genres_primary) newData.genres_primary = template.formData.genres_primary;
-      if (template.formData.genres_electronic) newData.genres_electronic = template.formData.genres_electronic;
-      if (template.formData.mood) newData.mood = template.formData.mood;
-      if (template.formData.tempo_bpm) newData.tempo_bpm = template.formData.tempo_bpm;
-      if (template.formData.key_scale) newData.key_scale = template.formData.key_scale;
-      if (template.formData.energy) newData.energy = template.formData.energy;
-      if (template.formData.beat) newData.beat = template.formData.beat;
-      if (template.formData.bass) newData.bass = template.formData.bass;
-      if (template.formData.groove_swing) newData.groove_swing = template.formData.groove_swing;
-      if (template.formData.vocal_gender) newData.vocal_gender = template.formData.vocal_gender;
-      if (template.formData.vocal_delivery) newData.vocal_delivery = template.formData.vocal_delivery;
-      if (template.formData.era) newData.era = template.formData.era;
-      if (template.formData.master_notes) newData.master_notes = template.formData.master_notes;
-      if (template.formData.length) newData.length = template.formData.length;
-      if (template.formData.weirdness_level) newData.weirdness_level = template.formData.weirdness_level;
-      if (template.formData.general_freeform) newData.general_freeform = template.formData.general_freeform;
-      
-      return newData;
-    });
+    setFormData(prev => ({
+      ...prev,
+      ...template.formData
+    }));
     setGeneratedPrompt('');
   };
 
