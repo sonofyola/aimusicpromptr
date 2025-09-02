@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useBasic } from '@basictech/expo';
 import FormField from '../components/FormField';
 import PickerField from '../components/PickerField';
@@ -22,7 +23,7 @@ interface PromptFormScreenProps {
 }
 
 export default function PromptFormScreen({ onNavigateToSubscription }: PromptFormScreenProps) {
-  const { user, db } = useBasic();
+  const { user } = useBasic();
   const { savePrompt } = usePromptHistory();
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   
@@ -60,48 +61,43 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
   const generatePrompt = async () => {
     setIsGenerating(true);
     try {
-      // Check usage limits first
-      if (user && db) {
+      // Check usage limits using local storage to avoid database UUID issues
+      if (user) {
         try {
-          let userData = await db.from('users').get(user.email || user.id);
+          // Admin emails get unlimited access
+          const ADMIN_EMAILS = ['ibeme8@gmail.com', 'drremotework@gmail.com', 'sonofyola@gmail.com'];
+          const isAdmin = user.email && ADMIN_EMAILS.includes(user.email);
           
-          // Create user record if it doesn't exist
-          if (!userData) {
-            const newUser = {
-              id: user.email || user.id,
-              email: user.email || user.id,
-              name: user.name || '',
-              usage_count: 0,
-              usage_limit: 10,
-              subscription_status: 'free',
-              created_at: new Date().toISOString(),
-              last_active: new Date().toISOString()
-            };
-            await db.from('users').add(newUser);
-            userData = newUser;
-          }
-          
-          const usageCount = Number(userData.usage_count) || 0;
-          const usageLimit = Number(userData.usage_limit) || 10;
-          const subscriptionStatus = String(userData.subscription_status) || 'free';
-          
-          // Check if user has exceeded limit (unless they're pro with unlimited)
-          if (subscriptionStatus !== 'pro' && usageLimit !== -1 && usageCount >= usageLimit) {
-            Alert.alert(
-              'Usage Limit Reached',
-              `You've reached your monthly limit of ${usageLimit} prompts. Upgrade to Pro for unlimited access!`,
-              [
-                { text: 'OK', style: 'cancel' },
-                { 
-                  text: 'Upgrade to Pro', 
-                  onPress: () => {
-                    onNavigateToSubscription?.();
+          if (!isAdmin) {
+            // Use local storage for usage tracking
+            const today = new Date().toDateString();
+            const lastUsageDate = await AsyncStorage.getItem('lastUsageDate');
+            const storedUsage = await AsyncStorage.getItem('dailyUsage');
+            
+            let currentUsage = 0;
+            if (lastUsageDate === today) {
+              currentUsage = parseInt(storedUsage || '0', 10);
+            }
+            
+            const usageLimit = 10; // Free tier limit
+            
+            if (currentUsage >= usageLimit) {
+              Alert.alert(
+                'Usage Limit Reached',
+                `You've reached your daily limit of ${usageLimit} prompts. Upgrade to Pro for unlimited access!`,
+                [
+                  { text: 'OK', style: 'cancel' },
+                  { 
+                    text: 'Upgrade to Pro', 
+                    onPress: () => {
+                      onNavigateToSubscription?.();
+                    }
                   }
-                }
-              ]
-            );
-            setIsGenerating(false);
-            return;
+                ]
+              );
+              setIsGenerating(false);
+              return;
+            }
           }
         } catch (error) {
           console.error('Error checking usage limits:', error);
@@ -111,15 +107,25 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
       const prompt = formatPrompt(formData);
       setGeneratedPrompt(prompt);
       
-      // Increment usage count if user is signed in
-      if (user && db) {
+      // Increment usage count in local storage
+      if (user) {
         try {
-          const userData = await db.from('users').get(user.email || user.id);
-          const currentUsage = Number(userData?.usage_count) || 0;
-          await db.from('users').update(user.email || user.id, {
-            usage_count: currentUsage + 1,
-            last_active: new Date().toISOString()
-          });
+          const ADMIN_EMAILS = ['ibeme8@gmail.com', 'drremotework@gmail.com', 'sonofyola@gmail.com'];
+          const isAdmin = user.email && ADMIN_EMAILS.includes(user.email);
+          
+          if (!isAdmin) {
+            const today = new Date().toDateString();
+            const lastUsageDate = await AsyncStorage.getItem('lastUsageDate');
+            const storedUsage = await AsyncStorage.getItem('dailyUsage');
+            
+            let currentUsage = 0;
+            if (lastUsageDate === today) {
+              currentUsage = parseInt(storedUsage || '0', 10);
+            }
+            
+            await AsyncStorage.setItem('lastUsageDate', today);
+            await AsyncStorage.setItem('dailyUsage', (currentUsage + 1).toString());
+          }
           
           // Trigger refresh of usage indicator
           setRefreshTrigger(prev => prev + 1);

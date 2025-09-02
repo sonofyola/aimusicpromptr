@@ -45,7 +45,7 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
       }
 
       // Filter prompts for current user and parse the data
-      const userId = user.id || user.email;
+      const userId = user.id || user.email || 'anonymous';
       const filteredPrompts = userPrompts
         .filter((prompt: any) => {
           const promptUserId = prompt.user_id;
@@ -115,7 +115,8 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
     }
 
     try {
-      const userId = user.id || user.email;
+      // Use consistent user ID format
+      const userId = user.id || user.email || 'anonymous';
       const promptData = {
         name,
         form_data: JSON.stringify(formData),
@@ -190,7 +191,8 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
 
     try {
       // Get all user prompts and delete them
-      const userPrompts = prompts.filter(p => p.userId === (user.id || user.email));
+      const userId = user.id || user.email || 'anonymous';
+      const userPrompts = prompts.filter(p => p.userId === userId);
       console.log('🧹 Deleting', userPrompts.length, 'prompts');
       
       for (const prompt of userPrompts) {

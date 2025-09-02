@@ -79,7 +79,7 @@ export default function UsageIndicator({ onUpgradePress, refreshTrigger }: Usage
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Monthly Usage</Text>
+        <Text style={styles.title}>Daily Usage</Text>
         <View style={[styles.badge, { backgroundColor: isPro ? '#4CAF50' : '#FF9800' }]}>
           <Text style={styles.badgeText}>{isPro ? 'PRO' : 'FREE'}</Text>
         </View>
