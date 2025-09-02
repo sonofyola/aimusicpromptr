@@ -7,7 +7,8 @@ import {
   TouchableOpacity, 
   Alert,
   TextInput,
-  Modal
+  Modal,
+  Image
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
@@ -164,7 +165,11 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
       {/* Prompts List */}
       {prompts.length === 0 ? (
         <View style={styles.emptyState}>
-          <IconFallback name="history" size={64} color={colors.textTertiary} />
+          <Image 
+            source={require('../assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png')}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
           <Text style={styles.emptyTitle}>No Saved Prompts</Text>
           <Text style={styles.emptySubtitle}>
             Generate prompts in the Prompter tab to see them here
@@ -310,11 +315,16 @@ const createStyles = (colors: any) => StyleSheet.create({
     alignItems: 'center',
     padding: 40,
   },
+  logoImage: {
+    width: 120,
+    height: 120,
+    marginBottom: 20,
+    opacity: 0.8,
+  },
   emptyTitle: {
     fontSize: 24,
     fontWeight: '600',
     color: colors.text,
-    marginTop: 20,
     marginBottom: 8,
   },
   emptySubtitle: {
