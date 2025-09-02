@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { blogPosts } from '../data/blogPosts';
 
 interface BlogScreenProps {
@@ -25,13 +26,37 @@ export default function BlogScreen({ onNavigateToPrompt }: BlogScreenProps) {
       </View>
 
       {/* Quick Navigation to Prompter */}
-      <TouchableOpacity 
-        style={styles.quickNavButton}
-        onPress={onNavigateToPrompt}
-      >
-        <MaterialIcons name="music-note" size={16} color="#ffffff" />
-        <Text style={styles.quickNavButtonText}>Go to AI Prompter</Text>
-      </TouchableOpacity>
+      {onNavigateToPrompt && (
+        <TouchableOpacity 
+          style={styles.quickNavButton}
+          onPress={onNavigateToPrompt}
+        >
+          <MaterialIcons name="music-note" size={16} color="#ffffff" />
+          <Text style={styles.quickNavButtonText}>Go to AI Prompter</Text>
+        </TouchableOpacity>
+      )}
+      
+      {/* Blog Posts List */}
+      <View style={styles.postsContainer}>
+        {blogPosts.map((post) => (
+          <View key={post.id} style={styles.postCard}>
+            <View style={styles.postHeader}>
+              <Text style={styles.postTitle}>{post.title}</Text>
+              <Text style={styles.postMeta}>
+                {post.readTime} min read • {new Date(post.publishDate).toLocaleDateString()}
+              </Text>
+            </View>
+            <Text style={styles.postExcerpt}>{post.excerpt}</Text>
+            <View style={styles.postTags}>
+              {post.tags.slice(0, 3).map((tag) => (
+                <View key={tag} style={styles.tag}>
+                  <Text style={styles.tagText}>{tag}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        ))}
+      </View>
       
       {/* Social Follow Buttons */}
       <View style={styles.followSection}>
@@ -69,7 +94,7 @@ export default function BlogScreen({ onNavigateToPrompt }: BlogScreenProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#1a1a1a',
   },
   backButton: {
     backgroundColor: '#007AFF',
@@ -103,10 +128,60 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   
+  // Blog Posts
+  postsContainer: {
+    padding: 16,
+  },
+  postCard: {
+    backgroundColor: '#2a2a2a',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#333333',
+  },
+  postHeader: {
+    marginBottom: 12,
+  },
+  postTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 4,
+    lineHeight: 24,
+  },
+  postMeta: {
+    fontSize: 12,
+    color: '#888888',
+  },
+  postExcerpt: {
+    fontSize: 14,
+    color: '#cccccc',
+    lineHeight: 20,
+    marginBottom: 12,
+  },
+  postTags: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  tag: {
+    backgroundColor: '#4CAF50',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  tagText: {
+    fontSize: 10,
+    color: '#ffffff',
+    fontWeight: '500',
+  },
+  
   // Social Follow Buttons
   followSection: {
     alignItems: 'center',
     marginTop: 10,
+    paddingBottom: 30,
   },
   followTitle: {
     fontSize: 14,
@@ -130,6 +205,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
   },
+  twitterButton: {
+    backgroundColor: '#1DA1F2',
+  },
+  facebookButton: {
+    backgroundColor: '#4267B2',
+  },
+  linkedinButton: {
+    backgroundColor: '#0077B5',
+  },
   
   // Quick Navigation Button
   quickNavButton: {
@@ -139,6 +223,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 8,
+    marginHorizontal: 16,
     marginBottom: 20,
     gap: 6,
   },
@@ -146,18 +231,5 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 14,
     fontWeight: '600',
-  },
-  
-  // Quick Share Buttons
-  quickShareButton: {
-    position: 'absolute',
-    top: 12,
-    left: 12,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 16,
-    width: 32,
-    height: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
