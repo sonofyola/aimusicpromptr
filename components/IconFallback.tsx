@@ -25,7 +25,7 @@ const iconFallbacks: Record<string, string> = {
   'warning': '!',
   'hourglass-empty': 'T',
   'close': '×',
-  'delete': 'DEL',
+  'delete': '×',
   'edit': 'E',
   'save': 'S',
   'refresh': 'R',
@@ -77,7 +77,7 @@ const iconFallbacks: Record<string, string> = {
   'unlock': 'OPEN',
   'visibility': 'SHOW',
   'visibility-off': 'HIDE',
-  'eye': 'EYE',
+  'eye': '◯',
   'thumb-up': '+1',
   'thumb-down': '-1',
 };
