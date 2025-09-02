@@ -23,7 +23,7 @@ const iconFallbacks: Record<string, string> = {
   'checkmark-circle': '✅',
   'warning': '⚠️',
   'hourglass-empty': '⏳',
-  'close': '✕',
+  'close': 'X',
   'delete': '🗑️',
   'edit': '✏️',
   'save': '💾',
@@ -31,8 +31,8 @@ const iconFallbacks: Record<string, string> = {
   'refresh-cw': '🔄',
   'settings': '⚙️',
   'search': '🔍',
-  'add': '➕',
-  'remove': '➖',
+  'add': '+',
+  'remove': '-',
   'arrow-back': '←',
   'arrow-left': '←',
   'arrow-forward': '→',
@@ -63,13 +63,21 @@ export default function IconFallback({
   color = '#000', 
   fallback 
 }: IconFallbackProps) {
-  // Use provided fallback or lookup from our fallback map
-  const fallbackIcon = fallback || iconFallbacks[name] || '❓';
-
-  // Don't apply color to emoji - they have their own colors
+  const fallbackIcon = fallback || iconFallbacks[name] || '?';
+  
+  // Use simple text characters for problematic icons
+  const isSimpleText = ['close', 'add', 'remove'].includes(name);
+  
   return (
-    <View style={[styles.fallbackContainer, { width: size, height: size }]}>
-      <Text style={[styles.fallbackText, { fontSize: size * 0.8 }]}>
+    <View style={[styles.container, { width: size, height: size }]}>
+      <Text style={[
+        styles.text, 
+        { 
+          fontSize: size * 0.8,
+          color: isSimpleText ? color : undefined,
+          fontWeight: isSimpleText ? 'bold' : 'normal'
+        }
+      ]}>
         {fallbackIcon}
       </Text>
     </View>
@@ -77,11 +85,13 @@ export default function IconFallback({
 }
 
 const styles = StyleSheet.create({
-  fallbackContainer: {
+  container: {
     justifyContent: 'center',
     alignItems: 'center',
   },
-  fallbackText: {
+  text: {
     textAlign: 'center',
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
 });
