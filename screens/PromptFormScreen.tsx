@@ -11,6 +11,7 @@ import TemplatesModal from '../components/TemplatesModal';
 import RandomTrackModal from '../components/RandomTrackModal';
 import UsageIndicator from '../components/UsageIndicator';
 import PromptHistoryModal from '../components/PromptHistoryModal';
+import IconFallback from '../components/IconFallback';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
 import { formatPrompt } from '../utils/promptFormatter';
 import { musicData } from '../utils/musicData';
@@ -245,19 +246,28 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
             style={styles.actionButton} 
             onPress={() => setTemplatesVisible(true)}
           >
-            <Text style={styles.actionButtonText}>📋 Templates</Text>
+            <View style={styles.actionButtonContent}>
+              <IconFallback name="content-copy" size={16} color="#ffffff" />
+              <Text style={styles.actionButtonText}>Templates</Text>
+            </View>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.actionButton} 
             onPress={() => setRandomTrackVisible(true)}
           >
-            <Text style={styles.actionButtonText}>🎲 Random</Text>
+            <View style={styles.actionButtonContent}>
+              <IconFallback name="casino" size={16} color="#ffffff" />
+              <Text style={styles.actionButtonText}>Random</Text>
+            </View>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.actionButton} 
             onPress={() => setHistoryVisible(true)}
           >
-            <Text style={styles.actionButtonText}>📝 History</Text>
+            <View style={styles.actionButtonContent}>
+              <IconFallback name="history" size={16} color="#ffffff" />
+              <Text style={styles.actionButtonText}>History</Text>
+            </View>
           </TouchableOpacity>
         </View>
 
@@ -509,6 +519,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#555555',
+  },
+  actionButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   actionButtonText: {
     color: '#ffffff',
