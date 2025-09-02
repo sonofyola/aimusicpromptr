@@ -166,7 +166,7 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
       {prompts.length === 0 ? (
         <View style={styles.emptyState}>
           <Image 
-            source={require('../assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png')}
+            source={require('../assets/images/ff0f3bfe-d5db-43e6-a3d1-2553a8a65707.png')}
             style={styles.logoImage}
             resizeMode="contain"
           />
