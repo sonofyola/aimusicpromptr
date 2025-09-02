@@ -23,7 +23,7 @@ interface HistoryScreenProps {
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading, loadPrompts } = usePromptHistory();
-  const { user } = useBasic();
+  const { user, db } = useBasic();
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
@@ -211,6 +211,23 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         <Text style={{ color: colors.text, fontSize: 12, marginTop: 5 }}>
           User: {JSON.stringify({ id: user?.id, email: user?.email })}
         </Text>
+        
+        {/* Debug Raw Prompts */}
+        <TouchableOpacity 
+          style={styles.refreshButton}
+          onPress={async () => {
+            if (db) {
+              const rawPrompts = await db.from('prompt_history').getAll();
+              console.log('🔍 All raw prompts:', rawPrompts?.map(p => ({
+                id: p.id,
+                name: p.name,
+                user_id: p.user_id
+              })));
+            }
+          }}
+        >
+          <Text style={styles.refreshButtonText}>🔍 Debug Raw Data</Text>
+        </TouchableOpacity>
         
         {/* Debug Refresh Button */}
         <TouchableOpacity 

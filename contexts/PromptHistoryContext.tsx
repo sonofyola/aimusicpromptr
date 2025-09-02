@@ -69,7 +69,12 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
         .filter((prompt: any) => {
           const promptUserId = prompt.user_id;
           const matches = possibleUserIds.includes(promptUserId);
-          console.log('🔍 Filtering prompt:', { promptUserId, possibleUserIds, matches });
+          console.log('🔍 Filtering prompt:', { 
+            promptName: prompt.name,
+            promptUserId, 
+            possibleUserIds, 
+            matches 
+          });
           return matches;
         })
         .map((prompt: any) => {
