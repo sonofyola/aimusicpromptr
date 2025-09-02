@@ -66,10 +66,10 @@ export default function IconFallback({
   // Use provided fallback or lookup from our fallback map
   const fallbackIcon = fallback || iconFallbacks[name] || '❓';
 
-  // For now, always use fallback icons since MaterialIcons seem to have loading issues
+  // Don't apply color to emoji - they have their own colors
   return (
     <View style={[styles.fallbackContainer, { width: size, height: size }]}>
-      <Text style={[styles.fallbackText, { fontSize: size * 0.7, color }]}>
+      <Text style={[styles.fallbackText, { fontSize: size * 0.8 }]}>
         {fallbackIcon}
       </Text>
     </View>
