@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { 
   View, 
   Text, 
@@ -6,8 +6,6 @@ import {
   FlatList, 
   TouchableOpacity, 
   Alert,
-  TextInput,
-  Modal,
   Image
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,9 +21,6 @@ interface HistoryScreenProps {
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading } = usePromptHistory();
-  const [showSaveDialog, setShowSaveDialog] = useState(false);
-  const [saveName, setSaveName] = useState('');
-  const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
 
   const handleDeletePrompt = (promptId: string, promptName: string) => {
@@ -55,8 +50,16 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
 
   const handleViewPrompt = (prompt: any) => {
     console.log('View prompt pressed for:', prompt.name);
+    console.log('Prompt data:', prompt);
+    
+    // Make sure we have the prompt data
+    if (!prompt || !prompt.generatedPrompt) {
+      Alert.alert('Error', 'No prompt data available');
+      return;
+    }
+    
     Alert.alert(
-      prompt.name,
+      prompt.name || 'Untitled Prompt',
       prompt.generatedPrompt,
       [
         { text: 'Close', style: 'cancel' },
@@ -64,7 +67,8 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           text: 'Copy', 
           onPress: () => handleCopyPrompt(prompt.generatedPrompt)
         }
-      ]
+      ],
+      { cancelable: true }
     );
   };
 
@@ -79,12 +83,14 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         </View>
         <View style={styles.promptActions}>
           <TouchableOpacity
-            style={styles.actionButton}
+            style={[styles.actionButton, styles.viewButton]}
             onPress={() => {
-              console.log('Eye button pressed');
+              console.log('Eye button pressed for:', item.name);
+              console.log('Item data:', item);
               handleViewPrompt(item);
             }}
             activeOpacity={0.7}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <IconFallback name="eye" size={20} color={colors.primary} />
           </TouchableOpacity>
@@ -301,6 +307,11 @@ const createStyles = (colors: any) => StyleSheet.create({
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  viewButton: {
+    backgroundColor: colors.primary + '20',
+    borderWidth: 1,
+    borderColor: colors.primary + '40',
   },
   promptPreview: {
     gap: 4,
