@@ -18,6 +18,7 @@ const iconFallbacks: Record<string, string> = {
   'casino': 'D',
   'music-note': '♪',
   'content-copy': 'C',
+  'copy': 'C',
   'check': '✓',
   'check-circle': '✓',
   'checkmark-circle': '✓',
@@ -76,6 +77,7 @@ const iconFallbacks: Record<string, string> = {
   'unlock': 'OPEN',
   'visibility': 'SHOW',
   'visibility-off': 'HIDE',
+  'eye': 'EYE',
   'thumb-up': '+1',
   'thumb-down': '-1',
 };

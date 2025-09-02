@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal } from 'react-native';
 import { generateRandomTrack, RandomTrackData } from '../utils/randomTrackGenerator';
+import IconFallback from './IconFallback';
 
 interface RandomTrackModalProps {
   visible: boolean;
@@ -43,9 +44,12 @@ export default function RandomTrackModal({ visible, onClose, onUseTrack }: Rando
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>🎲 Random Track Generator</Text>
+            <View style={styles.titleContainer}>
+              <IconFallback name="casino" size={18} color="#ffffff" />
+              <Text style={styles.modalTitle}>Random Track Generator</Text>
+            </View>
             <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-              <Text style={styles.closeButtonText}>✕</Text>
+              <IconFallback name="close" size={20} color="#ffffff" />
             </TouchableOpacity>
           </View>
           
@@ -84,7 +88,10 @@ export default function RandomTrackModal({ visible, onClose, onUseTrack }: Rando
 
           <View style={styles.buttonContainer}>
             <TouchableOpacity style={styles.generateButton} onPress={handleGenerateRandom}>
-              <Text style={styles.buttonText}>🎲 Generate New</Text>
+              <View style={styles.buttonContent}>
+                <IconFallback name="casino" size={14} color="#ffffff" />
+                <Text style={styles.buttonText}>Generate New</Text>
+              </View>
             </TouchableOpacity>
             <TouchableOpacity style={styles.useButton} onPress={handleUseTrack}>
               <Text style={styles.buttonText}>Use This Track</Text>
@@ -115,6 +122,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 20,
+  },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   modalTitle: {
     fontSize: 18,
@@ -160,6 +172,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     flex: 1,
     alignItems: 'center',
+  },
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   useButton: {
     backgroundColor: '#4CAF50',

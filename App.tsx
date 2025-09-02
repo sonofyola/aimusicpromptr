@@ -12,6 +12,7 @@ import ModernLandingPage from './components/ModernLandingPage';
 import CookieConsent from './components/CookieConsent';
 import AuthDebug from './components/AuthDebug';
 import SEOHead from './components/SEOHead';
+import IconFallback from './components/IconFallback';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PromptHistoryProvider } from './contexts/PromptHistoryContext';
 
@@ -119,7 +120,10 @@ function AppContent() {
           title="Sign In - AI Music Prompter"
           description="Sign in to AI Music Prompter to access professional music prompt generation, save your prompts, and unlock advanced features."
         />
-        <Text style={styles.title}>🎵 AI Music Prompter</Text>
+        <View style={styles.titleContainer}>
+          <IconFallback name="music-note" size={28} color="#ffffff" />
+          <Text style={styles.title}>AI Music Prompter</Text>
+        </View>
         <Text style={styles.subtitle}>Sign in to create professional music prompts</Text>
         <TouchableOpacity 
           style={styles.button} 
@@ -134,19 +138,28 @@ function AppContent() {
           style={[styles.button, styles.backButton]} 
           onPress={() => setShowLandingPage(true)}
         >
-          <Text style={styles.buttonText}>← Back to Home</Text>
+          <View style={styles.buttonContent}>
+            <IconFallback name="arrow-back" size={16} color="#ffffff" />
+            <Text style={styles.buttonText}>Back to Home</Text>
+          </View>
         </TouchableOpacity>
         <TouchableOpacity 
           style={[styles.button, styles.blogButton]} 
           onPress={() => setCurrentScreen('blog')}
         >
-          <Text style={styles.buttonText}>📚 Read Blog</Text>
+          <View style={styles.buttonContent}>
+            <IconFallback name="menu" size={16} color="#ffffff" />
+            <Text style={styles.buttonText}>Read Blog</Text>
+          </View>
         </TouchableOpacity>
         <TouchableOpacity 
           style={[styles.button, { backgroundColor: '#FF9800' }]} 
           onPress={() => setCurrentScreen('debug')}
         >
-          <Text style={styles.buttonText}>🔍 Debug Auth</Text>
+          <View style={styles.buttonContent}>
+            <IconFallback name="search" size={16} color="#ffffff" />
+            <Text style={styles.buttonText}>Debug Auth</Text>
+          </View>
         </TouchableOpacity>
       </View>
     );
@@ -236,45 +249,60 @@ function AppContent() {
             }}
             activeOpacity={0.7}
           >
-            <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
-              🎵 Prompter
-            </Text>
+            <View style={styles.navButtonContent}>
+              <IconFallback name="music-note" size={12} color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} />
+              <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
+                Prompter
+              </Text>
+            </View>
           </TouchableOpacity>
           
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'history' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('history')}
           >
-            <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
-              📝 History
-            </Text>
+            <View style={styles.navButtonContent}>
+              <IconFallback name="history" size={12} color={currentScreen === 'history' ? '#ffffff' : '#cccccc'} />
+              <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
+                History
+              </Text>
+            </View>
           </TouchableOpacity>
           
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'blog' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('blog')}
           >
-            <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
-              📚 Blog
-            </Text>
+            <View style={styles.navButtonContent}>
+              <IconFallback name="menu" size={12} color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} />
+              <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
+                Blog
+              </Text>
+            </View>
           </TouchableOpacity>
           
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'subscription' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('subscription')}
           >
-            <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
-              💎 Pro
-            </Text>
+            <View style={styles.navButtonContent}>
+              <IconFallback name="star" size={12} color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} />
+              <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
+                Pro
+              </Text>
+            </View>
           </TouchableOpacity>
           
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'debug' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('debug')}
           >
-            <Text style={[styles.navButtonText, currentScreen === 'debug' && styles.activeNavButtonText]}>
-              🔍 Debug
-            </Text>
+            <View style={styles.navButtonContent}>
+              <IconFallback name="search" size={12} color={currentScreen === 'debug' ? '#ffffff' : '#cccccc'} />
+              <Text style={[styles.navButtonText, currentScreen === 'debug' && styles.activeNavButtonText]}>
+                Debug
+              </Text>
+            </View>
           </TouchableOpacity>
           
           {isAdmin && (
@@ -282,9 +310,12 @@ function AppContent() {
               style={[styles.navButton, currentScreen === 'admin' && styles.activeNavButton]}
               onPress={() => setCurrentScreen('admin')}
             >
-              <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
-                ⚙️ Admin
-              </Text>
+              <View style={styles.navButtonContent}>
+                <IconFallback name="settings" size={12} color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} />
+                <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
+                  Admin
+                </Text>
+              </View>
             </TouchableOpacity>
           )}
 
@@ -293,7 +324,7 @@ function AppContent() {
             style={styles.logoutButton}
             onPress={handleLogout}
           >
-            <Text style={styles.logoutButtonText}>🚪</Text>
+            <IconFallback name="logout" size={14} color="#ffffff" />
           </TouchableOpacity>
         </View>
 
@@ -348,6 +379,10 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   },
+  navButtonContent: {
+    alignItems: 'center',
+    gap: 2,
+  },
   activeNavButton: {
     backgroundColor: '#4CAF50',
   },
@@ -366,6 +401,8 @@ const styles = StyleSheet.create({
     marginLeft: 5,
     borderRadius: 6,
     backgroundColor: '#f44336',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   logoutButtonText: {
     color: '#ffffff',
@@ -374,12 +411,17 @@ const styles = StyleSheet.create({
   screenContainer: {
     flex: 1,
   },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 10,
+  },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
     color: '#ffffff',
     textAlign: 'center',
-    marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
@@ -398,6 +440,12 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderRadius: 8,
     marginTop: 20,
+    alignItems: 'center',
+  },
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   backButton: {
     backgroundColor: '#666666',

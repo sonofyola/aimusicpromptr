@@ -156,7 +156,10 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
 
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.title}>📝 Prompt History</Text>
+        <View style={styles.titleContainer}>
+          <IconFallback name="history" size={24} color={colors.text} />
+          <Text style={styles.title}>Prompt History</Text>
+        </View>
         <Text style={styles.subtitle}>
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
@@ -231,11 +234,16 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderBottomColor: colors.border,
     alignItems: 'center',
   },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 8,
+  },
   title: {
     fontSize: 28,
     fontWeight: '700',
     color: colors.text,
-    marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,

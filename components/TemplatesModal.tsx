@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal, FlatList, ScrollView } from 'react-native';
 import { promptTemplates, PromptTemplate } from '../utils/promptTemplates';
+import IconFallback from './IconFallback';
 
 interface TemplatesModalProps {
   visible: boolean;
@@ -44,7 +45,7 @@ export default function TemplatesModal({ visible, onClose, onSelectTemplate }: T
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>Choose Template</Text>
             <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-              <Text style={styles.closeButtonText}>✕</Text>
+              <IconFallback name="close" size={20} color="#ffffff" />
             </TouchableOpacity>
           </View>
           
