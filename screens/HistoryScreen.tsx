@@ -35,6 +35,12 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
     promptsData: prompts.map(p => ({ id: p.id, name: p.name }))
   });
 
+  console.log('🔍 Prompts array details:', {
+    prompts,
+    promptsType: typeof prompts,
+    isArray: Array.isArray(prompts)
+  });
+
   const handleRefresh = async () => {
     console.log('🔄 Manual refresh triggered');
     try {
