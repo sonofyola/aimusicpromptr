@@ -53,6 +53,9 @@ const iconFallbacks: Record<string, string> = {
   'trending-up': '📈',
   'support': '🎧',
   'cancel': '🔄',
+  'download': '📥',
+  'get-app': '📥',
+  'file-download': '📥',
 };
 
 export default function IconFallback({ 

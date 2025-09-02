@@ -83,19 +83,19 @@ export default function PromptHistoryModal({
         </View>
         <View style={styles.promptActions}>
           <TouchableOpacity
-            style={styles.actionButton}
+            style={[styles.actionButton, styles.loadButton]}
             onPress={() => {
               onLoadPrompt(item.formData);
               onClose();
             }}
           >
-            <IconFallback name="download" size={20} color={colors.primary} />
+            <Text style={styles.actionButtonText}>Load</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={styles.actionButton}
+            style={[styles.actionButton, styles.deleteButton]}
             onPress={() => handleDeletePrompt(item.id, item.name)}
           >
-            <IconFallback name="delete" size={20} color={colors.error} />
+            <Text style={styles.actionButtonText}>Delete</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -104,20 +104,40 @@ export default function PromptHistoryModal({
       <View style={styles.promptPreview}>
         {item.formData.subject && (
           <Text style={styles.previewText} numberOfLines={1}>
-            Subject: {item.formData.subject}
+            <Text style={styles.previewLabel}>Subject:</Text> {item.formData.subject}
           </Text>
         )}
         {item.formData.genres_primary && item.formData.genres_primary.length > 0 && (
           <Text style={styles.previewText} numberOfLines={1}>
-            Genres: {item.formData.genres_primary.join(', ')}
+            <Text style={styles.previewLabel}>Genres:</Text> {item.formData.genres_primary.join(', ')}
+          </Text>
+        )}
+        {item.formData.mood && item.formData.mood.length > 0 && (
+          <Text style={styles.previewText} numberOfLines={1}>
+            <Text style={styles.previewLabel}>Mood:</Text> {item.formData.mood.join(', ')}
           </Text>
         )}
         {item.formData.tempo_bpm && (
           <Text style={styles.previewText}>
-            Tempo: {item.formData.tempo_bpm}
+            <Text style={styles.previewLabel}>Tempo:</Text> {item.formData.tempo_bpm}
+          </Text>
+        )}
+        {item.formData.energy && (
+          <Text style={styles.previewText}>
+            <Text style={styles.previewLabel}>Energy:</Text> {item.formData.energy}
           </Text>
         )}
       </View>
+      
+      {/* Show a preview of the generated prompt */}
+      {item.generatedPrompt && (
+        <View style={styles.generatedPreview}>
+          <Text style={styles.previewLabel}>Generated Prompt:</Text>
+          <Text style={styles.generatedText} numberOfLines={3}>
+            {item.generatedPrompt}
+          </Text>
+        </View>
+      )}
     </View>
   );
 
@@ -184,33 +204,6 @@ export default function PromptHistoryModal({
             <IconFallback name="save" size={20} color="#fff" />
             <Text style={styles.saveCurrentButtonText}>Save Current Prompt</Text>
           </TouchableOpacity>
-          
-          {/* Debug and Reload Buttons */}
-          <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
-            <TouchableOpacity
-              style={[styles.saveCurrentButton, { backgroundColor: '#666', flex: 1 }]}
-              onPress={() => {
-                console.log('🔍 Debug Info:');
-                console.log('- User ID:', user?.id);
-                console.log('- User Email:', user?.email);
-                console.log('- Prompts count:', prompts.length);
-                console.log('- Prompts:', prompts.map(p => ({ id: p.id, name: p.name, userId: p.userId })));
-                Alert.alert('Debug Info', `User: ${user?.email}\nPrompts: ${prompts.length}\nCheck console for details`);
-              }}
-            >
-              <Text style={[styles.saveCurrentButtonText, { fontSize: 12 }]}>Debug</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity
-              style={[styles.saveCurrentButton, { backgroundColor: '#4CAF50', flex: 1 }]}
-              onPress={() => {
-                console.log('🔄 Force reloading prompts...');
-                loadPrompts();
-              }}
-            >
-              <Text style={[styles.saveCurrentButtonText, { fontSize: 12 }]}>Reload</Text>
-            </TouchableOpacity>
-          </View>
         </View>
 
         {/* Prompts List */}
@@ -316,16 +309,46 @@ const createStyles = (colors: any) => StyleSheet.create({
     gap: 8,
   },
   actionButton: {
-    padding: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
     borderRadius: 6,
-    backgroundColor: colors.background,
+    minWidth: 60,
+    alignItems: 'center',
+  },
+  loadButton: {
+    backgroundColor: '#4CAF50',
+  },
+  deleteButton: {
+    backgroundColor: '#f44336',
+  },
+  actionButtonText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#ffffff',
   },
   promptPreview: {
     gap: 4,
+    marginBottom: 8,
   },
   previewText: {
     fontSize: 12,
     color: colors.textSecondary,
+  },
+  previewLabel: {
+    fontWeight: '600',
+    color: colors.text,
+  },
+  generatedPreview: {
+    backgroundColor: colors.background,
+    padding: 8,
+    borderRadius: 6,
+    marginTop: 4,
+  },
+  generatedText: {
+    fontSize: 11,
+    color: colors.textSecondary,
+    fontStyle: 'italic',
+    marginTop: 4,
   },
   emptyState: {
     flex: 1,
