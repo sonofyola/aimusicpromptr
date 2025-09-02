@@ -100,6 +100,12 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
         );
       
       console.log('✅ Filtered prompts for user:', filteredPrompts.length);
+      console.log('📋 Filtered prompts data:', filteredPrompts.map(p => ({
+        id: p.id,
+        name: p.name,
+        hasFormData: !!p.formData,
+        hasGeneratedPrompt: !!p.generatedPrompt
+      })));
       setPrompts(filteredPrompts);
       console.log('🔄 State updated with prompts:', filteredPrompts.length);
     } catch (error) {
