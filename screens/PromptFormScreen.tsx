@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBasic } from '@basictech/expo';
 import FormField from '../components/FormField';
@@ -216,7 +216,14 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.title}>🎵 AI Music Prompter</Text>
+          <View style={styles.titleContainer}>
+            <Image 
+              source={require('../assets/images/ff0f3bfe-d5db-43e6-a3d1-2553a8a65707.png')}
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
+            <Text style={styles.title}>AI Music Prompter</Text>
+          </View>
           <Text style={styles.subtitle}>Create professional music prompts for AI tools</Text>
         </View>
 
@@ -461,12 +468,21 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: 'center',
   },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  logoImage: {
+    width: 32,
+    height: 32,
+    marginRight: 12,
+  },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
     color: '#ffffff',
     textAlign: 'center',
-    marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
