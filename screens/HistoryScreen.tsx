@@ -281,100 +281,45 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           )}
         </View>
       ) : (
-        <View style={{ flex: 1 }}>
-          {/* Debug: Show raw count and data structure */}
-          <Text style={{ color: 'black', padding: 10, textAlign: 'center', backgroundColor: 'yellow' }}>
-            📋 Rendering {prompts.length} prompts - Array: {Array.isArray(prompts) ? 'YES' : 'NO'}
-          </Text>
-          
-          {/* Log the actual data structure */}
-          {(() => {
-            console.log('🔍 Full prompts data structure:');
-            prompts.forEach((prompt, index) => {
-              console.log(`Prompt ${index}:`, {
-                id: prompt?.id,
-                name: prompt?.name,
-                hasFormData: !!prompt?.formData,
-                hasGeneratedPrompt: !!prompt?.generatedPrompt,
-                createdAt: prompt?.createdAt,
-                keys: Object.keys(prompt || {}),
-                isObject: typeof prompt === 'object',
-                isNull: prompt === null,
-                isUndefined: prompt === undefined
-              });
-            });
-            return null;
-          })()}
-          
-          {/* Test with hardcoded simple data */}
-          <Text style={{ color: 'white', padding: 10, textAlign: 'center', backgroundColor: 'red' }}>
-            Test with Simple Data:
-          </Text>
-          <FlatList
-            data={[
-              { id: '1', name: 'Test 1' },
-              { id: '2', name: 'Test 2' },
-              { id: '3', name: 'Test 3' }
-            ]}
-            renderItem={({ item, index }) => {
-              console.log('🧪 Simple test renderItem called:', { index, item });
-              return (
-                <View style={{ 
-                  backgroundColor: 'orange', 
-                  padding: 15, 
-                  margin: 5, 
-                  borderRadius: 5
-                }}>
-                  <Text style={{ color: 'black', fontWeight: 'bold' }}>
-                    SIMPLE TEST {index}: {item.name}
-                  </Text>
-                </View>
-              );
-            }}
-            keyExtractor={(item) => item.id}
-            style={{ maxHeight: 200, backgroundColor: 'lightgray' }}
-          />
-          
-          {/* Test with actual prompts data */}
-          <Text style={{ color: 'white', padding: 10, textAlign: 'center', backgroundColor: 'purple' }}>
-            Test with Actual Prompts:
-          </Text>
-          <FlatList
-            data={prompts}
-            renderItem={({ item, index }) => {
-              console.log('🎯 Actual prompts renderItem called:', { 
-                index, 
-                itemType: typeof item,
-                itemId: item?.id,
-                itemName: item?.name,
-                itemKeys: item ? Object.keys(item) : 'no keys'
-              });
-              return (
-                <View style={{ 
-                  backgroundColor: 'lightgreen', 
-                  padding: 15, 
-                  margin: 5, 
-                  borderRadius: 5,
-                  borderWidth: 2,
-                  borderColor: 'green'
-                }}>
-                  <Text style={{ color: 'black', fontWeight: 'bold' }}>
-                    ACTUAL ITEM {index}: {item?.name || 'NO NAME'}
-                  </Text>
-                  <Text style={{ color: 'black', fontSize: 12 }}>
-                    Type: {typeof item} | ID: {item?.id || 'NO ID'}
-                  </Text>
-                </View>
-              );
-            }}
-            keyExtractor={(item, index) => {
-              const key = item?.id || `fallback-${index}`;
-              console.log('🔑 Actual prompts keyExtractor:', { index, key, itemType: typeof item });
-              return key;
-            }}
-            style={{ flex: 1, backgroundColor: 'lightblue' }}
-          />
-        </View>
+        <FlatList
+          data={prompts}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              style={[styles.promptCard, { backgroundColor: colors.card }]}
+              onPress={() => setSelectedPrompt(item)}
+            >
+              <View style={styles.promptHeader}>
+                <Text style={[styles.promptTitle, { color: colors.text }]} numberOfLines={1}>
+                  {item.name || 'Untitled Prompt'}
+                </Text>
+                <Text style={[styles.promptDate, { color: colors.text + '80' }]}>
+                  {new Date(item.createdAt).toLocaleDateString()}
+                </Text>
+              </View>
+              
+              {item.generatedPrompt && (
+                <Text 
+                  style={[styles.promptPreview, { color: colors.text + 'CC' }]} 
+                  numberOfLines={2}
+                >
+                  {item.generatedPrompt}
+                </Text>
+              )}
+              
+              <View style={styles.promptFooter}>
+                <Text style={[styles.promptGenre, { color: colors.primary }]}>
+                  {item.formData?.genre || 'No Genre'}
+                </Text>
+                <Text style={[styles.promptMood, { color: colors.text + '80' }]}>
+                  {item.formData?.mood || 'No Mood'}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          )}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.promptsList}
+          showsVerticalScrollIndicator={false}
+        />
       )}
 
       {/* Custom Prompt Modal */}
@@ -392,162 +337,115 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
 const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
-  },
-  backButton: {
-    backgroundColor: '#007AFF',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    margin: 16,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
-  },
-  backButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  loadingText: {
-    fontSize: 16,
-    color: colors.textSecondary,
   },
   header: {
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    alignItems: 'center',
-  },
-  titleContainer: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 12,
-    marginBottom: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E5E5',
   },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: colors.text,
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
   },
-  subtitle: {
-    fontSize: 16,
-    color: colors.textSecondary,
+  clearButton: {
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 8,
+    backgroundColor: '#FF6B6B',
+  },
+  clearButtonText: {
+    color: 'white',
+    fontWeight: '600',
   },
   promptsList: {
-    flex: 1,
-  },
-  promptsContent: {
     padding: 20,
-    gap: 16,
   },
   promptCard: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
     padding: 16,
+    marginBottom: 12,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: '#E5E5E5',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
   promptHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 12,
+    alignItems: 'center',
+    marginBottom: 8,
   },
-  promptInfo: {
+  promptTitle: {
+    fontSize: 16,
+    fontWeight: '600',
     flex: 1,
-  },
-  promptName: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: colors.text,
-    marginBottom: 4,
+    marginRight: 8,
   },
   promptDate: {
     fontSize: 12,
-    color: colors.textTertiary,
-  },
-  promptActions: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  actionButton: {
-    padding: 12,
-    borderRadius: 6,
-    backgroundColor: colors.background,
-    minWidth: 44,
-    minHeight: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  viewButton: {
-    backgroundColor: colors.primary + '20',
-    borderWidth: 1,
-    borderColor: colors.primary + '40',
+    fontWeight: '400',
   },
   promptPreview: {
-    gap: 4,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: 12,
   },
-  previewText: {
-    fontSize: 12,
-    color: colors.textSecondary,
+  promptFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  generatedPreview: {
-    backgroundColor: colors.background,
-    borderRadius: 8,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  generatedLabel: {
+  promptGenre: {
     fontSize: 12,
     fontWeight: '600',
-    color: colors.primary,
-    marginBottom: 6,
+    textTransform: 'uppercase',
   },
-  generatedText: {
-    fontSize: 14,
-    color: colors.text,
-    lineHeight: 20,
+  promptMood: {
+    fontSize: 12,
+    fontStyle: 'italic',
   },
   emptyState: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 40,
+    paddingHorizontal: 40,
   },
   logoImage: {
     width: 120,
     height: 120,
-    marginBottom: 20,
-    opacity: 0.8,
+    marginBottom: 30,
+    opacity: 0.3,
   },
   emptyTitle: {
     fontSize: 24,
-    fontWeight: '600',
-    color: colors.text,
-    marginBottom: 8,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    textAlign: 'center',
   },
   emptySubtitle: {
     fontSize: 16,
-    color: colors.textSecondary,
     textAlign: 'center',
-    lineHeight: 22,
-    marginBottom: 20,
+    marginBottom: 30,
+    lineHeight: 24,
   },
   createFirstButton: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#007AFF',
     paddingHorizontal: 24,
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 25,
   },
   createFirstButtonText: {
-    color: '#ffffff',
+    color: 'white',
     fontSize: 16,
     fontWeight: '600',
   },
