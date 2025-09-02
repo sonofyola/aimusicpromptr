@@ -169,15 +169,20 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
     try {
       // Use email as primary identifier for consistency
       const userId = user.email || user.id || 'anonymous';
+      const now = new Date();
       const promptData = {
         name,
         form_data: JSON.stringify(formData),
         generated_prompt: generatedPrompt,
-        created_at: new Date().toISOString(),
+        created_at: now.toISOString(), // Use ISO string format for consistency
         user_id: userId,
       };
 
-      console.log('💾 Saving prompt data:', { ...promptData, form_data: '[JSON]' });
+      console.log('💾 Saving prompt data with date:', { 
+        ...promptData, 
+        form_data: '[JSON]',
+        created_at: promptData.created_at 
+      });
 
       const savedPrompt = await db.from('prompt_history').add(promptData);
       console.log('✅ Prompt saved successfully:', savedPrompt?.id);
@@ -192,6 +197,8 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
             createdAt: String(savedPrompt.created_at),
             userId: String(savedPrompt.user_id),
           };
+          
+          console.log('📅 New prompt created with date:', newPrompt.createdAt);
           
           setPrompts(prev => {
             console.log('📝 Adding prompt to local state. Previous count:', prev.length);
