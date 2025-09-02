@@ -228,7 +228,13 @@ function AppContent() {
         <View style={styles.navbar}>
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'prompt' && styles.activeNavButton]}
-            onPress={handleNavigateToPrompt}
+            onPress={() => {
+              console.log('Prompter button pressed, forcing refresh');
+              // Force a refresh of the prompt screen even if already active
+              setCurrentScreen('history');
+              setTimeout(() => setCurrentScreen('prompt'), 50);
+            }}
+            activeOpacity={0.7}
           >
             <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
               🎵 Prompter
