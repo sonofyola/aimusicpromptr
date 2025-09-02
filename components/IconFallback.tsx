@@ -1,6 +1,5 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
 
 interface IconFallbackProps {
   name: string;
@@ -24,7 +23,7 @@ const iconFallbacks: Record<string, string> = {
   'checkmark-circle': '✅',
   'warning': '⚠️',
   'hourglass-empty': '⏳',
-  'close': '❌',
+  'close': '✕',
   'delete': '🗑️',
   'edit': '✏️',
   'save': '💾',
@@ -64,39 +63,17 @@ export default function IconFallback({
   color = '#000', 
   fallback 
 }: IconFallbackProps) {
-  const [hasError, setHasError] = React.useState(false);
-
   // Use provided fallback or lookup from our fallback map
-  const fallbackIcon = fallback || iconFallbacks[name] || '?';
+  const fallbackIcon = fallback || iconFallbacks[name] || '❓';
 
-  if (hasError) {
-    return (
-      <View style={[styles.fallbackContainer, { width: size, height: size }]}>
-        <Text style={[styles.fallbackText, { fontSize: size * 0.8, color }]}>
-          {fallbackIcon}
-        </Text>
-      </View>
-    );
-  }
-
-  try {
-    return (
-      <MaterialIcons 
-        name={name as any} 
-        size={size} 
-        color={color}
-        onError={() => setHasError(true)}
-      />
-    );
-  } catch (error) {
-    return (
-      <View style={[styles.fallbackContainer, { width: size, height: size }]}>
-        <Text style={[styles.fallbackText, { fontSize: size * 0.8, color }]}>
-          {fallbackIcon}
-        </Text>
-      </View>
-    );
-  }
+  // For now, always use fallback icons since MaterialIcons seem to have loading issues
+  return (
+    <View style={[styles.fallbackContainer, { width: size, height: size }]}>
+      <Text style={[styles.fallbackText, { fontSize: size * 0.7, color }]}>
+        {fallbackIcon}
+      </Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
