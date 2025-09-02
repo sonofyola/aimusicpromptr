@@ -293,7 +293,25 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
                   {item.name || 'Untitled Prompt'}
                 </Text>
                 <Text style={[styles.promptDate, { color: colors.text + '80' }]}>
-                  {new Date(item.createdAt).toLocaleDateString()}
+                  {(() => {
+                    try {
+                      const date = new Date(item.createdAt);
+                      // Check if the year is less than 2000, likely a parsing issue
+                      if (date.getFullYear() < 2000) {
+                        // Try to parse as MM-DD-YY format and assume 20XX
+                        const parts = item.createdAt.split('-');
+                        if (parts.length === 3) {
+                          const [month, day, year] = parts;
+                          const fullYear = parseInt(year) < 50 ? `20${year}` : `19${year}`;
+                          const correctedDate = new Date(`${month}/${day}/${fullYear}`);
+                          return correctedDate.toLocaleDateString();
+                        }
+                      }
+                      return date.toLocaleDateString();
+                    } catch (error) {
+                      return item.createdAt; // Fallback to raw string
+                    }
+                  })()}
                 </Text>
               </View>
               

@@ -95,9 +95,30 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
           }
         })
         .filter(Boolean) // Remove null entries
-        .sort((a: SavedPrompt, b: SavedPrompt) => 
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-        );
+        .sort((a: SavedPrompt, b: SavedPrompt) => {
+          // Custom date parsing to handle MM-DD-YY format
+          const parseDate = (dateStr: string): Date => {
+            try {
+              const date = new Date(dateStr);
+              // Check if the year is less than 2000, likely a parsing issue
+              if (date.getFullYear() < 2000) {
+                // Try to parse as MM-DD-YY format and assume 20XX
+                const parts = dateStr.split('-');
+                if (parts.length === 3) {
+                  const [month, day, year] = parts;
+                  const fullYear = parseInt(year) < 50 ? `20${year}` : `19${year}`;
+                  return new Date(`${month}/${day}/${fullYear}`);
+                }
+              }
+              return date;
+            } catch (error) {
+              console.error('Error parsing date:', dateStr, error);
+              return new Date(0); // Fallback to epoch
+            }
+          };
+          
+          return parseDate(b.createdAt).getTime() - parseDate(a.createdAt).getTime();
+        });
       
       console.log('✅ Filtered prompts for user:', filteredPrompts.length);
       console.log('📋 Filtered prompts data:', filteredPrompts.map(p => ({
