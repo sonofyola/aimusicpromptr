@@ -236,26 +236,14 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           )}
         </View>
       ) : (
-        <>
-          {/* Debug: Show raw prompt data */}
-          <View style={{ padding: 20, backgroundColor: colors.surface, margin: 10 }}>
-            <Text style={{ color: colors.text, fontWeight: 'bold' }}>Debug - Raw Prompts:</Text>
-            {prompts.map((prompt, index) => (
-              <Text key={prompt.id} style={{ color: colors.text, fontSize: 12 }}>
-                {index + 1}. {prompt.name} (ID: {prompt.id})
-              </Text>
-            ))}
-          </View>
-          
-          <FlatList
-            data={prompts}
-            renderItem={renderPrompt}
-            keyExtractor={(item) => item.id}
-            style={styles.promptsList}
-            contentContainerStyle={styles.promptsContent}
-            showsVerticalScrollIndicator={false}
-          />
-        </>
+        <FlatList
+          data={prompts}
+          renderItem={renderPrompt}
+          keyExtractor={(item) => item.id}
+          style={styles.promptsList}
+          contentContainerStyle={styles.promptsContent}
+          showsVerticalScrollIndicator={false}
+        />
       )}
 
       {/* Custom Prompt Modal */}
