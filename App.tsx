@@ -169,6 +169,16 @@ function AppContent() {
     }
   };
 
+  const handleNavigateToPrompt = () => {
+    console.log('Navigating to prompt screen from:', currentScreen);
+    setCurrentScreen('prompt');
+    // Force a re-render by briefly switching away and back
+    if (currentScreen === 'prompt') {
+      setCurrentScreen('history');
+      setTimeout(() => setCurrentScreen('prompt'), 10);
+    }
+  };
+
   const renderScreen = () => {
     switch (currentScreen) {
       case 'prompt':
@@ -218,7 +228,7 @@ function AppContent() {
         <View style={styles.navbar}>
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'prompt' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('prompt')}
+            onPress={handleNavigateToPrompt}
           >
             <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
               🎵 Prompter
