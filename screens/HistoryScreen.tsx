@@ -54,6 +54,7 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
   };
 
   const handleViewPrompt = (prompt: any) => {
+    console.log('View prompt pressed for:', prompt.name);
     Alert.alert(
       prompt.name,
       prompt.generatedPrompt,
@@ -79,19 +80,25 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         <View style={styles.promptActions}>
           <TouchableOpacity
             style={styles.actionButton}
-            onPress={() => handleViewPrompt(item)}
+            onPress={() => {
+              console.log('Eye button pressed');
+              handleViewPrompt(item);
+            }}
+            activeOpacity={0.7}
           >
             <IconFallback name="eye" size={20} color={colors.primary} />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => handleCopyPrompt(item.generatedPrompt)}
+            activeOpacity={0.7}
           >
             <IconFallback name="copy" size={20} color={colors.success} />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => handleDeletePrompt(item.id, item.name)}
+            activeOpacity={0.7}
           >
             <IconFallback name="delete" size={20} color={colors.error} />
           </TouchableOpacity>
@@ -287,9 +294,13 @@ const createStyles = (colors: any) => StyleSheet.create({
     gap: 8,
   },
   actionButton: {
-    padding: 8,
+    padding: 12,
     borderRadius: 6,
     backgroundColor: colors.background,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   promptPreview: {
     gap: 4,
