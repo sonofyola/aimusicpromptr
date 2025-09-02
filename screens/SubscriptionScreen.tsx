@@ -4,7 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBasic } from '@basictech/expo';
 import StripePaymentForm from '../components/StripePaymentForm';
 
-export default function SubscriptionScreen() {
+interface SubscriptionScreenProps {
+  onNavigateToPrompt?: () => void;
+}
+
+export default function SubscriptionScreen({ onNavigateToPrompt }: SubscriptionScreenProps) {
   const { user, db } = useBasic();
   const [userSubscription, setUserSubscription] = useState({
     status: 'free',
@@ -112,6 +116,16 @@ export default function SubscriptionScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {/* Back to Prompter Button */}
+        {onNavigateToPrompt && (
+          <TouchableOpacity 
+            style={styles.backToPrompterButton}
+            onPress={onNavigateToPrompt}
+          >
+            <Text style={styles.backToPrompterButtonText}>← Back to Prompter</Text>
+          </TouchableOpacity>
+        )}
+
         <View style={styles.header}>
           <Text style={styles.title}>💎 Subscription</Text>
           <Text style={styles.subtitle}>Manage your AI Music Prompter plan</Text>
@@ -134,6 +148,16 @@ export default function SubscriptionScreen() {
               {isPro ? 'Unlimited prompts' : `${Math.max(0, userSubscription.usageLimit - userSubscription.usageCount)} prompts remaining`}
             </Text>
           </View>
+
+          {/* Quick action to create prompts */}
+          {onNavigateToPrompt && (
+            <TouchableOpacity 
+              style={styles.quickActionButton}
+              onPress={onNavigateToPrompt}
+            >
+              <Text style={styles.quickActionButtonText}>🎵 Create Prompts Now</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Free Plan Features */}
@@ -223,6 +247,19 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
+  backToPrompterButton: {
+    backgroundColor: '#007AFF',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    margin: 16,
+    borderRadius: 8,
+    alignSelf: 'flex-start',
+  },
+  backToPrompterButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
@@ -291,6 +328,7 @@ const styles = StyleSheet.create({
   },
   usageInfo: {
     alignItems: 'center',
+    marginBottom: 15,
   },
   usageText: {
     fontSize: 16,
@@ -300,6 +338,17 @@ const styles = StyleSheet.create({
   remainingText: {
     fontSize: 14,
     color: '#4CAF50',
+    fontWeight: 'bold',
+  },
+  quickActionButton: {
+    backgroundColor: '#4CAF50',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  quickActionButtonText: {
+    color: '#ffffff',
+    fontSize: 16,
     fontWeight: 'bold',
   },
   planCard: {

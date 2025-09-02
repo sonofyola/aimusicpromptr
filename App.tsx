@@ -184,11 +184,11 @@ function AppContent() {
       case 'prompt':
         return <PromptFormScreen onNavigateToSubscription={navigateToSubscription} />;
       case 'history':
-        return <HistoryScreen />;
+        return <HistoryScreen onNavigateToPrompt={handleNavigateToPrompt} />;
       case 'admin':
-        return <AdminScreen />;
+        return <AdminScreen onNavigateToPrompt={handleNavigateToPrompt} />;
       case 'subscription':
-        return <SubscriptionScreen />;
+        return <SubscriptionScreen onNavigateToPrompt={handleNavigateToPrompt} />;
       case 'blog':
         return <BlogScreen onNavigateToPrompt={() => setCurrentScreen('prompt')} />;
       case 'debug':

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, Alert, RefreshControl, TextInput, Pressable, Share } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Alert, RefreshControl, TextInput, Pressable, Share, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useBasic } from '@basictech/expo';
 import * as Clipboard from 'expo-clipboard';
@@ -22,7 +22,11 @@ interface PromptHistoryItem {
   created_at: string;
 }
 
-export default function AdminScreen() {
+interface AdminScreenProps {
+  onNavigateToPrompt?: () => void;
+}
+
+export default function AdminScreen({ onNavigateToPrompt }: AdminScreenProps) {
   const { user, db } = useBasic();
   const [users, setUsers] = useState<User[]>([]);
   const [totalPrompts, setTotalPrompts] = useState(0);
@@ -272,6 +276,14 @@ export default function AdminScreen() {
         <View style={styles.centerContainer}>
           <Text style={styles.errorText}>Access Denied</Text>
           <Text style={styles.errorSubtext}>You don&apos;t have admin privileges</Text>
+          {onNavigateToPrompt && (
+            <TouchableOpacity 
+              style={styles.backToPrompterButton}
+              onPress={onNavigateToPrompt}
+            >
+              <Text style={styles.backToPrompterButtonText}>← Back to Prompter</Text>
+            </TouchableOpacity>
+          )}
         </View>
       </SafeAreaView>
     );
@@ -289,6 +301,16 @@ export default function AdminScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Back to Prompter Button */}
+      {onNavigateToPrompt && (
+        <TouchableOpacity 
+          style={styles.backToPrompterButton}
+          onPress={onNavigateToPrompt}
+        >
+          <Text style={styles.backToPrompterButtonText}>← Back to Prompter</Text>
+        </TouchableOpacity>
+      )}
+
       <View style={styles.header}>
         <Text style={styles.title}>⚙️ Admin Panel</Text>
         <Text style={styles.subtitle}>User Management & Analytics</Text>
@@ -387,6 +409,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#1a1a1a',
   },
+  backToPrompterButton: {
+    backgroundColor: '#007AFF',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    margin: 16,
+    borderRadius: 8,
+    alignSelf: 'flex-start',
+  },
+  backToPrompterButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   header: {
     padding: 20,
     alignItems: 'center',
@@ -422,6 +457,7 @@ const styles = StyleSheet.create({
   errorSubtext: {
     fontSize: 16,
     color: '#cccccc',
+    marginBottom: 20,
   },
   statsContainer: {
     flexDirection: 'row',

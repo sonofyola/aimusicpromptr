@@ -15,7 +15,11 @@ import { useTheme } from '../utils/theme';
 import IconFallback from '../components/IconFallback';
 import * as Clipboard from 'expo-clipboard';
 
-export default function HistoryScreen() {
+interface HistoryScreenProps {
+  onNavigateToPrompt?: () => void;
+}
+
+export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading } = usePromptHistory();
   const [showSaveDialog, setShowSaveDialog] = useState(false);
@@ -139,6 +143,16 @@ export default function HistoryScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Back to Prompter Button */}
+      {onNavigateToPrompt && (
+        <TouchableOpacity 
+          style={styles.backButton}
+          onPress={onNavigateToPrompt}
+        >
+          <Text style={styles.backButtonText}>← Back to Prompter</Text>
+        </TouchableOpacity>
+      )}
+
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>📝 Prompt History</Text>
@@ -155,6 +169,14 @@ export default function HistoryScreen() {
           <Text style={styles.emptySubtitle}>
             Generate prompts in the Prompter tab to see them here
           </Text>
+          {onNavigateToPrompt && (
+            <TouchableOpacity 
+              style={styles.createFirstButton}
+              onPress={onNavigateToPrompt}
+            >
+              <Text style={styles.createFirstButtonText}>Create Your First Prompt</Text>
+            </TouchableOpacity>
+          )}
         </View>
       ) : (
         <FlatList
@@ -174,6 +196,19 @@ const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  backButton: {
+    backgroundColor: '#007AFF',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    margin: 16,
+    borderRadius: 8,
+    alignSelf: 'flex-start',
+  },
+  backButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
   },
   loadingContainer: {
     flex: 1,
@@ -287,5 +322,17 @@ const createStyles = (colors: any) => StyleSheet.create({
     color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 22,
+    marginBottom: 20,
+  },
+  createFirstButton: {
+    backgroundColor: '#4CAF50',
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  createFirstButtonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
