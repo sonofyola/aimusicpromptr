@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useBasic } from '@basictech/expo';
+import IconFallback from './IconFallback';
 
 interface UsageIndicatorProps {
   onUpgradePress?: () => void;
@@ -112,9 +113,16 @@ export default function UsageIndicator({ onUpgradePress, refreshTrigger }: Usage
           style={styles.upgradeButton} 
           onPress={onUpgradePress}
         >
-          <Text style={styles.upgradeButtonText}>
-            {percentage >= 100 ? '🚀 Upgrade to Continue' : '💎 Upgrade to Pro'}
-          </Text>
+          <View style={styles.upgradeButtonContent}>
+            <IconFallback 
+              name={percentage >= 100 ? "upgrade" : "star"} 
+              size={16} 
+              color="#ffffff" 
+            />
+            <Text style={styles.upgradeButtonText}>
+              {percentage >= 100 ? 'Upgrade to Continue' : 'Upgrade to Pro'}
+            </Text>
+          </View>
         </TouchableOpacity>
       )}
     </View>
@@ -183,6 +191,11 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     marginTop: 5,
+  },
+  upgradeButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   upgradeButtonText: {
     color: '#ffffff',

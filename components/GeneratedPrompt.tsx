@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
+import IconFallback from './IconFallback';
 
 interface GeneratedPromptProps {
   prompt: string;
@@ -29,7 +30,10 @@ export default function GeneratedPrompt({ prompt, onCopy }: GeneratedPromptProps
         <Text style={styles.promptText}>{prompt}</Text>
       </View>
       <TouchableOpacity style={styles.copyButton} onPress={handleCopy}>
-        <Text style={styles.copyButtonText}>📋 Copy to Clipboard</Text>
+        <View style={styles.copyButtonContent}>
+          <IconFallback name="content-copy" size={16} color="#ffffff" />
+          <Text style={styles.copyButtonText}>Copy to Clipboard</Text>
+        </View>
       </TouchableOpacity>
     </View>
   );
@@ -65,6 +69,11 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderRadius: 8,
     alignItems: 'center',
+  },
+  copyButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   copyButtonText: {
     color: '#ffffff',
