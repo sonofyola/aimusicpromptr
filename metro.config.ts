@@ -30,15 +30,13 @@ config.resolver.assetExts = [
 // Enhanced server configuration with proper CORS handling
 config.server = {
   port: 8081,
-  host: '0.0.0.0',
   enhanceMiddleware: (middleware, server) => {
     return (req, res, next) => {
       // Set comprehensive CORS headers
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
-      res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, Cache-Control, Pragma');
-      res.setHeader('Access-Control-Allow-Credentials', 'true');
-      res.setHeader('Access-Control-Max-Age', '86400');
+      res.setHeader('Access-Control-Allow-Headers', '*');
+      res.setHeader('Access-Control-Allow-Credentials', 'false');
       
       // Handle preflight OPTIONS requests
       if (req.method === 'OPTIONS') {
