@@ -53,23 +53,53 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
     console.log('Prompt data:', prompt);
     
     // Make sure we have the prompt data
-    if (!prompt || !prompt.generatedPrompt) {
+    if (!prompt) {
+      console.log('❌ No prompt object provided');
       Alert.alert('Error', 'No prompt data available');
       return;
     }
+
+    if (!prompt.generatedPrompt) {
+      console.log('❌ No generatedPrompt in prompt object');
+      Alert.alert('Error', 'No prompt text available');
+      return;
+    }
     
-    Alert.alert(
-      prompt.name || 'Untitled Prompt',
-      prompt.generatedPrompt,
-      [
-        { text: 'Close', style: 'cancel' },
+    console.log('✅ About to show Alert with:', {
+      title: prompt.name || 'Untitled Prompt',
+      message: prompt.generatedPrompt.substring(0, 100) + '...'
+    });
+    
+    // Try to show the Alert
+    try {
+      Alert.alert(
+        prompt.name || 'Untitled Prompt',
+        prompt.generatedPrompt,
+        [
+          { 
+            text: 'Close', 
+            style: 'cancel',
+            onPress: () => console.log('Alert closed')
+          },
+          { 
+            text: 'Copy', 
+            onPress: () => {
+              console.log('Copy button pressed');
+              handleCopyPrompt(prompt.generatedPrompt);
+            }
+          }
+        ],
         { 
-          text: 'Copy', 
-          onPress: () => handleCopyPrompt(prompt.generatedPrompt)
+          cancelable: true,
+          onDismiss: () => console.log('Alert dismissed')
         }
-      ],
-      { cancelable: true }
-    );
+      );
+      console.log('✅ Alert.alert called successfully');
+    } catch (error) {
+      console.error('❌ Error showing Alert:', error);
+      // Fallback: try a simple alert
+      Alert.alert('Prompt', 'Alert system error - check console for prompt text');
+    }
   };
 
   const renderPrompt = ({ item }: { item: any }) => (
@@ -176,6 +206,19 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         <Text style={styles.subtitle}>
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
+        
+        {/* Test Alert Button - Remove this after testing */}
+        <TouchableOpacity 
+          style={styles.testButton}
+          onPress={() => {
+            console.log('Test button pressed');
+            Alert.alert('Test', 'Alert is working!', [
+              { text: 'OK', onPress: () => console.log('Test alert OK pressed') }
+            ]);
+          }}
+        >
+          <Text style={styles.testButtonText}>Test Alert</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Prompts List */}
@@ -373,6 +416,18 @@ const createStyles = (colors: any) => StyleSheet.create({
   createFirstButtonText: {
     color: '#ffffff',
     fontSize: 16,
+    fontWeight: '600',
+  },
+  testButton: {
+    backgroundColor: '#FF6B6B',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 6,
+    marginTop: 10,
+  },
+  testButtonText: {
+    color: 'white',
+    fontSize: 14,
     fontWeight: '600',
   },
 });
