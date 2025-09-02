@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   View, 
   Text, 
@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
 import { useTheme } from '../utils/theme';
 import IconFallback from '../components/IconFallback';
+import PromptModal from '../components/PromptModal';
 import * as Clipboard from 'expo-clipboard';
 
 interface HistoryScreenProps {
@@ -21,6 +22,8 @@ interface HistoryScreenProps {
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading } = usePromptHistory();
+  const [modalVisible, setModalVisible] = useState(false);
+  const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
 
   const handleDeletePrompt = (promptId: string, promptName: string) => {
@@ -53,52 +56,25 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
     console.log('Prompt data:', prompt);
     
     // Make sure we have the prompt data
-    if (!prompt) {
-      console.log('❌ No prompt object provided');
+    if (!prompt || !prompt.generatedPrompt) {
       Alert.alert('Error', 'No prompt data available');
       return;
     }
+    
+    // Use custom modal instead of Alert
+    setSelectedPrompt(prompt);
+    setModalVisible(true);
+  };
 
-    if (!prompt.generatedPrompt) {
-      console.log('❌ No generatedPrompt in prompt object');
-      Alert.alert('Error', 'No prompt text available');
-      return;
-    }
-    
-    console.log('✅ About to show Alert with:', {
-      title: prompt.name || 'Untitled Prompt',
-      message: prompt.generatedPrompt.substring(0, 100) + '...'
-    });
-    
-    // Try to show the Alert
-    try {
-      Alert.alert(
-        prompt.name || 'Untitled Prompt',
-        prompt.generatedPrompt,
-        [
-          { 
-            text: 'Close', 
-            style: 'cancel',
-            onPress: () => console.log('Alert closed')
-          },
-          { 
-            text: 'Copy', 
-            onPress: () => {
-              console.log('Copy button pressed');
-              handleCopyPrompt(prompt.generatedPrompt);
-            }
-          }
-        ],
-        { 
-          cancelable: true,
-          onDismiss: () => console.log('Alert dismissed')
-        }
-      );
-      console.log('✅ Alert.alert called successfully');
-    } catch (error) {
-      console.error('❌ Error showing Alert:', error);
-      // Fallback: try a simple alert
-      Alert.alert('Prompt', 'Alert system error - check console for prompt text');
+  const handleCloseModal = () => {
+    setModalVisible(false);
+    setSelectedPrompt(null);
+  };
+
+  const handleCopyFromModal = async () => {
+    if (selectedPrompt?.generatedPrompt) {
+      await handleCopyPrompt(selectedPrompt.generatedPrompt);
+      handleCloseModal();
     }
   };
 
@@ -206,19 +182,6 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         <Text style={styles.subtitle}>
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
-        
-        {/* Test Alert Button - Remove this after testing */}
-        <TouchableOpacity 
-          style={styles.testButton}
-          onPress={() => {
-            console.log('Test button pressed');
-            Alert.alert('Test', 'Alert is working!', [
-              { text: 'OK', onPress: () => console.log('Test alert OK pressed') }
-            ]);
-          }}
-        >
-          <Text style={styles.testButtonText}>Test Alert</Text>
-        </TouchableOpacity>
       </View>
 
       {/* Prompts List */}
@@ -252,6 +215,15 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           showsVerticalScrollIndicator={false}
         />
       )}
+
+      {/* Custom Prompt Modal */}
+      <PromptModal
+        visible={modalVisible}
+        onClose={handleCloseModal}
+        title={selectedPrompt?.name || 'Untitled Prompt'}
+        content={selectedPrompt?.generatedPrompt || ''}
+        onCopy={handleCopyFromModal}
+      />
     </SafeAreaView>
   );
 }
