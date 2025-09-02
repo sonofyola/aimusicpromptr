@@ -103,17 +103,22 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
     }
   };
 
-  const renderPrompt = ({ item }: { item: any }) => {
+  const renderPrompt = ({ item, index }: { item: any; index: number }) => {
     // Add safety check
     if (!item) {
-      console.log('⚠️ Rendering null/undefined item');
-      return null;
+      console.log('⚠️ Rendering null/undefined item at index:', index);
+      return (
+        <View style={{ padding: 20, backgroundColor: 'red' }}>
+          <Text style={{ color: 'white' }}>NULL ITEM at index {index}</Text>
+        </View>
+      );
     }
     
-    console.log('🔍 Rendering prompt item:', { id: item.id, name: item.name });
+    console.log('🔍 Rendering prompt item:', { index, id: item.id, name: item.name });
     
     return (
-      <View style={styles.promptCard}>
+      <View style={[styles.promptCard, { borderWidth: 2, borderColor: 'green' }]}>
+        <Text style={{ color: 'green', fontWeight: 'bold' }}>RENDER TEST {index}</Text>
         <View style={styles.promptHeader}>
           <View style={styles.promptInfo}>
             <Text style={styles.promptName}>{item.name || 'Untitled'}</Text>
@@ -278,16 +283,50 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
       ) : (
         <View style={{ flex: 1 }}>
           {/* Debug: Show raw count */}
+          <Text style={{ color: colors.text, padding: 10, textAlign: 'center', backgroundColor: 'yellow', color: 'black' }}>
+            📋 Rendering {prompts.length} prompts - Array: {Array.isArray(prompts) ? 'YES' : 'NO'}
+          </Text>
+          
+          {/* Simple list test */}
+          <View style={{ padding: 20 }}>
+            <Text style={{ color: colors.text, fontSize: 16, marginBottom: 10 }}>Simple List Test:</Text>
+            {prompts.map((item, index) => (
+              <View key={item.id || index} style={{ 
+                backgroundColor: colors.surface, 
+                padding: 10, 
+                marginBottom: 10, 
+                borderRadius: 8,
+                borderWidth: 1,
+                borderColor: colors.border
+              }}>
+                <Text style={{ color: colors.text, fontWeight: 'bold' }}>
+                  {index + 1}. {item.name || 'No name'}
+                </Text>
+                <Text style={{ color: colors.textSecondary, fontSize: 12 }}>
+                  ID: {item.id || 'No ID'}
+                </Text>
+                <Text style={{ color: colors.textSecondary, fontSize: 12 }}>
+                  Created: {item.createdAt || 'No date'}
+                </Text>
+              </View>
+            ))}
+          </View>
+          
           <Text style={{ color: colors.text, padding: 10, textAlign: 'center' }}>
-            📋 Rendering {prompts.length} prompts
+            FlatList Test:
           </Text>
           <FlatList
             data={prompts}
             renderItem={renderPrompt}
-            keyExtractor={(item) => item.id}
+            keyExtractor={(item, index) => item.id || `item-${index}`}
             style={styles.promptsList}
             contentContainerStyle={styles.promptsContent}
             showsVerticalScrollIndicator={false}
+            ListEmptyComponent={() => (
+              <Text style={{ color: colors.text, textAlign: 'center', padding: 20 }}>
+                FlatList is empty (this shouldn't show if prompts.length > 0)
+              </Text>
+            )}
           />
         </View>
       )}
