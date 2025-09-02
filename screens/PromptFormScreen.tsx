@@ -147,9 +147,9 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
     }
 
     try {
-      console.log('🔄 Calling savePrompt...');
+      console.log('🔄 Calling savePrompt from context...');
       await savePrompt(name, formData, generatedPrompt);
-      console.log('✅ Save successful, showing success alert');
+      console.log('✅ Save completed successfully');
       Alert.alert('Success', 'Prompt saved to history!');
     } catch (error) {
       console.error('❌ Error saving prompt:', error);
