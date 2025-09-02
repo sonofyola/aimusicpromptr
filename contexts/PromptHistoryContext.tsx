@@ -44,13 +44,24 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
         return;
       }
 
-      // Filter prompts for current user and parse the data
-      const userId = user.id || user.email || 'anonymous';
+      // Get all possible user identifiers for this user
+      const currentUserId = user.id || user.email || 'anonymous';
+      const userEmail = user.email;
+      const possibleUserIds = [currentUserId];
+      
+      // Add email to possible IDs if it's different from current ID
+      if (userEmail && userEmail !== currentUserId) {
+        possibleUserIds.push(userEmail);
+      }
+      
+      console.log('🔍 Looking for prompts with user IDs:', possibleUserIds);
+
+      // Filter prompts for current user using any of the possible IDs
       const filteredPrompts = userPrompts
         .filter((prompt: any) => {
           const promptUserId = prompt.user_id;
-          const matches = promptUserId === userId;
-          console.log('🔍 Filtering prompt:', { promptUserId, userId, matches });
+          const matches = possibleUserIds.includes(promptUserId);
+          console.log('🔍 Filtering prompt:', { promptUserId, possibleUserIds, matches });
           return matches;
         })
         .map((prompt: any) => {
@@ -115,8 +126,8 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
     }
 
     try {
-      // Use consistent user ID format
-      const userId = user.id || user.email || 'anonymous';
+      // Use email as primary identifier for consistency
+      const userId = user.email || user.id || 'anonymous';
       const promptData = {
         name,
         form_data: JSON.stringify(formData),
@@ -190,9 +201,18 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
     }
 
     try {
+      // Get all possible user identifiers for this user
+      const currentUserId = user.email || user.id || 'anonymous';
+      const userEmail = user.email;
+      const possibleUserIds = [currentUserId];
+      
+      // Add email to possible IDs if it's different from current ID
+      if (userEmail && userEmail !== currentUserId) {
+        possibleUserIds.push(userEmail);
+      }
+      
       // Get all user prompts and delete them
-      const userId = user.id || user.email || 'anonymous';
-      const userPrompts = prompts.filter(p => p.userId === userId);
+      const userPrompts = prompts.filter(p => possibleUserIds.includes(p.userId));
       console.log('🧹 Deleting', userPrompts.length, 'prompts');
       
       for (const prompt of userPrompts) {

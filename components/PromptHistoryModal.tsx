@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Modal, 
   View, 
@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../utils/theme';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
+import { useBasic } from '@basictech/expo';
 import IconFallback from './IconFallback';
 
 interface PromptHistoryModalProps {
@@ -32,7 +33,8 @@ export default function PromptHistoryModal({
   currentGeneratedPrompt 
 }: PromptHistoryModalProps) {
   const { colors } = useTheme();
-  const { prompts, deletePrompt } = usePromptHistory();
+  const { user } = useBasic();
+  const { prompts, deletePrompt, loadPrompts } = usePromptHistory();
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [saveName, setSaveName] = useState('');
   const styles = createStyles(colors);
@@ -182,6 +184,33 @@ export default function PromptHistoryModal({
             <IconFallback name="save" size={20} color="#fff" />
             <Text style={styles.saveCurrentButtonText}>Save Current Prompt</Text>
           </TouchableOpacity>
+          
+          {/* Debug and Reload Buttons */}
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+            <TouchableOpacity
+              style={[styles.saveCurrentButton, { backgroundColor: '#666', flex: 1 }]}
+              onPress={() => {
+                console.log('🔍 Debug Info:');
+                console.log('- User ID:', user?.id);
+                console.log('- User Email:', user?.email);
+                console.log('- Prompts count:', prompts.length);
+                console.log('- Prompts:', prompts.map(p => ({ id: p.id, name: p.name, userId: p.userId })));
+                Alert.alert('Debug Info', `User: ${user?.email}\nPrompts: ${prompts.length}\nCheck console for details`);
+              }}
+            >
+              <Text style={[styles.saveCurrentButtonText, { fontSize: 12 }]}>Debug</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity
+              style={[styles.saveCurrentButton, { backgroundColor: '#4CAF50', flex: 1 }]}
+              onPress={() => {
+                console.log('🔄 Force reloading prompts...');
+                loadPrompts();
+              }}
+            >
+              <Text style={[styles.saveCurrentButtonText, { fontSize: 12 }]}>Reload</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Prompts List */}
