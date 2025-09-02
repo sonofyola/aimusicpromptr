@@ -107,8 +107,10 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
 
   const savePrompt = async (name: string, formData: MusicPromptData, generatedPrompt: string) => {
     console.log('💾 Saving prompt:', { name, hasFormData: !!formData, hasPrompt: !!generatedPrompt });
+    console.log('💾 User info:', { userId: user?.id || user?.email, hasDb: !!db, isSignedIn });
 
     if (!db || !user) {
+      console.error('❌ Database not available or user not signed in', { hasDb: !!db, hasUser: !!user });
       throw new Error('Database not available or user not signed in');
     }
 
@@ -140,13 +142,18 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
           
           setPrompts(prev => {
             console.log('📝 Adding prompt to local state. Previous count:', prev.length);
-            return [newPrompt, ...prev];
+            const newPrompts = [newPrompt, ...prev];
+            console.log('📝 New prompts count:', newPrompts.length);
+            return newPrompts;
           });
         } catch (parseError) {
           console.error('❌ Error parsing saved prompt:', parseError);
           // Reload prompts to ensure consistency
           await loadPrompts();
         }
+      } else {
+        console.error('❌ No saved prompt returned from database');
+        throw new Error('Failed to save prompt - no data returned');
       }
     } catch (error) {
       console.error('❌ Error saving prompt to database:', error);

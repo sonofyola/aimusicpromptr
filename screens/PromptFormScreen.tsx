@@ -136,16 +136,23 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
   };
 
   const handleSavePrompt = async (name: string) => {
+    console.log('🔄 handleSavePrompt called with name:', name);
+    console.log('🔄 Current generatedPrompt:', generatedPrompt ? 'exists' : 'missing');
+    console.log('🔄 Current formData keys:', Object.keys(formData));
+
     if (!generatedPrompt) {
+      console.log('❌ No generated prompt to save');
       Alert.alert('No Prompt to Save', 'Please generate a prompt first before saving.');
       return;
     }
 
     try {
+      console.log('🔄 Calling savePrompt...');
       await savePrompt(name, formData, generatedPrompt);
+      console.log('✅ Save successful, showing success alert');
       Alert.alert('Success', 'Prompt saved to history!');
     } catch (error) {
-      console.error('Error saving prompt:', error);
+      console.error('❌ Error saving prompt:', error);
       Alert.alert('Error', 'Failed to save prompt. Please try again.');
     }
   };
