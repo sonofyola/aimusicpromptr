@@ -4,7 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { blogPosts, getFeaturedPosts, getAllCategories, searchPosts, type BlogPost } from '../data/blogPosts';
 
-export default function BlogScreen() {
+interface BlogScreenProps {
+  onNavigateToPrompter?: () => void;
+}
+
+export default function BlogScreen({ onNavigateToPrompter }: BlogScreenProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -113,7 +117,13 @@ export default function BlogScreen() {
             <Text style={styles.ctaDescription}>
               Use our AI Music Prompter to generate professional prompts for your next musical creation.
             </Text>
-            <TouchableOpacity style={styles.ctaButton}>
+            <TouchableOpacity 
+              style={styles.ctaButton}
+              onPress={() => {
+                setSelectedPost(null); // Close the post view
+                onNavigateToPrompter?.(); // Navigate to prompter
+              }}
+            >
               <MaterialIcons name="music-note" size={20} color="#ffffff" />
               <Text style={styles.ctaButtonText}>Try AI Music Prompter</Text>
             </TouchableOpacity>
@@ -138,6 +148,15 @@ export default function BlogScreen() {
         <View style={styles.header}>
           <Text style={styles.title}>📚 AI Music Blog</Text>
           <Text style={styles.subtitle}>Tips, tutorials, and insights for AI music creation</Text>
+          
+          {/* Quick Navigation to Prompter */}
+          <TouchableOpacity 
+            style={styles.quickNavButton}
+            onPress={onNavigateToPrompter}
+          >
+            <MaterialIcons name="music-note" size={16} color="#ffffff" />
+            <Text style={styles.quickNavButtonText}>Go to AI Prompter</Text>
+          </TouchableOpacity>
           
           {/* Social Follow Buttons */}
           <View style={styles.followSection}>
@@ -427,6 +446,23 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   
+  // Quick Navigation Button
+  quickNavButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#4CAF50',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 8,
+    marginBottom: 20,
+    gap: 6,
+  },
+  quickNavButtonText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+
   // Social Sharing Buttons
   socialButtons: {
     marginVertical: 20,
