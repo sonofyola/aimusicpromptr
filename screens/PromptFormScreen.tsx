@@ -9,10 +9,13 @@ import GeneratedPrompt from '../components/GeneratedPrompt';
 import TemplatesModal from '../components/TemplatesModal';
 import RandomTrackModal from '../components/RandomTrackModal';
 import UsageIndicator from '../components/UsageIndicator';
+import PromptHistoryModal from '../components/PromptHistoryModal';
+import { usePromptHistory } from '../contexts/PromptHistoryContext';
 import { formatPrompt } from '../utils/promptFormatter';
 import { musicData } from '../utils/musicData';
 import { PromptTemplate } from '../utils/promptTemplates';
 import { RandomTrackData } from '../utils/randomTrackGenerator';
+import { MusicPromptData } from '../types';
 
 interface PromptFormScreenProps {
   onNavigateToSubscription?: () => void;
@@ -20,33 +23,37 @@ interface PromptFormScreenProps {
 
 export default function PromptFormScreen({ onNavigateToSubscription }: PromptFormScreenProps) {
   const { user, db } = useBasic();
+  const { savePrompt } = usePromptHistory();
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   
   console.log('PromptFormScreen - onNavigateToSubscription:', !!onNavigateToSubscription); // Debug log
 
-  const [formData, setFormData] = useState({
-    genre: '',
-    mood: '',
-    tempo: '',
-    trackLength: '',
-    weirdness: '',
-    instruments: [],
-    vocals: '',
-    bass: '',
-    tone: '',
-    structure: '',
-    theme: '',
-    style: '',
+  const [formData, setFormData] = useState<MusicPromptData>({
+    subject: '',
+    genres_primary: [],
+    genres_electronic: [],
+    mood: [],
+    tempo_bpm: '',
+    key_scale: '',
     energy: '',
-    production: '',
-    customPrompt: ''
+    beat: [],
+    bass: [],
+    groove_swing: '',
+    vocal_gender: '',
+    vocal_delivery: '',
+    era: '',
+    master_notes: '',
+    length: '',
+    weirdness_level: '',
+    general_freeform: ''
   });
   const [generatedPrompt, setGeneratedPrompt] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [templatesVisible, setTemplatesVisible] = useState(false);
   const [randomTrackVisible, setRandomTrackVisible] = useState(false);
+  const [historyVisible, setHistoryVisible] = useState(false);
 
-  const updateField = (field: string, value: any) => {
+  const updateField = (field: keyof MusicPromptData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -58,7 +65,7 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
         try {
           let userData = await db.from('users').get(user.email || user.id);
           
-          // Create user record if it doesn\'t exist
+          // Create user record if it doesn't exist
           if (!userData) {
             const newUser = {
               id: user.email || user.id,
@@ -78,11 +85,11 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
           const usageLimit = Number(userData.usage_limit) || 10;
           const subscriptionStatus = String(userData.subscription_status) || 'free';
           
-          // Check if user has exceeded limit (unless they\'re pro with unlimited)
+          // Check if user has exceeded limit (unless they're pro with unlimited)
           if (subscriptionStatus !== 'pro' && usageLimit !== -1 && usageCount >= usageLimit) {
             Alert.alert(
               'Usage Limit Reached',
-              `You\'ve reached your monthly limit of ${usageLimit} prompts. Upgrade to Pro for unlimited access!`,
+              `You've reached your monthly limit of ${usageLimit} prompts. Upgrade to Pro for unlimited access!`,
               [
                 { text: 'OK', style: 'cancel' },
                 { 
@@ -104,18 +111,9 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
       const prompt = formatPrompt(formData);
       setGeneratedPrompt(prompt);
       
-      // Save to history and increment usage count if user is signed in
+      // Increment usage count if user is signed in
       if (user && db) {
         try {
-          await db.from('prompt_history').add({
-            name: `Prompt ${new Date().toLocaleDateString()}`,
-            user_id: user.email || user.id,
-            form_data: JSON.stringify(formData),
-            generated_prompt: prompt,
-            created_at: new Date().toISOString()
-          });
-          
-          // Increment usage count
           const userData = await db.from('users').get(user.email || user.id);
           const currentUsage = Number(userData?.usage_count) || 0;
           await db.from('users').update(user.email || user.id, {
@@ -126,7 +124,7 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
           // Trigger refresh of usage indicator
           setRefreshTrigger(prev => prev + 1);
         } catch (error) {
-          console.error('Error saving to history:', error);
+          console.error('Error updating usage count:', error);
         }
       }
     } catch (error) {
@@ -137,36 +135,92 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
     }
   };
 
+  const handleSavePrompt = async (name: string) => {
+    if (!generatedPrompt) {
+      Alert.alert('No Prompt to Save', 'Please generate a prompt first before saving.');
+      return;
+    }
+
+    try {
+      await savePrompt(name, formData, generatedPrompt);
+      Alert.alert('Success', 'Prompt saved to history!');
+    } catch (error) {
+      console.error('Error saving prompt:', error);
+      Alert.alert('Error', 'Failed to save prompt. Please try again.');
+    }
+  };
+
+  const handleLoadPrompt = (loadedFormData: MusicPromptData) => {
+    setFormData(loadedFormData);
+    setGeneratedPrompt(''); // Clear generated prompt when loading new form data
+  };
+
   const clearForm = () => {
     setFormData({
-      genre: '',
-      mood: '',
-      tempo: '',
-      trackLength: '',
-      weirdness: '',
-      instruments: [],
-      vocals: '',
-      bass: '',
-      tone: '',
-      structure: '',
-      theme: '',
-      style: '',
+      subject: '',
+      genres_primary: [],
+      genres_electronic: [],
+      mood: [],
+      tempo_bpm: '',
+      key_scale: '',
       energy: '',
-      production: '',
-      customPrompt: ''
+      beat: [],
+      bass: [],
+      groove_swing: '',
+      vocal_gender: '',
+      vocal_delivery: '',
+      era: '',
+      master_notes: '',
+      length: '',
+      weirdness_level: '',
+      general_freeform: ''
     });
     setGeneratedPrompt('');
   };
 
   const handleSelectTemplate = (template: PromptTemplate) => {
-    setFormData(template.formData);
+    // Merge template data with current form data, ensuring proper types
+    setFormData(prev => {
+      const newData = { ...prev };
+      
+      // Map template data to the correct structure
+      if (template.formData.subject) newData.subject = template.formData.subject;
+      if (template.formData.genres_primary) newData.genres_primary = template.formData.genres_primary;
+      if (template.formData.genres_electronic) newData.genres_electronic = template.formData.genres_electronic;
+      if (template.formData.mood) newData.mood = template.formData.mood;
+      if (template.formData.tempo_bpm) newData.tempo_bpm = template.formData.tempo_bpm;
+      if (template.formData.key_scale) newData.key_scale = template.formData.key_scale;
+      if (template.formData.energy) newData.energy = template.formData.energy;
+      if (template.formData.beat) newData.beat = template.formData.beat;
+      if (template.formData.bass) newData.bass = template.formData.bass;
+      if (template.formData.groove_swing) newData.groove_swing = template.formData.groove_swing;
+      if (template.formData.vocal_gender) newData.vocal_gender = template.formData.vocal_gender;
+      if (template.formData.vocal_delivery) newData.vocal_delivery = template.formData.vocal_delivery;
+      if (template.formData.era) newData.era = template.formData.era;
+      if (template.formData.master_notes) newData.master_notes = template.formData.master_notes;
+      if (template.formData.length) newData.length = template.formData.length;
+      if (template.formData.weirdness_level) newData.weirdness_level = template.formData.weirdness_level;
+      if (template.formData.general_freeform) newData.general_freeform = template.formData.general_freeform;
+      
+      return newData;
+    });
     setGeneratedPrompt('');
   };
 
   const handleUseRandomTrack = (trackData: RandomTrackData) => {
+    // Map the random track data to the correct format
     setFormData(prev => ({
       ...prev,
-      ...trackData
+      subject: trackData.theme || prev.subject,
+      genres_primary: trackData.genre ? [trackData.genre] : prev.genres_primary,
+      mood: trackData.mood ? [trackData.mood] : prev.mood,
+      tempo_bpm: trackData.tempo || prev.tempo_bpm,
+      energy: trackData.energy || prev.energy,
+      length: trackData.trackLength || prev.length,
+      weirdness_level: trackData.weirdness || prev.weirdness_level,
+      vocal_delivery: trackData.vocals || prev.vocal_delivery,
+      bass: trackData.bass ? [trackData.bass] : prev.bass,
+      general_freeform: prev.general_freeform // Keep existing freeform text
     }));
     setGeneratedPrompt('');
   };
@@ -199,103 +253,66 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
           >
             <Text style={styles.actionButtonText}>🎲 Random</Text>
           </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionButton} 
+            onPress={() => setHistoryVisible(true)}
+          >
+            <Text style={styles.actionButtonText}>📝 History</Text>
+          </TouchableOpacity>
         </View>
 
         <View style={styles.form}>
-          <PickerField
-            label="Genre"
-            value={formData.genre}
-            onValueChange={(value) => updateField('genre', value)}
-            items={musicData.genres}
-            placeholder="Select a genre..."
-          />
-
-          <PickerField
-            label="Mood"
-            value={formData.mood}
-            onValueChange={(value) => updateField('mood', value)}
-            items={musicData.moods}
-            placeholder="Select a mood..."
-          />
-
-          <PickerField
-            label="Tempo"
-            value={formData.tempo}
-            onValueChange={(value) => updateField('tempo', value)}
-            items={musicData.tempos}
-            placeholder="Select tempo..."
-          />
-
-          <PickerField
-            label="Track Length"
-            value={formData.trackLength}
-            onValueChange={(value) => updateField('trackLength', value)}
-            items={musicData.trackLengths}
-            placeholder="Select track length..."
-          />
-
-          <PickerField
-            label="Weirdness Level"
-            value={formData.weirdness}
-            onValueChange={(value) => updateField('weirdness', value)}
-            items={musicData.weirdnessLevels}
-            placeholder="Select weirdness level..."
-          />
-
-          <MultiSelectField
-            label="Instruments"
-            selectedValues={formData.instruments}
-            onSelectionChange={(values) => updateField('instruments', values)}
-            options={musicData.instruments}
-            placeholder="Select instruments..."
-          />
-
-          <PickerField
-            label="Vocals"
-            value={formData.vocals}
-            onValueChange={(value) => updateField('vocals', value)}
-            items={musicData.vocals}
-            placeholder="Select vocal style..."
-          />
-
-          <PickerField
-            label="Bass Style"
-            value={formData.bass}
-            onValueChange={(value) => updateField('bass', value)}
-            items={musicData.bassStyles}
-            placeholder="Select bass style..."
-          />
-
-          <PickerField
-            label="Tone"
-            value={formData.tone}
-            onValueChange={(value) => updateField('tone', value)}
-            items={musicData.tones}
-            placeholder="Select tone..."
-          />
-
-          <PickerField
-            label="Song Structure"
-            value={formData.structure}
-            onValueChange={(value) => updateField('structure', value)}
-            items={musicData.structures}
-            placeholder="Select structure..."
-          />
-
           <FormField
-            label="Theme/Subject"
-            value={formData.theme}
-            onChangeText={(value) => updateField('theme', value)}
+            label="Subject/Theme"
+            value={formData.subject}
+            onChangeText={(value) => updateField('subject', value)}
             placeholder="e.g., love, adventure, nostalgia..."
             multiline
           />
 
+          <MultiSelectField
+            label="Primary Genres"
+            selectedValues={formData.genres_primary}
+            onSelectionChange={(values) => updateField('genres_primary', values)}
+            options={musicData.genres}
+            placeholder="Select primary genres..."
+          />
+
+          <MultiSelectField
+            label="Electronic Genres"
+            selectedValues={formData.genres_electronic}
+            onSelectionChange={(values) => updateField('genres_electronic', values)}
+            options={musicData.genres.filter(genre => 
+              genre.toLowerCase().includes('electronic') || 
+              genre.toLowerCase().includes('techno') ||
+              genre.toLowerCase().includes('house') ||
+              genre.toLowerCase().includes('trance') ||
+              genre.toLowerCase().includes('dubstep')
+            )}
+            placeholder="Select electronic genres..."
+          />
+
+          <MultiSelectField
+            label="Mood"
+            selectedValues={formData.mood}
+            onSelectionChange={(values) => updateField('mood', values)}
+            options={musicData.moods}
+            placeholder="Select moods..."
+          />
+
+          <FormField
+            label="Tempo (BPM)"
+            value={formData.tempo_bpm}
+            onChangeText={(value) => updateField('tempo_bpm', value)}
+            placeholder="e.g., 120, 140, slow, fast..."
+          />
+
           <PickerField
-            label="Style"
-            value={formData.style}
-            onValueChange={(value) => updateField('style', value)}
-            items={musicData.styles}
-            placeholder="Select style..."
+            label="Key/Scale"
+            value={formData.key_scale}
+            onValueChange={(value) => updateField('key_scale', value)}
+            items={['C Major', 'G Major', 'D Major', 'A Major', 'E Major', 'B Major', 'F# Major', 'C# Major', 'F Major', 'Bb Major', 'Eb Major', 'Ab Major', 'Db Major', 'Gb Major', 'Cb Major', 'A Minor', 'E Minor', 'B Minor', 'F# Minor', 'C# Minor', 'G# Minor', 'D# Minor', 'A# Minor', 'D Minor', 'G Minor', 'C Minor', 'F Minor', 'Bb Minor', 'Eb Minor', 'Ab Minor']}
+            placeholder="Select key/scale..."
           />
 
           <PickerField
@@ -306,18 +323,82 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
             placeholder="Select energy level..."
           />
 
+          <MultiSelectField
+            label="Beat Style"
+            selectedValues={formData.beat}
+            onSelectionChange={(values) => updateField('beat', values)}
+            options={['4/4', '3/4', '6/8', '2/4', 'syncopated', 'straight', 'swing', 'shuffle', 'latin', 'polyrhythmic']}
+            placeholder="Select beat styles..."
+          />
+
+          <MultiSelectField
+            label="Bass Style"
+            selectedValues={formData.bass}
+            onSelectionChange={(values) => updateField('bass', values)}
+            options={musicData.bassStyles}
+            placeholder="Select bass styles..."
+          />
+
           <PickerField
-            label="Production Style"
-            value={formData.production}
-            onValueChange={(value) => updateField('production', value)}
-            items={musicData.productionStyles}
-            placeholder="Select production style..."
+            label="Groove/Swing"
+            value={formData.groove_swing}
+            onValueChange={(value) => updateField('groove_swing', value)}
+            items={['straight', 'swing', 'shuffle', 'latin groove', 'funk groove', 'jazz groove', 'rock groove']}
+            placeholder="Select groove style..."
+          />
+
+          <PickerField
+            label="Vocal Gender"
+            value={formData.vocal_gender}
+            onValueChange={(value) => updateField('vocal_gender', value)}
+            items={['male', 'female', 'mixed', 'choir', 'children', 'elderly']}
+            placeholder="Select vocal gender..."
+          />
+
+          <PickerField
+            label="Vocal Delivery"
+            value={formData.vocal_delivery}
+            onValueChange={(value) => updateField('vocal_delivery', value)}
+            items={musicData.vocals}
+            placeholder="Select vocal delivery..."
+          />
+
+          <PickerField
+            label="Era/Time Period"
+            value={formData.era}
+            onValueChange={(value) => updateField('era', value)}
+            items={['1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s', 'medieval', 'renaissance', 'baroque', 'classical', 'romantic', 'modern', 'contemporary', 'futuristic']}
+            placeholder="Select era..."
           />
 
           <FormField
-            label="Custom Instructions"
-            value={formData.customPrompt}
-            onChangeText={(value) => updateField('customPrompt', value)}
+            label="Master Notes"
+            value={formData.master_notes}
+            onChangeText={(value) => updateField('master_notes', value)}
+            placeholder="Additional production notes..."
+            multiline
+          />
+
+          <PickerField
+            label="Track Length"
+            value={formData.length}
+            onValueChange={(value) => updateField('length', value)}
+            items={musicData.trackLengths}
+            placeholder="Select track length..."
+          />
+
+          <PickerField
+            label="Weirdness Level"
+            value={formData.weirdness_level}
+            onValueChange={(value) => updateField('weirdness_level', value)}
+            items={musicData.weirdnessLevels}
+            placeholder="Select weirdness level..."
+          />
+
+          <FormField
+            label="General Freeform Instructions"
+            value={formData.general_freeform}
+            onChangeText={(value) => updateField('general_freeform', value)}
             placeholder="Add any specific instructions or details..."
             multiline
             numberOfLines={3}
@@ -367,6 +448,15 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
         visible={randomTrackVisible}
         onClose={() => setRandomTrackVisible(false)}
         onUseTrack={handleUseRandomTrack}
+      />
+
+      <PromptHistoryModal
+        visible={historyVisible}
+        onClose={() => setHistoryVisible(false)}
+        onLoadPrompt={handleLoadPrompt}
+        onSaveCurrentPrompt={handleSavePrompt}
+        currentFormData={formData}
+        currentGeneratedPrompt={generatedPrompt}
       />
     </SafeAreaView>
   );

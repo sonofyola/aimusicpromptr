@@ -19,7 +19,15 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
   const { db, user, isSignedIn } = useBasic();
 
   const loadPrompts = useCallback(async () => {
+    console.log('🔄 Loading prompts...', { 
+      hasDb: !!db, 
+      hasUser: !!user, 
+      isSignedIn,
+      userId: user?.id || user?.email 
+    });
+
     if (!db || !user) {
+      console.log('❌ No database or user available');
       setPrompts([]);
       return;
     }
@@ -27,13 +35,27 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
     setIsLoading(true);
     try {
       const userPrompts = await db.from('prompt_history').getAll();
+      console.log('📊 Raw prompts from database:', userPrompts?.length || 0);
       
+      if (!userPrompts || userPrompts.length === 0) {
+        console.log('📭 No prompts found in database');
+        setPrompts([]);
+        setIsLoading(false);
+        return;
+      }
+
       // Filter prompts for current user and parse the data
+      const userId = user.id || user.email;
       const filteredPrompts = userPrompts
-        .filter((prompt: any) => prompt.user_id === user.id)
+        .filter((prompt: any) => {
+          const promptUserId = prompt.user_id;
+          const matches = promptUserId === userId;
+          console.log('🔍 Filtering prompt:', { promptUserId, userId, matches });
+          return matches;
+        })
         .map((prompt: any) => {
           try {
-            return {
+            const parsed = {
               id: String(prompt.id),
               name: String(prompt.name),
               formData: JSON.parse(String(prompt.form_data)),
@@ -41,8 +63,10 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
               createdAt: String(prompt.created_at),
               userId: String(prompt.user_id),
             };
+            console.log('✅ Successfully parsed prompt:', parsed.name);
+            return parsed;
           } catch (parseError) {
-            console.error('Error parsing prompt data:', parseError);
+            console.error('❌ Error parsing prompt data:', parseError);
             return null;
           }
         })
@@ -51,9 +75,10 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
         );
       
+      console.log('✅ Filtered prompts for user:', filteredPrompts.length);
       setPrompts(filteredPrompts);
     } catch (error) {
-      console.error('Error loading prompts from database:', error);
+      console.error('❌ Error loading prompts from database:', error);
       setPrompts([]);
     } finally {
       setIsLoading(false);
@@ -61,33 +86,46 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
   }, [db, user]);
 
   useEffect(() => {
+    console.log('🔄 PromptHistoryProvider effect triggered', { 
+      isSignedIn, 
+      hasDb: !!db, 
+      hasUser: !!user 
+    });
+
     if (isSignedIn && db && user) {
       loadPrompts().catch(error => {
-        console.error('Failed to load prompts:', error);
+        console.error('❌ Failed to load prompts:', error);
         setPrompts([]);
         setIsLoading(false);
       });
     } else {
+      console.log('🚫 Not loading prompts - missing requirements');
       setPrompts([]);
       setIsLoading(false);
     }
   }, [isSignedIn, db, user, loadPrompts]);
 
   const savePrompt = async (name: string, formData: MusicPromptData, generatedPrompt: string) => {
+    console.log('💾 Saving prompt:', { name, hasFormData: !!formData, hasPrompt: !!generatedPrompt });
+
     if (!db || !user) {
       throw new Error('Database not available or user not signed in');
     }
 
     try {
+      const userId = user.id || user.email;
       const promptData = {
         name,
         form_data: JSON.stringify(formData),
         generated_prompt: generatedPrompt,
         created_at: new Date().toISOString(),
-        user_id: user.id,
+        user_id: userId,
       };
 
+      console.log('💾 Saving prompt data:', { ...promptData, form_data: '[JSON]' });
+
       const savedPrompt = await db.from('prompt_history').add(promptData);
+      console.log('✅ Prompt saved successfully:', savedPrompt?.id);
       
       if (savedPrompt) {
         try {
@@ -100,54 +138,67 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
             userId: String(savedPrompt.user_id),
           };
           
-          setPrompts(prev => [newPrompt, ...prev]);
+          setPrompts(prev => {
+            console.log('📝 Adding prompt to local state. Previous count:', prev.length);
+            return [newPrompt, ...prev];
+          });
         } catch (parseError) {
-          console.error('Error parsing saved prompt:', parseError);
+          console.error('❌ Error parsing saved prompt:', parseError);
           // Reload prompts to ensure consistency
           await loadPrompts();
         }
       }
     } catch (error) {
-      console.error('Error saving prompt to database:', error);
+      console.error('❌ Error saving prompt to database:', error);
       throw error;
     }
   };
 
   const deletePrompt = async (id: string) => {
+    console.log('🗑️ Deleting prompt:', id);
+
     if (!db) {
       throw new Error('Database not available');
     }
 
     try {
       await db.from('prompt_history').delete(id);
-      setPrompts(prev => prev.filter(p => p.id !== id));
+      setPrompts(prev => {
+        const filtered = prev.filter(p => p.id !== id);
+        console.log('✅ Prompt deleted. Remaining count:', filtered.length);
+        return filtered;
+      });
     } catch (error) {
-      console.error('Error deleting prompt from database:', error);
+      console.error('❌ Error deleting prompt from database:', error);
       throw error;
     }
   };
 
   const clearHistory = async () => {
+    console.log('🧹 Clearing all prompts for user');
+
     if (!db || !user) {
       throw new Error('Database not available or user not signed in');
     }
 
     try {
       // Get all user prompts and delete them
-      const userPrompts = prompts.filter(p => p.userId === user.id);
+      const userPrompts = prompts.filter(p => p.userId === (user.id || user.email));
+      console.log('🧹 Deleting', userPrompts.length, 'prompts');
       
       for (const prompt of userPrompts) {
         try {
           await db.from('prompt_history').delete(prompt.id);
         } catch (deleteError) {
-          console.error('Error deleting individual prompt:', deleteError);
+          console.error('❌ Error deleting individual prompt:', deleteError);
           // Continue with other deletions
         }
       }
       
       setPrompts([]);
+      console.log('✅ All prompts cleared');
     } catch (error) {
-      console.error('Error clearing prompts from database:', error);
+      console.error('❌ Error clearing prompts from database:', error);
       throw error;
     }
   };

@@ -1,20 +1,4 @@
-interface FormData {
-  genre: string;
-  mood: string;
-  tempo: string;
-  trackLength: string;
-  weirdness: string;
-  instruments: string[];
-  vocals: string;
-  bass: string;
-  tone: string;
-  structure: string;
-  theme: string;
-  style: string;
-  energy: string;
-  production: string;
-  customPrompt: string;
-}
+import { MusicPromptData } from '../types';
 
 interface GenreDetails {
   characteristics: string[];
@@ -132,203 +116,108 @@ function getMoodDetails(mood: string): MoodDetails {
   };
 }
 
-function generateTempoDescription(tempo: string): string {
-  const tempoDescriptions: Record<string, string> = {
-    'Very Slow (60-80 BPM)': 'extremely relaxed pace with spacious timing, allowing each musical element to breathe and develop naturally',
-    'Slow (80-100 BPM)': 'deliberate and contemplative tempo that creates space for emotional expression and detailed musical development',
-    'Medium (100-120 BPM)': 'comfortable walking pace that balances energy with accessibility, perfect for both active listening and background ambience',
-    'Fast (120-140 BPM)': 'energetic and driving tempo that creates forward momentum and encourages physical response',
-    'Very Fast (140+ BPM)': 'high-energy pace that generates excitement and intensity, demanding attention and creating urgency'
-  };
-  
-  return tempoDescriptions[tempo] || 'appropriately paced for the musical context';
-}
-
-function generateStructureDescription(structure: string): string {
-  const structureDescriptions: Record<string, string> = {
-    'Verse-Chorus': 'traditional song structure with distinct verse sections that build narrative tension, followed by memorable chorus sections that provide emotional release and melodic hooks',
-    'AABA': 'classic 32-bar form with two identical A sections establishing the main theme, a contrasting B section (bridge) that provides harmonic and melodic variation, and a return to the A section for resolution',
-    'Free Form': 'organic, non-repetitive structure that evolves naturally, allowing musical ideas to develop and transform without predetermined constraints',
-    'Minimalist': 'repetitive structure with subtle variations, focusing on gradual evolution of simple musical elements through layering, filtering, and textural changes',
-    'Build-up/Drop': 'electronic music structure featuring extended tension-building sections with rising energy, followed by explosive release sections with full arrangement and maximum impact'
-  };
-  
-  return structureDescriptions[structure] || 'well-organized musical structure that serves the artistic vision';
-}
-
-function generateInstrumentDetails(instruments: string[]): string {
-  const instrumentDescriptions: Record<string, string> = {
-    'Piano': 'expressive piano with dynamic touch sensitivity, rich harmonic content, and natural acoustic resonance',
-    'Guitar': 'guitar with authentic string resonance, natural fret noise, and expressive playing techniques including bends, slides, and vibrato',
-    'Drums': 'full drum kit with punchy kick, crisp snare, detailed hi-hats, and natural room ambience',
-    'Bass': 'deep, foundational bass with clear note definition, appropriate sustain, and rhythmic precision',
-    'Violin': 'expressive violin with natural bow articulation, string resonance, and dynamic expression',
-    'Synthesizer': 'versatile synthesizer with rich harmonic content, smooth parameter modulation, and creative sound design',
-    'Saxophone': 'warm saxophone with natural breath sounds, expressive vibrato, and authentic jazz articulation',
-    'Trumpet': 'bright trumpet with natural brass resonance, precise attack, and expressive dynamic range',
-    'Flute': 'ethereal flute with gentle breath sounds, smooth legato passages, and delicate high-frequency content',
-    'Cello': 'rich cello with warm low-end resonance, expressive bowing techniques, and natural string harmonics'
-  };
-  
-  if (instruments.length === 0) return '';
-  
-  const details = instruments.map(instrument => 
-    instrumentDescriptions[instrument] || `${instrument.toLowerCase()} with authentic sound characteristics and expressive performance qualities`
-  );
-  
-  return details.join(', ');
-}
-
-function generateVocalDescription(vocals: string): string {
-  const vocalDescriptions: Record<string, string> = {
-    'Male Lead': 'confident male lead vocals with natural breath sounds, clear articulation, and expressive dynamic range that conveys emotion authentically',
-    'Female Lead': 'expressive female lead vocals with smooth tone, natural vibrato, and emotional depth that connects with the listener',
-    'Harmonies': 'rich vocal harmonies with careful voice leading, balanced blend, and supportive arrangement that enhances the main melody',
-    'Choir': 'full choir arrangement with multiple voice parts, natural blend, and spatial positioning that creates an immersive vocal landscape',
-    'Rap': 'rhythmic rap vocals with clear articulation, natural flow, and authentic delivery that matches the beat perfectly',
-    'Acapella': 'pure vocal arrangement without instrumental accompaniment, featuring rich harmonies, vocal percussion, and creative vocal techniques',
-    'Instrumental': 'purely instrumental composition focusing on melodic instruments and musical interplay without vocal elements'
-  };
-  
-  return vocalDescriptions[vocals] || 'vocal elements that serve the musical arrangement effectively';
-}
-
-function generateBassDescription(bass: string): string {
-  const bassDescriptions: Record<string, string> = {
-    'Deep Bass': 'profound sub-bass frequencies (20-60 Hz) that create physical impact and foundational support, felt as much as heard',
-    'Heavy Bass': 'powerful, aggressive bass presence with strong attack, sustained energy, and commanding low-end dominance',
-    'Sub Bass': 'pure sub-bass tones focusing on the lowest audible frequencies, providing invisible foundation and physical sensation',
-    'Punchy Bass': 'tight, percussive bass with sharp attack transients, quick decay, and rhythmic precision that cuts through the mix',
-    'Warm Bass': 'rich, rounded bass tones with harmonic content, smooth sustain, and inviting musical character',
-    'Tight Bass': 'controlled, precise bass with clean definition, minimal resonance, and professional polish',
-    'Boomy Bass': 'resonant bass with extended decay, room-like qualities, and natural acoustic characteristics',
-    'Distorted Bass': 'harmonically saturated bass with overdrive character, aggressive edge, and powerful presence',
-    'Clean Bass': 'pure, unprocessed bass tones with natural clarity, transparent quality, and authentic instrument character',
-    'Funky Bass': 'rhythmically complex bass with syncopated patterns, percussive techniques, and groove-oriented playing style'
-  };
-  
-  return bassDescriptions[bass] || 'bass elements that provide appropriate low-end foundation';
-}
-
-function generateWeirdnessDescription(weirdness: string): string {
-  const weirdnessDescriptions: Record<string, string> = {
-    'Very Normal (0-20%)': 'conventional musical elements following established genre traditions, familiar chord progressions, standard song structures, and accessible melodic content that appeals to mainstream audiences',
-    'Slightly Unusual (20-40%)': 'subtle creative departures from convention including occasional unexpected chord changes, minor structural variations, and gentle genre-blending elements that maintain accessibility while adding interest',
-    'Moderately Weird (40-60%)': 'noticeable experimental elements including unconventional song structures, creative instrumentation choices, unusual harmonic progressions, and genre-fusion approaches that challenge expectations while remaining engaging',
-    'Very Weird (60-80%)': 'significantly experimental content featuring abstract musical concepts, dissonant harmonies, non-traditional structures, and creative sound design that pushes artistic boundaries',
-    'Extremely Experimental (80-95%)': 'highly avant-garde approach with abstract musical concepts, atonal harmonies, non-traditional sound sources, and challenging artistic statements that prioritize innovation over accessibility',
-    'Completely Abstract (95-100%)': 'pure sonic exploration without conventional musical elements, focusing on texture, atmosphere, and conceptual sound art rather than traditional melody, harmony, or rhythm'
-  };
-  
-  return weirdnessDescriptions[weirdness] || 'appropriate level of creative experimentation for the artistic context';
-}
-
-function generateToneDescription(tone: string): string {
-  const toneDescriptions: Record<string, string> = {
-    'Warm': 'warm, inviting tonal qualities with rich harmonic content and comfortable frequency response',
-    'Bright': 'bright, clear tonal characteristics with enhanced high-frequency presence and crisp definition',
-    'Dark': 'dark, moody tonal palette with emphasis on lower frequencies and subdued high-end',
-    'Cold': 'cold, precise tonal qualities with clean, analytical frequency response and minimal warmth',
-    'Rich': 'rich, full-bodied tonal characteristics with complex harmonic content and depth',
-    'Thin': 'thin, focused tonal qualities with minimal low-end and concentrated mid-range presence',
-    'Full': 'full, expansive tonal range with balanced frequency spectrum and substantial presence',
-    'Hollow': 'hollow, resonant tonal qualities with scooped mid-range and atmospheric character',
-    'Crisp': 'crisp, well-defined tonal characteristics with sharp transients and clear articulation',
-    'Smooth': 'smooth, polished tonal qualities with gentle frequency response and flowing character',
-    'Rough': 'rough, textured tonal characteristics with harmonic distortion and gritty character',
-    'Clean': 'clean, pristine tonal qualities with minimal processing and natural frequency response',
-    'Dirty': 'dirty, saturated tonal characteristics with harmonic distortion and aggressive character',
-    'Vintage': 'vintage-inspired tonal qualities with analog warmth and period-appropriate character',
-    'Modern': 'modern, contemporary tonal characteristics with digital precision and current production standards'
-  };
-  
-  return toneDescriptions[tone] || 'distinctive tonal characteristics that serve the musical arrangement';
-}
-
-export function formatPrompt(formData: FormData): string {
+export function formatPrompt(formData: MusicPromptData): string {
   const promptParts: string[] = [];
   
   // Start with genre foundation
-  if (formData.genre) {
-    promptParts.push(`Create a ${formData.genre.toLowerCase()} track`);
+  if (formData.genres_primary.length > 0) {
+    const primaryGenre = formData.genres_primary[0];
+    promptParts.push(`Create a ${primaryGenre.toLowerCase()} track`);
     
-    if (formData.style) {
-      promptParts.push(`with ${formData.style.toLowerCase()} influences`);
+    if (formData.genres_primary.length > 1) {
+      const additionalGenres = formData.genres_primary.slice(1).join(', ');
+      promptParts.push(`with ${additionalGenres.toLowerCase()} influences`);
     }
-  } else if (formData.style) {
-    promptParts.push(`Create a ${formData.style.toLowerCase()} style track`);
+    
+    if (formData.genres_electronic.length > 0) {
+      const electronicGenres = formData.genres_electronic.join(', ');
+      promptParts.push(`incorporating ${electronicGenres.toLowerCase()} elements`);
+    }
+  } else if (formData.genres_electronic.length > 0) {
+    const electronicGenres = formData.genres_electronic.join(', ');
+    promptParts.push(`Create an electronic track with ${electronicGenres.toLowerCase()} style`);
   } else {
     promptParts.push('Create a musical track');
   }
   
-  // Add mood and energy
-  if (formData.mood) {
-    const moodDetails = getMoodDetails(formData.mood);
-    promptParts.push(`with a ${formData.mood.toLowerCase()} mood featuring ${moodDetails.musicalElements.slice(0, 2).join(' and ')}`);
+  // Add subject/theme
+  if (formData.subject) {
+    promptParts.push(`centered around ${formData.subject.toLowerCase()}`);
   }
   
-  if (formData.energy && formData.energy !== formData.mood) {
+  // Add mood
+  if (formData.mood.length > 0) {
+    const moods = formData.mood.join(', ');
+    promptParts.push(`with a ${moods.toLowerCase()} mood`);
+  }
+  
+  // Add energy
+  if (formData.energy) {
     promptParts.push(`and ${formData.energy.toLowerCase()} energy`);
   }
   
-  // Add tone
-  if (formData.tone) {
-    const toneDesc = generateToneDescription(formData.tone);
-    promptParts.push(`with ${toneDesc}`);
+  // Add tempo
+  if (formData.tempo_bpm) {
+    promptParts.push(`at ${formData.tempo_bpm} tempo`);
   }
   
-  // Add tempo and length
-  if (formData.tempo) {
-    promptParts.push(`at ${formData.tempo.toLowerCase()}`);
+  // Add key/scale
+  if (formData.key_scale) {
+    promptParts.push(`in ${formData.key_scale}`);
   }
   
-  if (formData.trackLength) {
-    promptParts.push(`lasting ${formData.trackLength.toLowerCase()}`);
+  // Add length
+  if (formData.length) {
+    promptParts.push(`lasting ${formData.length.toLowerCase()}`);
   }
   
-  // Add instrumentation
-  if (formData.instruments.length > 0) {
-    const instrumentDetails = generateInstrumentDetails(formData.instruments);
-    promptParts.push(`featuring ${instrumentDetails}`);
-  }
-  
-  // Add vocals
-  if (formData.vocals) {
-    const vocalDesc = generateVocalDescription(formData.vocals);
-    promptParts.push(`with ${vocalDesc}`);
+  // Add beat style
+  if (formData.beat.length > 0) {
+    const beats = formData.beat.join(', ');
+    promptParts.push(`with ${beats} rhythm`);
   }
   
   // Add bass
-  if (formData.bass) {
-    const bassDesc = generateBassDescription(formData.bass);
-    promptParts.push(`built on ${bassDesc}`);
+  if (formData.bass.length > 0) {
+    const bassStyles = formData.bass.join(', ');
+    promptParts.push(`featuring ${bassStyles.toLowerCase()} bass`);
   }
   
-  // Add structure
-  if (formData.structure) {
-    const structureDesc = generateStructureDescription(formData.structure);
-    promptParts.push(`using ${structureDesc}`);
+  // Add groove/swing
+  if (formData.groove_swing) {
+    promptParts.push(`with ${formData.groove_swing} groove`);
   }
   
-  // Add production style
-  if (formData.production) {
-    promptParts.push(`with ${formData.production.toLowerCase()} production quality`);
+  // Add vocals
+  if (formData.vocal_gender || formData.vocal_delivery) {
+    let vocalDesc = '';
+    if (formData.vocal_gender) {
+      vocalDesc += formData.vocal_gender;
+    }
+    if (formData.vocal_delivery) {
+      vocalDesc += (vocalDesc ? ' ' : '') + formData.vocal_delivery;
+    }
+    promptParts.push(`with ${vocalDesc.toLowerCase()} vocals`);
+  }
+  
+  // Add era
+  if (formData.era) {
+    promptParts.push(`in ${formData.era} style`);
   }
   
   // Add weirdness level
-  if (formData.weirdness) {
-    const weirdnessDesc = generateWeirdnessDescription(formData.weirdness);
-    promptParts.push(`incorporating ${weirdnessDesc}`);
+  if (formData.weirdness_level) {
+    promptParts.push(`with ${formData.weirdness_level.toLowerCase()} experimental elements`);
   }
   
-  // Add theme
-  if (formData.theme) {
-    promptParts.push(`centered around ${formData.theme.toLowerCase()}`);
+  // Add master notes
+  if (formData.master_notes) {
+    promptParts.push(`including ${formData.master_notes}`);
   }
   
-  // Add custom instructions
-  if (formData.customPrompt) {
-    promptParts.push(`while including ${formData.customPrompt}`);
+  // Add general freeform instructions
+  if (formData.general_freeform) {
+    promptParts.push(`while incorporating ${formData.general_freeform}`);
   }
   
   // Add quality directive
