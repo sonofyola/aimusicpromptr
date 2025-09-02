@@ -283,50 +283,61 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
       ) : (
         <View style={{ flex: 1 }}>
           {/* Debug: Show raw count */}
-          <Text style={{ color: colors.text, padding: 10, textAlign: 'center', backgroundColor: 'yellow', color: 'black' }}>
+          <Text style={{ color: 'black', padding: 10, textAlign: 'center', backgroundColor: 'yellow' }}>
             📋 Rendering {prompts.length} prompts - Array: {Array.isArray(prompts) ? 'YES' : 'NO'}
           </Text>
           
-          {/* Simple list test */}
-          <View style={{ padding: 20 }}>
-            <Text style={{ color: colors.text, fontSize: 16, marginBottom: 10 }}>Simple List Test:</Text>
-            {prompts.map((item, index) => (
-              <View key={item.id || index} style={{ 
-                backgroundColor: colors.surface, 
-                padding: 10, 
-                marginBottom: 10, 
-                borderRadius: 8,
-                borderWidth: 1,
-                borderColor: colors.border
-              }}>
-                <Text style={{ color: colors.text, fontWeight: 'bold' }}>
-                  {index + 1}. {item.name || 'No name'}
-                </Text>
-                <Text style={{ color: colors.textSecondary, fontSize: 12 }}>
-                  ID: {item.id || 'No ID'}
-                </Text>
-                <Text style={{ color: colors.textSecondary, fontSize: 12 }}>
-                  Created: {item.createdAt || 'No date'}
-                </Text>
-              </View>
-            ))}
-          </View>
-          
-          <Text style={{ color: colors.text, padding: 10, textAlign: 'center' }}>
-            FlatList Test:
+          {/* Minimal FlatList Test */}
+          <Text style={{ color: colors.text, padding: 10, textAlign: 'center', backgroundColor: 'blue', color: 'white' }}>
+            Minimal FlatList Test:
           </Text>
           <FlatList
             data={prompts}
-            renderItem={renderPrompt}
-            keyExtractor={(item, index) => item.id || `item-${index}`}
-            style={styles.promptsList}
-            contentContainerStyle={styles.promptsContent}
-            showsVerticalScrollIndicator={false}
-            ListEmptyComponent={() => (
-              <Text style={{ color: colors.text, textAlign: 'center', padding: 20 }}>
-                FlatList is empty (this shouldn't show if prompts.length > 0)
-              </Text>
-            )}
+            renderItem={({ item, index }) => {
+              console.log('🎯 FlatList renderItem called:', { index, itemId: item?.id, itemName: item?.name });
+              return (
+                <View style={{ 
+                  backgroundColor: 'lightgreen', 
+                  padding: 20, 
+                  margin: 10, 
+                  borderRadius: 8,
+                  borderWidth: 3,
+                  borderColor: 'darkgreen'
+                }}>
+                  <Text style={{ color: 'black', fontSize: 18, fontWeight: 'bold' }}>
+                    ITEM {index}: {item?.name || 'NO NAME'}
+                  </Text>
+                  <Text style={{ color: 'black' }}>
+                    ID: {item?.id || 'NO ID'}
+                  </Text>
+                </View>
+              );
+            }}
+            keyExtractor={(item, index) => {
+              const key = item?.id || `fallback-${index}`;
+              console.log('🔑 FlatList keyExtractor:', { index, key });
+              return key;
+            }}
+            style={{ flex: 1, backgroundColor: 'pink' }}
+            contentContainerStyle={{ padding: 10, backgroundColor: 'lightblue' }}
+            ListEmptyComponent={() => {
+              console.log('📭 FlatList ListEmptyComponent rendered');
+              return (
+                <Text style={{ color: 'red', textAlign: 'center', padding: 20, fontSize: 18 }}>
+                  FLATLIST THINKS IT'S EMPTY!
+                </Text>
+              );
+            }}
+            ListHeaderComponent={() => {
+              console.log('📋 FlatList ListHeaderComponent rendered');
+              return (
+                <Text style={{ color: 'purple', textAlign: 'center', padding: 10, fontSize: 16 }}>
+                  FLATLIST HEADER - Data length: {prompts.length}
+                </Text>
+              );
+            }}
+            onLayout={() => console.log('📐 FlatList onLayout called')}
+            onContentSizeChange={(w, h) => console.log('📏 FlatList content size:', { w, h })}
           />
         </View>
       )}
