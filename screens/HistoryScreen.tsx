@@ -21,10 +21,27 @@ interface HistoryScreenProps {
 
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
-  const { prompts, deletePrompt, isLoading } = usePromptHistory();
+  const { prompts, deletePrompt, isLoading, loadPrompts } = usePromptHistory();
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
+
+  // Debug logging
+  console.log('🔍 HistoryScreen render:', {
+    promptsLength: prompts.length,
+    isLoading,
+    promptsData: prompts.map(p => ({ id: p.id, name: p.name }))
+  });
+
+  const handleRefresh = async () => {
+    console.log('🔄 Manual refresh triggered');
+    try {
+      await loadPrompts();
+      console.log('✅ Manual refresh completed');
+    } catch (error) {
+      console.error('❌ Manual refresh failed:', error);
+    }
+  };
 
   const handleDeletePrompt = (promptId: string, promptName: string) => {
     Alert.alert(
@@ -182,6 +199,14 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         <Text style={styles.subtitle}>
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
+        
+        {/* Debug Refresh Button */}
+        <TouchableOpacity 
+          style={styles.refreshButton}
+          onPress={handleRefresh}
+        >
+          <Text style={styles.refreshButtonText}>🔄 Refresh</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Prompts List */}
@@ -390,14 +415,14 @@ const createStyles = (colors: any) => StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  testButton: {
-    backgroundColor: '#FF6B6B',
+  refreshButton: {
+    backgroundColor: '#2196F3',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
     marginTop: 10,
   },
-  testButtonText: {
+  refreshButtonText: {
     color: 'white',
     fontSize: 14,
     fontWeight: '600',
