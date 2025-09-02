@@ -200,6 +200,11 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
         
+        {/* Debug Info */}
+        <Text style={{ color: colors.text, fontSize: 12, marginTop: 5 }}>
+          Debug: {prompts.length} prompts in state, isLoading: {isLoading ? 'true' : 'false'}
+        </Text>
+        
         {/* Debug Refresh Button */}
         <TouchableOpacity 
           style={styles.refreshButton}
@@ -231,14 +236,26 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           )}
         </View>
       ) : (
-        <FlatList
-          data={prompts}
-          renderItem={renderPrompt}
-          keyExtractor={(item) => item.id}
-          style={styles.promptsList}
-          contentContainerStyle={styles.promptsContent}
-          showsVerticalScrollIndicator={false}
-        />
+        <>
+          {/* Debug: Show raw prompt data */}
+          <View style={{ padding: 20, backgroundColor: colors.surface, margin: 10 }}>
+            <Text style={{ color: colors.text, fontWeight: 'bold' }}>Debug - Raw Prompts:</Text>
+            {prompts.map((prompt, index) => (
+              <Text key={prompt.id} style={{ color: colors.text, fontSize: 12 }}>
+                {index + 1}. {prompt.name} (ID: {prompt.id})
+              </Text>
+            ))}
+          </View>
+          
+          <FlatList
+            data={prompts}
+            renderItem={renderPrompt}
+            keyExtractor={(item) => item.id}
+            style={styles.promptsList}
+            contentContainerStyle={styles.promptsContent}
+            showsVerticalScrollIndicator={false}
+          />
+        </>
       )}
 
       {/* Custom Prompt Modal */}

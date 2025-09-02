@@ -18,6 +18,14 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
   const [isLoading, setIsLoading] = useState(false);
   const { db, user, isSignedIn } = useBasic();
 
+  // Debug prompts state changes
+  React.useEffect(() => {
+    console.log('🔄 Prompts state changed:', {
+      count: prompts.length,
+      promptNames: prompts.map(p => p.name)
+    });
+  }, [prompts]);
+
   const loadPrompts = useCallback(async () => {
     console.log('🔄 Loading prompts...', { 
       hasDb: !!db, 
@@ -88,6 +96,7 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
       
       console.log('✅ Filtered prompts for user:', filteredPrompts.length);
       setPrompts(filteredPrompts);
+      console.log('🔄 State updated with prompts:', filteredPrompts.length);
     } catch (error) {
       console.error('❌ Error loading prompts from database:', error);
       setPrompts([]);
