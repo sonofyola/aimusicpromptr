@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
 import { useTheme } from '../utils/theme';
+import { useBasic } from '@basictech/expo';
 import IconFallback from '../components/IconFallback';
 import PromptModal from '../components/PromptModal';
 import * as Clipboard from 'expo-clipboard';
@@ -22,6 +23,7 @@ interface HistoryScreenProps {
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading, loadPrompts } = usePromptHistory();
+  const { user } = useBasic();
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
@@ -203,6 +205,11 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         {/* Debug Info */}
         <Text style={{ color: colors.text, fontSize: 12, marginTop: 5 }}>
           Debug: {prompts.length} prompts in state, isLoading: {isLoading ? 'true' : 'false'}
+        </Text>
+        
+        {/* Debug user info */}
+        <Text style={{ color: colors.text, fontSize: 12, marginTop: 5 }}>
+          User: {JSON.stringify({ id: user?.id, email: user?.email })}
         </Text>
         
         {/* Debug Refresh Button */}
