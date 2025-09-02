@@ -282,62 +282,97 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          {/* Debug: Show raw count */}
+          {/* Debug: Show raw count and data structure */}
           <Text style={{ color: 'black', padding: 10, textAlign: 'center', backgroundColor: 'yellow' }}>
             📋 Rendering {prompts.length} prompts - Array: {Array.isArray(prompts) ? 'YES' : 'NO'}
           </Text>
           
-          {/* Minimal FlatList Test */}
-          <Text style={{ color: colors.text, padding: 10, textAlign: 'center', backgroundColor: 'blue', color: 'white' }}>
-            Minimal FlatList Test:
+          {/* Log the actual data structure */}
+          {(() => {
+            console.log('🔍 Full prompts data structure:');
+            prompts.forEach((prompt, index) => {
+              console.log(`Prompt ${index}:`, {
+                id: prompt?.id,
+                name: prompt?.name,
+                hasFormData: !!prompt?.formData,
+                hasGeneratedPrompt: !!prompt?.generatedPrompt,
+                createdAt: prompt?.createdAt,
+                keys: Object.keys(prompt || {}),
+                isObject: typeof prompt === 'object',
+                isNull: prompt === null,
+                isUndefined: prompt === undefined
+              });
+            });
+            return null;
+          })()}
+          
+          {/* Test with hardcoded simple data */}
+          <Text style={{ color: 'white', padding: 10, textAlign: 'center', backgroundColor: 'red' }}>
+            Test with Simple Data:
+          </Text>
+          <FlatList
+            data={[
+              { id: '1', name: 'Test 1' },
+              { id: '2', name: 'Test 2' },
+              { id: '3', name: 'Test 3' }
+            ]}
+            renderItem={({ item, index }) => {
+              console.log('🧪 Simple test renderItem called:', { index, item });
+              return (
+                <View style={{ 
+                  backgroundColor: 'orange', 
+                  padding: 15, 
+                  margin: 5, 
+                  borderRadius: 5
+                }}>
+                  <Text style={{ color: 'black', fontWeight: 'bold' }}>
+                    SIMPLE TEST {index}: {item.name}
+                  </Text>
+                </View>
+              );
+            }}
+            keyExtractor={(item) => item.id}
+            style={{ maxHeight: 200, backgroundColor: 'lightgray' }}
+          />
+          
+          {/* Test with actual prompts data */}
+          <Text style={{ color: 'white', padding: 10, textAlign: 'center', backgroundColor: 'purple' }}>
+            Test with Actual Prompts:
           </Text>
           <FlatList
             data={prompts}
             renderItem={({ item, index }) => {
-              console.log('🎯 FlatList renderItem called:', { index, itemId: item?.id, itemName: item?.name });
+              console.log('🎯 Actual prompts renderItem called:', { 
+                index, 
+                itemType: typeof item,
+                itemId: item?.id,
+                itemName: item?.name,
+                itemKeys: item ? Object.keys(item) : 'no keys'
+              });
               return (
                 <View style={{ 
                   backgroundColor: 'lightgreen', 
-                  padding: 20, 
-                  margin: 10, 
-                  borderRadius: 8,
-                  borderWidth: 3,
-                  borderColor: 'darkgreen'
+                  padding: 15, 
+                  margin: 5, 
+                  borderRadius: 5,
+                  borderWidth: 2,
+                  borderColor: 'green'
                 }}>
-                  <Text style={{ color: 'black', fontSize: 18, fontWeight: 'bold' }}>
-                    ITEM {index}: {item?.name || 'NO NAME'}
+                  <Text style={{ color: 'black', fontWeight: 'bold' }}>
+                    ACTUAL ITEM {index}: {item?.name || 'NO NAME'}
                   </Text>
-                  <Text style={{ color: 'black' }}>
-                    ID: {item?.id || 'NO ID'}
+                  <Text style={{ color: 'black', fontSize: 12 }}>
+                    Type: {typeof item} | ID: {item?.id || 'NO ID'}
                   </Text>
                 </View>
               );
             }}
             keyExtractor={(item, index) => {
               const key = item?.id || `fallback-${index}`;
-              console.log('🔑 FlatList keyExtractor:', { index, key });
+              console.log('🔑 Actual prompts keyExtractor:', { index, key, itemType: typeof item });
               return key;
             }}
-            style={{ flex: 1, backgroundColor: 'pink' }}
-            contentContainerStyle={{ padding: 10, backgroundColor: 'lightblue' }}
-            ListEmptyComponent={() => {
-              console.log('📭 FlatList ListEmptyComponent rendered');
-              return (
-                <Text style={{ color: 'red', textAlign: 'center', padding: 20, fontSize: 18 }}>
-                  FLATLIST THINKS IT'S EMPTY!
-                </Text>
-              );
-            }}
-            ListHeaderComponent={() => {
-              console.log('📋 FlatList ListHeaderComponent rendered');
-              return (
-                <Text style={{ color: 'purple', textAlign: 'center', padding: 10, fontSize: 16 }}>
-                  FLATLIST HEADER - Data length: {prompts.length}
-                </Text>
-              );
-            }}
-            onLayout={() => console.log('📐 FlatList onLayout called')}
-            onContentSizeChange={(w, h) => console.log('📏 FlatList content size:', { w, h })}
+            style={{ flex: 1, backgroundColor: 'lightblue' }}
           />
         </View>
       )}
