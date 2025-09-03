@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useBasic } from '@basictech/expo';
@@ -224,15 +224,6 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-        <View style={styles.compactHeader}>
-          <Image 
-            source={require('../assets/images/ff0f3bfe-d5db-43e6-a3d1-2553a8a65707.png')}
-            style={styles.compactLogoImage}
-            resizeMode="contain"
-          />
-          <Text style={styles.compactTitle}>AI Music Prompter</Text>
-        </View>
-
         {/* Usage Indicator */}
         <UsageIndicator 
           onUpgradePress={onNavigateToSubscription}
@@ -495,44 +486,6 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-  },
-  compactHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 15,
-    paddingHorizontal: 20,
-  },
-  compactLogoImage: {
-    width: 24,
-    height: 24,
-    marginRight: 8,
-  },
-  compactTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#ffffff',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  logoImage: {
-    width: 32,
-    height: 32,
-    marginRight: 12,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#cccccc',
-    textAlign: 'center',
   },
   actionButtons: {
     flexDirection: 'row',
