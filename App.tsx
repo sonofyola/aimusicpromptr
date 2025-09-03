@@ -300,11 +300,10 @@ function AppContent() {
             style={styles.navButton}
             onPress={() => setShowModal('menu')}
           >
-            <IconFallback name="menu" size={24} color="#4CAF50" />
+            <Text style={styles.navButtonText}>Menu</Text>
           </TouchableOpacity>
           
           <View style={styles.navTitle}>
-            <IconFallback name="music-note" size={20} color="#4CAF50" />
             <Text style={styles.navTitleText}>AI Music Prompter</Text>
           </View>
           
@@ -312,7 +311,7 @@ function AppContent() {
             style={styles.navButton}
             onPress={handleLogout}
           >
-            <IconFallback name="logout" size={24} color="#4CAF50" />
+            <Text style={styles.navButtonText}>Logout</Text>
           </TouchableOpacity>
         </View>
         
@@ -322,7 +321,6 @@ function AppContent() {
             style={[styles.tab, currentScreen === 'prompt' && styles.activeTab]}
             onPress={() => setCurrentScreen('prompt')}
           >
-            <IconFallback name="create" size={20} color={currentScreen === 'prompt' ? '#4CAF50' : '#888'} />
             <Text style={[styles.tabText, currentScreen === 'prompt' && styles.activeTabText]}>Prompt</Text>
           </TouchableOpacity>
           
@@ -330,7 +328,6 @@ function AppContent() {
             style={[styles.tab, currentScreen === 'history' && styles.activeTab]}
             onPress={() => setCurrentScreen('history')}
           >
-            <IconFallback name="history" size={20} color={currentScreen === 'history' ? '#4CAF50' : '#888'} />
             <Text style={[styles.tabText, currentScreen === 'history' && styles.activeTabText]}>History</Text>
           </TouchableOpacity>
           
@@ -338,7 +335,6 @@ function AppContent() {
             style={[styles.tab, currentScreen === 'blog' && styles.activeTab]}
             onPress={() => setCurrentScreen('blog')}
           >
-            <IconFallback name="article" size={20} color={currentScreen === 'blog' ? '#4CAF50' : '#888'} />
             <Text style={[styles.tabText, currentScreen === 'blog' && styles.activeTabText]}>Blog</Text>
           </TouchableOpacity>
           
@@ -346,7 +342,6 @@ function AppContent() {
             style={[styles.tab, currentScreen === 'subscription' && styles.activeTab]}
             onPress={() => setCurrentScreen('subscription')}
           >
-            <IconFallback name="star" size={20} color={currentScreen === 'subscription' ? '#4CAF50' : '#888'} />
             <Text style={[styles.tabText, currentScreen === 'subscription' && styles.activeTabText]}>Pro</Text>
           </TouchableOpacity>
           
@@ -355,7 +350,6 @@ function AppContent() {
               style={[styles.tab, currentScreen === 'admin' && styles.activeTab]}
               onPress={() => setCurrentScreen('admin')}
             >
-              <IconFallback name="admin-panel-settings" size={20} color={currentScreen === 'admin' ? '#4CAF50' : '#888'} />
               <Text style={[styles.tabText, currentScreen === 'admin' && styles.activeTabText]}>Admin</Text>
             </TouchableOpacity>
           )}
@@ -418,11 +412,15 @@ const styles = StyleSheet.create({
   },
   navButton: {
     padding: 8,
+    paddingHorizontal: 12,
+  },
+  navButtonText: {
+    color: '#4CAF50',
+    fontSize: 14,
+    fontWeight: '600',
   },
   navTitle: {
-    flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
   },
   navTitleText: {
     fontSize: 18,
@@ -437,7 +435,7 @@ const styles = StyleSheet.create({
   tab: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: 12,
     paddingHorizontal: 4,
   },
   activeTab: {
@@ -446,9 +444,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   tabText: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#888',
-    marginTop: 2,
+    fontWeight: '500',
   },
   activeTabText: {
     color: '#4CAF50',
