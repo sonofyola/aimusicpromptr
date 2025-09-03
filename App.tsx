@@ -376,7 +376,7 @@ function AppContent() {
         )}
 
         {/* Floating Action Buttons */}
-        <View style={[styles.fabContainer, { bottom: 57 }]}>
+        <View style={[styles.fabContainer, { bottom: 54 }]}>
           <TouchableOpacity 
             style={styles.supportButton}
             onPress={() => setShowModal('support')}
