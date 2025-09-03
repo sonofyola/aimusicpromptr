@@ -93,7 +93,24 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
 
     if (!db || !user) {
       console.error('❌ Database not available or user not signed in');
+      console.error('❌ Debug info:', { 
+        hasDb: !!db, 
+        hasUser: !!user, 
+        isSignedIn, 
+        userEmail: user?.email,
+        userId: user?.id 
+      });
       throw new Error('Database not available or user not signed in');
+    }
+
+    // Test database connection first
+    try {
+      console.log('🔍 Testing database connection...');
+      const testResult = await db.from('prompt_history').getAll();
+      console.log('✅ Database connection test successful. Found', testResult?.length || 0, 'existing prompts');
+    } catch (dbError) {
+      console.error('❌ Database connection test failed:', dbError);
+      throw new Error(`Database connection failed: ${dbError instanceof Error ? dbError.message : 'Unknown error'}`);
     }
 
     try {
@@ -140,6 +157,7 @@ export function PromptHistoryProvider({ children }: { children: React.ReactNode 
         });
       } else {
         console.error('❌ No saved prompt returned from database');
+        throw new Error('No saved prompt returned from database');
       }
     } catch (error) {
       console.error('❌ Error saving prompt:', error);

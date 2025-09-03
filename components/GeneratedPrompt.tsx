@@ -15,6 +15,7 @@ export default function GeneratedPrompt({ prompt, formData, onCopy }: GeneratedP
   const { savePrompt } = usePromptHistory();
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [saveName, setSaveName] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -39,24 +40,40 @@ export default function GeneratedPrompt({ prompt, formData, onCopy }: GeneratedP
   };
 
   const confirmSave = async () => {
+    console.log('🔄 confirmSave called with name:', saveName.trim());
+    
     if (!saveName.trim()) {
+      console.log('❌ No name provided');
       Alert.alert('Name Required', 'Please enter a name for your prompt.');
       return;
     }
 
     if (!formData) {
+      console.log('❌ No formData available');
       Alert.alert('Error', 'No form data available to save');
       return;
     }
 
+    console.log('🔄 About to save prompt with:', {
+      name: saveName.trim(),
+      hasFormData: !!formData,
+      hasPrompt: !!prompt,
+      promptLength: prompt.length
+    });
+
+    setIsSaving(true);
     try {
+      console.log('🔄 Calling savePrompt...');
       await savePrompt(saveName.trim(), formData, prompt);
+      console.log('✅ Save completed successfully');
       Alert.alert('Success', 'Prompt saved to history!');
       setSaveName('');
       setShowSaveModal(false);
     } catch (error) {
-      console.error('Error saving prompt:', error);
-      Alert.alert('Error', 'Failed to save prompt. Please try again.');
+      console.error('❌ Error saving prompt:', error);
+      Alert.alert('Error', `Failed to save prompt: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -118,10 +135,13 @@ export default function GeneratedPrompt({ prompt, formData, onCopy }: GeneratedP
               </TouchableOpacity>
               
               <TouchableOpacity
-                style={[styles.modalButton, styles.confirmButton]}
+                style={[styles.modalButton, styles.confirmButton, isSaving && styles.disabledButton]}
                 onPress={confirmSave}
+                disabled={isSaving}
               >
-                <Text style={styles.confirmButtonText}>Save</Text>
+                <Text style={styles.confirmButtonText}>
+                  {isSaving ? 'Saving...' : 'Save'}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -248,5 +268,8 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  disabledButton: {
+    opacity: 0.6,
   },
 });

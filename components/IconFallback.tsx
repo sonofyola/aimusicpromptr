@@ -17,15 +17,16 @@ const iconFallbacks: Record<string, string> = {
   'dashboard': '#',
   'casino': 'D',
   'music-note': '♪',
-  'content-copy': 'C',
-  'copy': 'C',
+  'content-copy': '📋',
+  'copy': '📋',
   'check': '✓',
   'check-circle': '✓',
   'checkmark-circle': '✓',
   'warning': '!',
   'hourglass-empty': 'T',
   'close': '×',
-  'delete': '×',
+  'delete': '🗑️',
+  'trash': '🗑️',
   'edit': 'E',
   'save': 'S',
   'refresh': 'R',
@@ -90,14 +91,17 @@ export default function IconFallback({
 }: IconFallbackProps) {
   const fallbackIcon = fallback || iconFallbacks[name] || '?';
   
+  // Simple check for emoji icons (clipboard and trash)
+  const isEmoji = fallbackIcon === '📋' || fallbackIcon === '🗑️';
+  
   return (
     <View style={[styles.container, { width: size, height: size }]}>
       <Text style={[
         styles.text, 
         { 
-          fontSize: size * 0.6,
-          color: color,
-          fontWeight: 'bold'
+          fontSize: isEmoji ? size * 0.8 : size * 0.6,
+          color: isEmoji ? undefined : color,
+          fontWeight: isEmoji ? 'normal' : 'bold'
         }
       ]}>
         {fallbackIcon}
