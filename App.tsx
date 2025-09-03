@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform, Image } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useBasic, BasicProvider } from '@basictech/expo';
@@ -297,8 +297,12 @@ function AppContent() {
         {/* App Header */}
         <View style={styles.appHeader}>
           <View style={styles.titleContainer}>
-            <IconFallback name="music-note" size={24} color="#4CAF50" />
-            <Text style={styles.appTitle}>AI Music Prompter</Text>
+            <Image 
+              source={require('./assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png')} 
+              style={styles.logoImageLarge}
+              resizeMode="contain"
+            />
+            <Text style={styles.title}>AI Music Prompter</Text>
           </View>
         </View>
 
@@ -492,6 +496,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  logoImage: {
+    width: 32,
+    height: 32,
+  },
+  logoImageLarge: {
+    width: 40,
+    height: 40,
+  },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
@@ -590,5 +602,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: 'bold',
     textAlign: 'center',
-  }
+  },
 });
