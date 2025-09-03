@@ -381,14 +381,6 @@ function AppContent() {
 
         {/* Floating Action Buttons */}
         <View style={styles.fabContainer}>
-          {/* Menu FAB */}
-          <TouchableOpacity 
-            style={[styles.fab, styles.menuFab]}
-            onPress={() => setShowModal('menu')}
-          >
-            <IconFallback name="menu" size={24} color="#ffffff" />
-          </TouchableOpacity>
-
           {/* Support FAB - GREEN ONE THAT WORKS */}
           <TouchableOpacity 
             style={[styles.fab, styles.supportFab]}
