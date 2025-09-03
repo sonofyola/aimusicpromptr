@@ -94,7 +94,7 @@ export default function SupportCenter({ onClose }: SupportCenterProps) {
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.titleContainer}>
-            <IconFallback name="help" size={24} color="#4CAF50" />
+            <IconFallback name="email" size={24} color="#4CAF50" />
             <Text style={styles.title}>Support Center</Text>
           </View>
           {onClose && (
