@@ -92,21 +92,24 @@ export default function AppMenu({
               <IconFallback name="arrow-forward" size={16} color="#888888" />
             </TouchableOpacity>
           ))}
-        </View>
 
-        {/* Quick Contact */}
-        <View style={styles.quickContact}>
-          <Text style={styles.quickContactTitle}>Need Quick Help?</Text>
-          <TouchableOpacity 
-            style={styles.quickContactButton}
-            onPress={() => {
-              onShowSupport?.();
-              onClose?.();
-            }}
-          >
-            <IconFallback name="email" size={16} color="#ffffff" />
-            <Text style={styles.quickContactText}>Contact Support</Text>
-          </TouchableOpacity>
+          {/* Quick Contact - moved here for better positioning */}
+          <View style={styles.quickContactInline}>
+            <TouchableOpacity 
+              style={styles.quickContactButton}
+              onPress={() => {
+                onShowSupport?.();
+                onClose?.();
+              }}
+            >
+              <IconFallback name="help" size={20} color="#ffffff" />
+              <View style={styles.quickContactContent}>
+                <Text style={styles.quickContactTitle}>Need Quick Help?</Text>
+                <Text style={styles.quickContactSubtext}>Contact Support</Text>
+              </View>
+              <IconFallback name="arrow-forward" size={16} color="#ffffff" />
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* App Info */}
@@ -188,6 +191,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
   },
+  quickContactInline: {
+    marginTop: 8,
+    marginBottom: 0,
+  },
   quickContactTitle: {
     fontSize: 16,
     fontWeight: '600',
@@ -202,6 +209,17 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 8,
     gap: 8,
+    paddingVertical: 16,
+    borderRadius: 12,
+    gap: 12,
+  },
+  quickContactContent: {
+    flex: 1,
+  },
+  quickContactSubtext: {
+    fontSize: 12,
+    color: '#ffffff',
+    opacity: 0.8,
   },
   quickContactText: {
     color: '#ffffff',
@@ -212,6 +230,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
     paddingBottom: 40,
+    paddingTop: 20,
   },
   appName: {
     fontSize: 18,

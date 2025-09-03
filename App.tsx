@@ -388,14 +388,6 @@ function AppContent() {
           >
             <IconFallback name="menu" size={24} color="#ffffff" />
           </TouchableOpacity>
-
-          {/* Support FAB */}
-          <TouchableOpacity 
-            style={[styles.fab, styles.supportFab]}
-            onPress={() => setShowModal('support')}
-          >
-            <IconFallback name="help" size={24} color="#ffffff" />
-          </TouchableOpacity>
         </View>
       </View>
     </PromptHistoryProvider>
