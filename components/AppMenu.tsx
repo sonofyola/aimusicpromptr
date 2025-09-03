@@ -100,12 +100,12 @@ export default function AppMenu({
           <TouchableOpacity 
             style={styles.quickContactButton}
             onPress={() => {
-              onShowAbout?.();
+              onShowSupport?.();
               onClose?.();
             }}
           >
             <IconFallback name="email" size={16} color="#ffffff" />
-            <Text style={styles.quickContactText}>Contact Us</Text>
+            <Text style={styles.quickContactText}>Contact Support</Text>
           </TouchableOpacity>
         </View>
 
