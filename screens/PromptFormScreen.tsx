@@ -236,28 +236,19 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
             style={styles.actionButton} 
             onPress={() => setTemplatesVisible(true)}
           >
-            <View style={styles.actionButtonContent}>
-              <IconFallback name="content-copy" size={16} color="#ffffff" />
-              <Text style={styles.actionButtonText}>Templates</Text>
-            </View>
+            <Text style={styles.actionButtonText}>TEMPLATES</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.actionButton} 
             onPress={() => setRandomTrackVisible(true)}
           >
-            <View style={styles.actionButtonContent}>
-              <IconFallback name="casino" size={16} color="#ffffff" />
-              <Text style={styles.actionButtonText}>Random</Text>
-            </View>
+            <Text style={styles.actionButtonText}>RANDOM</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.actionButton} 
             onPress={() => setHistoryVisible(true)}
           >
-            <View style={styles.actionButtonContent}>
-              <IconFallback name="history" size={16} color="#ffffff" />
-              <Text style={styles.actionButtonText}>History</Text>
-            </View>
+            <Text style={styles.actionButtonText}>HISTORY</Text>
           </TouchableOpacity>
         </View>
 
@@ -497,10 +488,12 @@ const styles = StyleSheet.create({
   actionButton: {
     backgroundColor: '#333333',
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#555555',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   actionButtonContent: {
     flexDirection: 'row',
@@ -511,6 +504,7 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 14,
     fontWeight: '600',
+    textAlign: 'center',
   },
   form: {
     padding: 20,
