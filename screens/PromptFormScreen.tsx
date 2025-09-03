@@ -224,6 +224,11 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {/* App Title */}
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>AI Music Prompter</Text>
+        </View>
+
         {/* Usage Indicator */}
         <UsageIndicator 
           onUpgradePress={onNavigateToSubscription}
@@ -575,5 +580,16 @@ const styles = StyleSheet.create({
     color: '#4CAF50',
     fontSize: 14,
     fontWeight: '500',
+  },
+  titleContainer: {
+    alignItems: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#4CAF50',
+    textAlign: 'center',
   },
 });
