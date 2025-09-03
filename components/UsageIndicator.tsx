@@ -80,7 +80,14 @@ export default function UsageIndicator({ onUpgradePress, refreshTrigger }: Usage
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Daily Usage</Text>
+        <View style={styles.titleSection}>
+          <Text style={styles.title}>Daily Usage</Text>
+          {user && (
+            <Text style={styles.username}>
+              Welcome, {user.name || user.email || 'User'}!
+            </Text>
+          )}
+        </View>
         <View style={[styles.badge, { backgroundColor: isPro ? '#4CAF50' : '#FF9800' }]}>
           <Text style={styles.badgeText}>{isPro ? 'PRO' : 'FREE'}</Text>
         </View>
@@ -144,10 +151,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
   },
+  titleSection: {
+    flex: 1,
+  },
   title: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#ffffff',
+  },
+  username: {
+    fontSize: 12,
+    color: '#4CAF50',
+    marginTop: 2,
   },
   badge: {
     paddingHorizontal: 8,
