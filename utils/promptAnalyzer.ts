@@ -3,7 +3,6 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { MusicPromptData } from '../types';
 
 const customProvider = createOpenAI({
-  compatibility: 'strict',
   baseURL: process.env.EXPO_PUBLIC_KIKI_BASE_URL,
   apiKey: process.env.EXPO_PUBLIC_KIKI_API_KEY
 });
@@ -157,7 +156,6 @@ Respond in this exact JSON format:
 export function quickQualityCheck(formData: MusicPromptData): { score: number; issues: string[] } {
   let score = 0;
   const issues: string[] = [];
-  const maxScore = 100;
 
   // Check completeness (40 points)
   const filledFields = Object.values(formData).filter(value => {

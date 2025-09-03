@@ -15,13 +15,17 @@ export function getBPMSuggestions(genres: string[]): string[] {
         suggestions.push('128', '130', '132');
         break;
       case 'trance':
+      case 'progressive trance':
+      case 'uplifting trance':
         suggestions.push('132', '134', '136', '138');
         break;
       case 'drum & bass':
       case 'liquid dnb':
+      case 'neurofunk':
         suggestions.push('174', '176', '178');
         break;
       case 'dubstep':
+      case 'future bass':
         suggestions.push('140', '142', '144');
         break;
       case 'hip hop':
@@ -31,7 +35,19 @@ export function getBPMSuggestions(genres: string[]): string[] {
         suggestions.push('140', '150', '160');
         break;
       case 'ambient':
+      case 'downtempo':
+      case 'chillout':
         suggestions.push('60', '70', '80');
+        break;
+      case 'pop':
+        suggestions.push('120', '125', '130');
+        break;
+      case 'rock':
+      case 'punk':
+        suggestions.push('120', '140', '160');
+        break;
+      case 'jazz':
+        suggestions.push('120', '140', '180');
         break;
     }
   }
@@ -47,23 +63,29 @@ export function getKeySuggestions(moods: string[]): string[] {
   for (const mood of moods) {
     switch (mood.toLowerCase()) {
       case 'melancholic':
-      case 'dark':
+      case 'sad':
         suggestions.push('D minor', 'A minor', 'F minor');
         break;
+      case 'dark':
+      case 'mysterious':
+        suggestions.push('F# minor', 'C# minor', 'G# minor');
+        break;
       case 'uplifting':
-      case 'euphoric':
+      case 'happy':
+      case 'energetic':
         suggestions.push('C major', 'G major', 'D major');
         break;
       case 'dreamy':
       case 'peaceful':
+      case 'calm':
         suggestions.push('F major', 'Bb major', 'C major');
         break;
-      case 'mysterious':
-        suggestions.push('F# minor', 'C# minor', 'G# minor');
-        break;
-      case 'energetic':
       case 'intense':
+      case 'aggressive':
         suggestions.push('E major', 'B major', 'A major');
+        break;
+      case 'romantic':
+        suggestions.push('F major', 'D major', 'A major');
         break;
     }
   }
@@ -86,6 +108,7 @@ export function getBeatSuggestions(genres: string[]): string[] {
         suggestions.push('four-on-the-floor', 'rolling hi-hats', 'minimal percussion');
         break;
       case 'drum & bass':
+      case 'liquid dnb':
         suggestions.push('amen break', 'rolling DnB', 'half-time');
         break;
       case 'trap':
@@ -96,6 +119,12 @@ export function getBeatSuggestions(genres: string[]): string[] {
         break;
       case 'breakbeat':
         suggestions.push('amen break', 'think break', 'broken beat');
+        break;
+      case 'pop':
+        suggestions.push('steady beat', 'backbeat', 'simple rhythm');
+        break;
+      case 'rock':
+        suggestions.push('backbeat', 'driving rhythm', 'power beat');
         break;
     }
   }
@@ -118,9 +147,11 @@ export function getBassSuggestions(genres: string[]): string[] {
         suggestions.push('tight', 'punchy', 'compressed');
         break;
       case 'drum & bass':
+      case 'liquid dnb':
         suggestions.push('deep sub', 'wobbly', 'distorted');
         break;
       case 'dubstep':
+      case 'future bass':
         suggestions.push('wobbly', 'distorted', 'deep sub');
         break;
       case 'trap':
@@ -128,7 +159,17 @@ export function getBassSuggestions(genres: string[]): string[] {
         suggestions.push('deep sub', 'punchy', '808 rolls');
         break;
       case 'ambient':
+      case 'downtempo':
         suggestions.push('warm analog', 'creamy sub', 'evolving');
+        break;
+      case 'pop':
+        suggestions.push('punchy', 'clean', 'warm');
+        break;
+      case 'rock':
+        suggestions.push('punchy', 'heavy', 'distorted');
+        break;
+      case 'jazz':
+        suggestions.push('upright bass', 'warm', 'acoustic');
         break;
     }
   }
@@ -156,6 +197,15 @@ export function getEraSuggestions(genres: string[]): string[] {
         break;
       case 'dubstep':
         suggestions.push('2005 South London', '2010s brostep', '2020s melodic dubstep');
+        break;
+      case 'hip hop':
+        suggestions.push('1980s old school', '1990s golden age', '2000s mainstream');
+        break;
+      case 'rock':
+        suggestions.push('1960s classic rock', '1970s hard rock', '1990s grunge');
+        break;
+      case 'pop':
+        suggestions.push('1980s synth-pop', '1990s pop', '2000s pop');
         break;
     }
   }

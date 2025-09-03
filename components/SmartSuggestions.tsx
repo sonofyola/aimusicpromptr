@@ -21,7 +21,13 @@ export default function SmartSuggestions({ formData, onApplySuggestion }: SmartS
   const [aiSuggestions, setAiSuggestions] = useState<SmartSuggestion[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showAI, setShowAI] = useState(false);
-  const [ruleBased] = useState(getSmartSuggestions(formData));
+  
+  // Recalculate rule-based suggestions when formData changes
+  const [ruleBased, setRuleBased] = useState(getSmartSuggestions(formData));
+
+  useEffect(() => {
+    setRuleBased(getSmartSuggestions(formData));
+  }, [formData]);
 
   const loadAISuggestions = async () => {
     setIsLoading(true);
