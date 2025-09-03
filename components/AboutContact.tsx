@@ -18,7 +18,7 @@ export default function AboutContact({ onClose }: AboutContactProps) {
   const handleContactSubmit = () => {
     const { name, email, subject, message } = contactForm;
     const emailBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-    const mailtoUrl = `mailto:contact@aimusicpromptr.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoUrl = `mailto:drremotework@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
     Linking.openURL(mailtoUrl);
   };
 
@@ -74,8 +74,8 @@ export default function AboutContact({ onClose }: AboutContactProps) {
               <IconFallback name="email" size={20} color="#4CAF50" />
               <View style={styles.contactDetails}>
                 <Text style={styles.contactLabel}>General Inquiries</Text>
-                <TouchableOpacity onPress={() => Linking.openURL('mailto:contact@aimusicpromptr.com')}>
-                  <Text style={styles.contactValue}>contact@aimusicpromptr.com</Text>
+                <TouchableOpacity onPress={() => Linking.openURL('mailto:drremotework@gmail.com')}>
+                  <Text style={styles.contactValue}>drremotework@gmail.com</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -84,8 +84,8 @@ export default function AboutContact({ onClose }: AboutContactProps) {
               <IconFallback name="support" size={20} color="#4CAF50" />
               <View style={styles.contactDetails}>
                 <Text style={styles.contactLabel}>Technical Support</Text>
-                <TouchableOpacity onPress={() => Linking.openURL('mailto:support@aimusicpromptr.com')}>
-                  <Text style={styles.contactValue}>support@aimusicpromptr.com</Text>
+                <TouchableOpacity onPress={() => Linking.openURL('mailto:drremotework@gmail.com')}>
+                  <Text style={styles.contactValue}>drremotework@gmail.com</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -94,8 +94,8 @@ export default function AboutContact({ onClose }: AboutContactProps) {
               <IconFallback name="business" size={20} color="#4CAF50" />
               <View style={styles.contactDetails}>
                 <Text style={styles.contactLabel}>Business & Partnerships</Text>
-                <TouchableOpacity onPress={() => Linking.openURL('mailto:business@aimusicpromptr.com')}>
-                  <Text style={styles.contactValue}>business@aimusicpromptr.com</Text>
+                <TouchableOpacity onPress={() => Linking.openURL('mailto:drremotework@gmail.com')}>
+                  <Text style={styles.contactValue}>drremotework@gmail.com</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -104,8 +104,8 @@ export default function AboutContact({ onClose }: AboutContactProps) {
               <IconFallback name="feedback" size={20} color="#4CAF50" />
               <View style={styles.contactDetails}>
                 <Text style={styles.contactLabel}>Feedback & Suggestions</Text>
-                <TouchableOpacity onPress={() => Linking.openURL('mailto:feedback@aimusicpromptr.com')}>
-                  <Text style={styles.contactValue}>feedback@aimusicpromptr.com</Text>
+                <TouchableOpacity onPress={() => Linking.openURL('mailto:drremotework@gmail.com')}>
+                  <Text style={styles.contactValue}>drremotework@gmail.com</Text>
                 </TouchableOpacity>
               </View>
             </View>

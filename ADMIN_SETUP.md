@@ -9,7 +9,16 @@
 - **About & Contact** (`components/AboutContact.tsx`)
 - **Disclaimer** (`components/Disclaimer.tsx`)
 
-### 📧 Required Contact Information:
+### 📧 Current Contact Information (Temporary Setup):
+- **All Support Emails**: drremotework@gmail.com (temporary)
+  - General inquiries
+  - Technical support  
+  - Business partnerships
+  - Legal matters
+  - Privacy concerns
+  - User feedback
+
+### 📧 Future Professional Email Setup:
 - **General**: contact@aimusicpromptr.com
 - **Support**: support@aimusicpromptr.com  
 - **Business**: business@aimusicpromptr.com

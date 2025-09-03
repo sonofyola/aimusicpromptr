@@ -318,7 +318,7 @@ export default function BlogScreen({ onNavigateToPrompt }: BlogScreenProps) {
           </Text>
           <TouchableOpacity 
             style={styles.newsletterButton}
-            onPress={() => Linking.openURL('mailto:subscribe@aimusicpromptr.com?subject=Newsletter Subscription')}
+            onPress={() => Linking.openURL('mailto:drremotework@gmail.com?subject=Newsletter Subscription')}
           >
             <IconFallback name="email" size={16} color="#ffffff" />
             <Text style={styles.newsletterButtonText}>Subscribe to Newsletter</Text>

@@ -48,7 +48,7 @@ const faqData: FAQItem[] = [
   {
     id: '6',
     question: 'How do I contact support?',
-    answer: 'You can reach us via email at support@aimusicpromptr.com or use the contact form below. We typically respond within 24 hours during business days.',
+    answer: 'You can reach us via email at drremotework@gmail.com or use the contact form below. We typically respond within 24 hours during business days.',
     category: 'Support'
   },
   {
@@ -60,7 +60,7 @@ const faqData: FAQItem[] = [
   {
     id: '8',
     question: 'Can I request new features?',
-    answer: 'Absolutely! We love user feedback. Send feature requests to feedback@aimusicpromptr.com or use the contact form below.',
+    answer: 'Absolutely! We love user feedback. Send feature requests to drremotework@gmail.com or use the contact form below.',
     category: 'Features'
   }
 ];
@@ -84,7 +84,7 @@ export default function SupportCenter({ onClose }: SupportCenterProps) {
   const handleContactSubmit = () => {
     const { name, email, subject, message } = contactForm;
     const emailBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-    const mailtoUrl = `mailto:support@aimusicpromptr.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoUrl = `mailto:drremotework@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
     Linking.openURL(mailtoUrl);
   };
 
@@ -110,11 +110,11 @@ export default function SupportCenter({ onClose }: SupportCenterProps) {
           <View style={styles.contactOptions}>
             <TouchableOpacity 
               style={styles.contactOption}
-              onPress={() => Linking.openURL('mailto:support@aimusicpromptr.com')}
+              onPress={() => Linking.openURL('mailto:drremotework@gmail.com')}
             >
               <IconFallback name="email" size={20} color="#4CAF50" />
               <Text style={styles.contactOptionText}>Email Support</Text>
-              <Text style={styles.contactOptionSubtext}>support@aimusicpromptr.com</Text>
+              <Text style={styles.contactOptionSubtext}>drremotework@gmail.com</Text>
             </TouchableOpacity>
 
             <TouchableOpacity 
