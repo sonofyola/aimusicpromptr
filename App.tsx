@@ -384,12 +384,12 @@ function AppContent() {
 
         {/* Floating Action Buttons */}
         <View style={styles.fabContainer}>
-          {/* Support FAB - GREEN ONE THAT WORKS */}
+          {/* Support Button - Thin Rectangle Centered */}
           <TouchableOpacity 
-            style={[styles.fab, styles.supportFab]}
+            style={styles.supportButton}
             onPress={() => setShowModal('support')}
           >
-            <Text style={styles.fabText}>HELP</Text>
+            <Text style={styles.supportButtonText}>HELP</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -540,8 +540,9 @@ const styles = StyleSheet.create({
   fabContainer: {
     position: 'absolute',
     bottom: 20,
-    right: 20,
-    gap: 12,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
     zIndex: 999,
   },
   fab: {
@@ -563,6 +564,23 @@ const styles = StyleSheet.create({
     backgroundColor: '#4CAF50',
     bottom: 20,
     right: 20,
+  },
+  supportButton: {
+    backgroundColor: '#4CAF50',
+    paddingHorizontal: 24,
+    paddingVertical: 8,
+    borderRadius: 20,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+  },
+  supportButtonText: {
+    color: '#ffffff',
+    fontSize: 12,
+    fontWeight: 'bold',
+    textAlign: 'center',
   },
   fabText: {
     color: '#ffffff',
