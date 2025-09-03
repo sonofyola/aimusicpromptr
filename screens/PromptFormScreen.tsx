@@ -455,6 +455,7 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
         {generatedPrompt && (
           <GeneratedPrompt 
             prompt={generatedPrompt}
+            formData={formData}
             onCopy={() => Alert.alert('Copied!', 'Prompt copied to clipboard')}
           />
         )}

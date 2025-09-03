@@ -23,6 +23,7 @@ interface HistoryScreenProps {
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading, loadPrompts } = usePromptHistory();
+  const { db } = useBasic();
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
@@ -114,12 +115,33 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
         
-        <TouchableOpacity 
-          style={styles.refreshButton}
-          onPress={handleRefresh}
-        >
-          <Text style={styles.refreshButtonText}>🔄 Refresh</Text>
-        </TouchableOpacity>
+        <View style={styles.buttonRow}>
+          <TouchableOpacity 
+            style={styles.refreshButton}
+            onPress={handleRefresh}
+          >
+            <Text style={styles.refreshButtonText}>🔄 Refresh</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={[styles.refreshButton, { backgroundColor: '#FF9800' }]}
+            onPress={async () => {
+              if (db) {
+                const rawPrompts = await db.from('prompt_history').getAll();
+                console.log('🔍 All raw prompts in database:', rawPrompts?.length || 0);
+                console.log('🔍 Raw prompts data:', rawPrompts?.map(p => ({
+                  id: p.id,
+                  name: p.name,
+                  user_id: p.user_id,
+                  created_at: p.created_at
+                })));
+                Alert.alert('Debug Info', `Found ${rawPrompts?.length || 0} total prompts in database. Check console for details.`);
+              }
+            }}
+          >
+            <Text style={styles.refreshButtonText}>🔍 Debug DB</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Prompts List */}
@@ -263,12 +285,18 @@ const createStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
-    alignSelf: 'flex-start',
+    flex: 1,
+    marginHorizontal: 4,
   },
   refreshButtonText: {
     color: 'white',
     fontSize: 14,
     fontWeight: '600',
+    textAlign: 'center',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    marginTop: 10,
   },
   promptsList: {
     padding: 20,

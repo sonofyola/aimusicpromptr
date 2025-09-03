@@ -1,14 +1,21 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Alert, TextInput, Modal } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
+import { usePromptHistory } from '../contexts/PromptHistoryContext';
+import { MusicPromptData } from '../types';
 import IconFallback from './IconFallback';
 
 interface GeneratedPromptProps {
   prompt: string;
+  formData?: MusicPromptData;
   onCopy?: () => void;
 }
 
-export default function GeneratedPrompt({ prompt, onCopy }: GeneratedPromptProps) {
+export default function GeneratedPrompt({ prompt, formData, onCopy }: GeneratedPromptProps) {
+  const { savePrompt } = usePromptHistory();
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [saveName, setSaveName] = useState('');
+
   const handleCopy = async () => {
     try {
       await Clipboard.setStringAsync(prompt);
@@ -23,18 +30,103 @@ export default function GeneratedPrompt({ prompt, onCopy }: GeneratedPromptProps
     }
   };
 
+  const handleSave = () => {
+    if (!formData) {
+      Alert.alert('Error', 'No form data available to save');
+      return;
+    }
+    setShowSaveModal(true);
+  };
+
+  const confirmSave = async () => {
+    if (!saveName.trim()) {
+      Alert.alert('Name Required', 'Please enter a name for your prompt.');
+      return;
+    }
+
+    if (!formData) {
+      Alert.alert('Error', 'No form data available to save');
+      return;
+    }
+
+    try {
+      await savePrompt(saveName.trim(), formData, prompt);
+      Alert.alert('Success', 'Prompt saved to history!');
+      setSaveName('');
+      setShowSaveModal(false);
+    } catch (error) {
+      console.error('Error saving prompt:', error);
+      Alert.alert('Error', 'Failed to save prompt. Please try again.');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Generated Prompt</Text>
       <View style={styles.promptContainer}>
         <Text style={styles.promptText}>{prompt}</Text>
       </View>
-      <TouchableOpacity style={styles.copyButton} onPress={handleCopy}>
-        <View style={styles.copyButtonContent}>
-          <IconFallback name="content-copy" size={16} color="#ffffff" />
-          <Text style={styles.copyButtonText}>Copy to Clipboard</Text>
+      
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity style={styles.copyButton} onPress={handleCopy}>
+          <View style={styles.buttonContent}>
+            <IconFallback name="content-copy" size={16} color="#ffffff" />
+            <Text style={styles.buttonText}>Copy</Text>
+          </View>
+        </TouchableOpacity>
+        
+        {formData && (
+          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+            <View style={styles.buttonContent}>
+              <IconFallback name="save" size={16} color="#ffffff" />
+              <Text style={styles.buttonText}>Save</Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      </View>
+
+      {/* Save Modal */}
+      <Modal
+        visible={showSaveModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowSaveModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Save Prompt</Text>
+            <Text style={styles.modalSubtitle}>Give your prompt a memorable name</Text>
+            
+            <TextInput
+              style={styles.modalInput}
+              placeholder="Enter prompt name..."
+              placeholderTextColor="#888"
+              value={saveName}
+              onChangeText={setSaveName}
+              autoFocus
+            />
+            
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={[styles.modalButton, styles.cancelButton]}
+                onPress={() => {
+                  setShowSaveModal(false);
+                  setSaveName('');
+                }}
+              >
+                <Text style={styles.cancelButtonText}>Cancel</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[styles.modalButton, styles.confirmButton]}
+                onPress={confirmSave}
+              >
+                <Text style={styles.confirmButtonText}>Save</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
-      </TouchableOpacity>
+      </Modal>
     </View>
   );
 }
@@ -64,20 +156,97 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     lineHeight: 24,
   },
+  buttonContainer: {
+    flexDirection: 'row',
+    gap: 12,
+  },
   copyButton: {
+    flex: 1,
     backgroundColor: '#4CAF50',
     paddingVertical: 15,
     borderRadius: 8,
     alignItems: 'center',
   },
-  copyButtonContent: {
+  saveButton: {
+    flex: 1,
+    backgroundColor: '#2196F3',
+    paddingVertical: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  buttonContent: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  copyButtonText: {
+  buttonText: {
     color: '#ffffff',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  // Modal styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalContent: {
+    backgroundColor: '#2a2a2a',
+    borderRadius: 12,
+    padding: 24,
+    width: '100%',
+    maxWidth: 400,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#cccccc',
+    textAlign: 'center',
+    marginBottom: 24,
+  },
+  modalInput: {
+    backgroundColor: '#1a1a1a',
+    borderWidth: 1,
+    borderColor: '#444444',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    fontSize: 16,
+    color: '#ffffff',
+    marginBottom: 24,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  modalButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  cancelButton: {
+    backgroundColor: '#666666',
+  },
+  confirmButton: {
+    backgroundColor: '#2196F3',
+  },
+  cancelButtonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  confirmButtonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
