@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { BasicProvider, useBasic } from '@basictech/expo';
 import { schema } from './basic.config';
@@ -199,6 +199,38 @@ function AppContent() {
     }
   };
 
+  const renderModal = () => {
+    switch (showModal) {
+      case 'menu':
+        return (
+          <AppMenu
+            onClose={() => setShowModal(null)}
+            onShowSupport={() => setShowModal('support')}
+            onShowPrivacy={() => setShowModal('privacy')}
+            onShowTerms={() => setShowModal('terms')}
+            onShowAbout={() => setShowModal('about')}
+            onShowDisclaimer={() => setShowModal('disclaimer')}
+            onNavigateToBlog={() => {
+              setShowModal(null);
+              setCurrentScreen('blog');
+            }}
+          />
+        );
+      case 'support':
+        return <SupportCenter onClose={() => setShowModal(null)} />;
+      case 'privacy':
+        return <PrivacyPolicy onClose={() => setShowModal(null)} />;
+      case 'terms':
+        return <TermsOfService onClose={() => setShowModal(null)} />;
+      case 'about':
+        return <AboutContact onClose={() => setShowModal(null)} />;
+      case 'disclaimer':
+        return <Disclaimer onClose={() => setShowModal(null)} />;
+      default:
+        return null;
+    }
+  };
+
   const renderScreen = () => {
     switch (currentScreen) {
       case 'prompt':
@@ -339,64 +371,6 @@ function AppContent() {
         <View style={styles.screenContainer}>
           {renderScreen()}
         </View>
-      </View>
-    </PromptHistoryProvider>
-  );
-}
-
-export default function App() {
-  const [currentScreen, setCurrentScreen] = useState('prompter');
-  const [showModal, setShowModal] = useState<string | null>(null);
-
-  const renderModal = () => {
-    switch (showModal) {
-      case 'menu':
-        return (
-          <AppMenu
-            onClose={() => setShowModal(null)}
-            onShowSupport={() => setShowModal('support')}
-            onShowPrivacy={() => setShowModal('privacy')}
-            onShowTerms={() => setShowModal('terms')}
-            onShowAbout={() => setShowModal('about')}
-            onShowDisclaimer={() => setShowModal('disclaimer')}
-            onNavigateToBlog={() => {
-              setShowModal(null);
-              setCurrentScreen('blog');
-            }}
-          />
-        );
-      case 'support':
-        return <SupportCenter onClose={() => setShowModal(null)} />;
-      case 'privacy':
-        return <PrivacyPolicy onClose={() => setShowModal(null)} />;
-      case 'terms':
-        return <TermsOfService onClose={() => setShowModal(null)} />;
-      case 'about':
-        return <AboutContact onClose={() => setShowModal(null)} />;
-      case 'disclaimer':
-        return <Disclaimer onClose={() => setShowModal(null)} />;
-      default:
-        return null;
-    }
-  };
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar style="light" />
-      <View style={styles.container}>
-        {/* Main Content */}
-        {currentScreen === 'prompter' && (
-          <PromptFormScreen 
-            onNavigateToBlog={() => setCurrentScreen('blog')}
-            onShowMenu={() => setShowModal('menu')}
-          />
-        )}
-        
-        {currentScreen === 'blog' && (
-          <BlogScreen 
-            onNavigateToPrompt={() => setCurrentScreen('prompter')}
-          />
-        )}
 
         {/* Modal Overlay */}
         {showModal && (
@@ -424,6 +398,19 @@ export default function App() {
           </TouchableOpacity>
         </View>
       </View>
+    </PromptHistoryProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider>
+        <BasicProvider project_id={schema.project_id} schema={schema}>
+          <AppContent />
+          <CookieConsent />
+        </BasicProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
@@ -546,23 +533,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
     zIndex: 1000,
-  },
-  supportFab: {
-    position: 'absolute',
-    bottom: 20,
-    right: 20,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#4CAF50',
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    zIndex: 999,
   },
   fabContainer: {
     position: 'absolute',
