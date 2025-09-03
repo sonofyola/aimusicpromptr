@@ -71,6 +71,13 @@ const iconFallbacks: Record<string, string> = {
   'more-horiz': '⋯',
   'info': 'i',
   'help': '?',
+  'email': '✉️',
+  'mail': '✉️',
+  'send': '📤',
+  'schedule': '⏰',
+  'menu-book': '📖',
+  'security': '🔒',
+  'description': '📄',
   'home': 'HOME',
   'person': 'USER',
   'account': 'ACC',
@@ -92,7 +99,7 @@ export default function IconFallback({
   const fallbackIcon = fallback || iconFallbacks[name] || '?';
   
   // Simple check for emoji icons (clipboard and trash)
-  const isEmoji = fallbackIcon === '📋' || fallbackIcon === '🗑️';
+  const isEmoji = fallbackIcon === '📋' || fallbackIcon === '🗑️' || fallbackIcon === '✉️' || fallbackIcon === '📤' || fallbackIcon === '⏰' || fallbackIcon === '📖' || fallbackIcon === '🔒' || fallbackIcon === '📄';
   
   return (
     <View style={[styles.container, { width: size, height: size }]}>
