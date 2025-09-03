@@ -15,6 +15,7 @@
     "web": "expo start --web --clear",
     "build": "expo export -p web",
     "vercel-build": "expo export -p web",
+    "netlify-build": "expo export -p web",
     "lint": "expo lint",
     "clear-cache": "node scripts/clear-cache.js",
     "dev": "expo start --clear --dev-client",
