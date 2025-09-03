@@ -21,9 +21,26 @@ config.resolver.alias = {
   'missing-asset-registry-path': path.resolve(__dirname, 'utils/asset-registry.js'),
 };
 
-// Try a minimal server configuration
+// Enhanced server configuration to handle CORS and other issues
 config.server = {
   port: 8081,
+  enhanceMiddleware: (middleware) => {
+    return (req, res, next) => {
+      // Add CORS headers
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      
+      // Handle preflight requests
+      if (req.method === 'OPTIONS') {
+        res.writeHead(200);
+        res.end();
+        return;
+      }
+      
+      return middleware(req, res, next);
+    };
+  },
 };
 
 module.exports = wrapWithReanimatedMetroConfig(config);
