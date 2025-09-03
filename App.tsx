@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { BasicProvider, useBasic } from '@basictech/expo';
 import { schema } from './basic.config';
 import PromptFormScreen from './screens/PromptFormScreen';
@@ -302,7 +303,7 @@ function AppContent() {
             onPress={() => setCurrentScreen('prompt')}
           >
             <View style={styles.navButtonContent}>
-              <IconFallback 
+              <MaterialIcons 
                 name="edit" 
                 size={16} 
                 color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} 
@@ -318,7 +319,7 @@ function AppContent() {
             onPress={() => setCurrentScreen('history')}
           >
             <View style={styles.navButtonContent}>
-              <IconFallback 
+              <MaterialIcons 
                 name="history" 
                 size={16} 
                 color={currentScreen === 'history' ? '#ffffff' : '#cccccc'} 
@@ -334,8 +335,8 @@ function AppContent() {
             onPress={() => setCurrentScreen('blog')}
           >
             <View style={styles.navButtonContent}>
-              <IconFallback 
-                name="book" 
+              <MaterialIcons 
+                name="menu-book" 
                 size={16} 
                 color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} 
               />
@@ -350,7 +351,7 @@ function AppContent() {
             onPress={() => setCurrentScreen('subscription')}
           >
             <View style={styles.navButtonContent}>
-              <IconFallback 
+              <Ionicons 
                 name="diamond" 
                 size={16} 
                 color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} 
@@ -367,8 +368,8 @@ function AppContent() {
               onPress={() => setCurrentScreen('admin')}
             >
               <View style={styles.navButtonContent}>
-                <IconFallback 
-                  name="cog" 
+                <MaterialIcons 
+                  name="settings" 
                   size={16} 
                   color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} 
                 />
@@ -383,7 +384,7 @@ function AppContent() {
             style={styles.logoutButton}
             onPress={handleLogout}
           >
-            <IconFallback name="log-out" size={16} color="#ffffff" />
+            <MaterialIcons name="logout" size={16} color="#ffffff" />
           </TouchableOpacity>
         </View>
 
