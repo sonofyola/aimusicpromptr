@@ -283,13 +283,93 @@ function AppContent() {
 
           {/* Navigation Bar */}
           <View style={styles.navbar}>
-
-            {/* Support Button - Thin Rectangle Centered */}
             <TouchableOpacity 
-              style={styles.supportButton}
-              onPress={() => setShowModal('support')}
+              style={[styles.navButton, currentScreen === 'prompt' && styles.activeNavButton]}
+              onPress={() => setCurrentScreen('prompt')}
             >
-              <Text style={styles.supportButtonText}>HELP</Text>
+              <View style={styles.navButtonContent}>
+                <IconFallback 
+                  name="create" 
+                  size={16} 
+                  color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} 
+                />
+                <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
+                  Prompter
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[styles.navButton, currentScreen === 'history' && styles.activeNavButton]}
+              onPress={() => setCurrentScreen('history')}
+            >
+              <View style={styles.navButtonContent}>
+                <IconFallback 
+                  name="time" 
+                  size={16} 
+                  color={currentScreen === 'history' ? '#ffffff' : '#cccccc'} 
+                />
+                <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
+                  History
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[styles.navButton, currentScreen === 'blog' && styles.activeNavButton]}
+              onPress={() => setCurrentScreen('blog')}
+            >
+              <View style={styles.navButtonContent}>
+                <IconFallback 
+                  name="menu" 
+                  size={16} 
+                  color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} 
+                />
+                <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
+                  Blog
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={[styles.navButton, currentScreen === 'subscription' && styles.activeNavButton]}
+              onPress={() => setCurrentScreen('subscription')}
+            >
+              <View style={styles.navButtonContent}>
+                <IconFallback 
+                  name="star" 
+                  size={16} 
+                  color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} 
+                />
+                <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
+                  Pro
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            {isAdmin && (
+              <TouchableOpacity 
+                style={[styles.navButton, currentScreen === 'admin' && styles.activeNavButton]}
+                onPress={() => setCurrentScreen('admin')}
+              >
+                <View style={styles.navButtonContent}>
+                  <IconFallback 
+                    name="settings" 
+                    size={16} 
+                    color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} 
+                  />
+                  <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
+                    Admin
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
+
+            <TouchableOpacity 
+              style={styles.logoutButton}
+              onPress={handleLogout}
+            >
+              <IconFallback name="exit" size={16} color="#ffffff" />
             </TouchableOpacity>
           </View>
 
@@ -346,6 +426,7 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#1a1a1a',
+    paddingTop: 0,
   },
   container: {
     flex: 1,
@@ -360,7 +441,7 @@ const styles = StyleSheet.create({
   },
   appHeader: {
     backgroundColor: '#2a2a2a',
-    paddingVertical: 12,
+    paddingVertical: 15,
     paddingHorizontal: 20,
     borderBottomWidth: 1,
     borderBottomColor: '#444444',
