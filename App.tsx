@@ -2,6 +2,35 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useBasic, BasicProvider } from '@basictech/expo';
+import { schema } from './basic.config';
+
+// Import all the components and contexts
+import { ThemeProvider } from './contexts/ThemeContext';
+import { NotificationProvider } from './contexts/NotificationContext';
+import { UsageProvider } from './contexts/UsageContext';
+import { MaintenanceProvider } from './contexts/MaintenanceContext';
+import { PromptHistoryProvider } from './contexts/PromptHistoryContext';
+
+// Import components
+import SEOHead from './components/SEOHead';
+import ModernLandingPage from './components/ModernLandingPage';
+import IconFallback from './components/IconFallback';
+import AppMenu from './components/AppMenu';
+import SupportCenter from './components/SupportCenter';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfService from './components/TermsOfService';
+import AboutContact from './components/AboutContact';
+import Disclaimer from './components/Disclaimer';
+import CookieConsent from './components/CookieConsent';
+
+// Import screens
+import PromptFormScreen from './screens/PromptFormScreen';
+import HistoryScreen from './screens/HistoryScreen';
+import AdminScreen from './screens/AdminScreen';
+import SubscriptionScreen from './screens/SubscriptionScreen';
+import BlogScreen from './screens/BlogScreen';
+import AuthDebug from './components/AuthDebug';
 
 type Screen = 'prompt' | 'history' | 'admin' | 'subscription' | 'blog' | 'debug';
 
