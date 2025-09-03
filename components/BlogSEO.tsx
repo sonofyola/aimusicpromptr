@@ -1,57 +1,67 @@
 import React from 'react';
 import SEOHead from './SEOHead';
-import { BlogPost } from '../data/blogPosts';
 
 interface BlogSEOProps {
-  post: BlogPost;
-  isListPage?: boolean;
+  title: string;
+  description: string;
+  keywords: string[];
+  author?: string;
+  publishDate?: string;
+  url?: string;
+  image?: string;
+  type?: 'article' | 'website';
 }
 
-export default function BlogSEO({ post, isListPage = false }: BlogSEOProps) {
-  const title = isListPage 
-    ? `${post.title} | AI Music Prompter Blog`
-    : post.title;
-    
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": post.title,
-    "description": post.excerpt,
-    "image": post.image || 'https://aimusicpromptr.com/images/blog-default.jpg',
-    "author": {
-      "@type": "Person",
-      "name": post.author
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Music Prompter",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://aimusicpromptr.com/images/logo.png"
-      }
-    },
-    "datePublished": post.publishDate,
-    "dateModified": post.lastModified,
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": post.url
-    },
-    "keywords": post.keywords.join(', '),
-    "articleSection": post.category,
-    "wordCount": post.content.split(' ').length,
-    "timeRequired": `PT${post.readTime}M`,
-    "inLanguage": "en-US"
-  };
+export default function BlogSEO({
+  title,
+  description,
+  keywords,
+  author = 'AI Music Prompter Team',
+  publishDate,
+  url,
+  image,
+  type = 'article'
+}: BlogSEOProps) {
+  // Enhanced keywords for blog content
+  const enhancedKeywords = [
+    ...keywords,
+    'AI music blog',
+    'music generation tips',
+    'Suno AI tutorials',
+    'Udio guides',
+    'AI music prompter',
+    'music production AI',
+    'artificial intelligence music',
+    'AI music creation',
+    'music technology blog'
+  ];
 
   return (
     <SEOHead
       title={title}
-      description={post.metaDescription}
-      keywords={post.keywords}
-      canonicalUrl={post.url}
-      ogImage={post.image}
-      ogType="article"
-      structuredData={structuredData}
+      description={description}
+      keywords={enhancedKeywords}
+      author={author}
+      type={type}
+      url={url}
+      image={image}
+      publishDate={publishDate}
+      // Additional blog-specific meta tags
+      additionalMeta={{
+        'article:author': author,
+        'article:published_time': publishDate,
+        'article:section': 'AI Music',
+        'article:tag': keywords.join(', '),
+        'twitter:card': 'summary_large_image',
+        'twitter:site': '@aimusicpromptr',
+        'twitter:creator': '@aimusicpromptr',
+        'og:type': type,
+        'og:site_name': 'AI Music Prompter',
+        'robots': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+        'googlebot': 'index, follow',
+        'bingbot': 'index, follow',
+        'canonical': url
+      }}
     />
   );
 }
