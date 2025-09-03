@@ -15,6 +15,9 @@ import SEOHead from './components/SEOHead';
 import IconFallback from './components/IconFallback';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PromptHistoryProvider } from './contexts/PromptHistoryContext';
+import { NotificationProvider } from './contexts/NotificationContext';
+import { UsageProvider } from './contexts/UsageContext';
+import { MaintenanceProvider } from './contexts/MaintenanceContext';
 import SupportCenter from './components/SupportCenter';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
@@ -253,7 +256,7 @@ function AppContent() {
   const isAdmin = user?.email === 'drremotework@gmail.com';
 
   return (
-    <PromptHistoryProvider>
+    <>
       <SEOHead 
         title={getPageTitle()}
         description={getPageDescription()}
@@ -390,26 +393,28 @@ function AppContent() {
           </TouchableOpacity>
         </View>
       </View>
-    </PromptHistoryProvider>
+    </>
   );
 }
 
 export default function App() {
   return (
-    <BasicProvider project_id={schema.project_id} schema={schema}>
-      <PromptHistoryProvider>
+    <SafeAreaProvider>
+      <BasicProvider project_id={schema.project_id} schema={schema}>
         <ThemeProvider>
           <NotificationProvider>
             <UsageProvider>
               <MaintenanceProvider>
-                <AppContent />
-                <CookieConsent />
+                <PromptHistoryProvider>
+                  <AppContent />
+                  <CookieConsent />
+                </PromptHistoryProvider>
               </MaintenanceProvider>
             </UsageProvider>
           </NotificationProvider>
         </ThemeProvider>
-      </PromptHistoryProvider>
-    </BasicProvider>
+      </BasicProvider>
+    </SafeAreaProvider>
   );
 }
 
