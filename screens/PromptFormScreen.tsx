@@ -20,6 +20,7 @@ import UsageIndicator from '../components/UsageIndicator';
 import PromptHistoryModal from '../components/PromptHistoryModal';
 import PromptAnalyzer from '../components/PromptAnalyzer';
 import SmartSuggestions from '../components/SmartSuggestions';
+import SuggestionDebugger from '../components/SuggestionDebugger';
 import FeatureGuide from '../components/FeatureGuide';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
 import { formatPrompt } from '../utils/promptFormatter';
@@ -248,6 +249,12 @@ export default function PromptFormScreen({
         <PromptAnalyzer 
           formData={formData}
           onSuggestionApply={updateField}
+        />
+
+        {/* Debug Component - Remove this after testing */}
+        <SuggestionDebugger 
+          formData={formData}
+          onApplySuggestion={updateField}
         />
 
         {/* Smart Suggestions */}

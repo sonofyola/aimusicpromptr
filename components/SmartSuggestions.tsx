@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MusicPromptData } from '../types';
@@ -43,16 +44,30 @@ export default function SmartSuggestions({ formData, onApplySuggestion }: SmartS
   };
 
   const applySuggestion = (field: keyof MusicPromptData, value: string) => {
+    console.log('🔄 Applying suggestion:', { field, value, currentValue: formData[field] });
+    
     // Handle different field types
-    if (field === 'genres_primary' || field === 'mood' || field === 'bass') {
+    if (field === 'genres_primary' || field === 'mood' || field === 'bass' || field === 'genres_electronic' || field === 'beat') {
       // For array fields, add to existing values
       const currentValues = formData[field] as string[];
       if (!currentValues.includes(value)) {
-        onApplySuggestion(field, [...currentValues, value]);
+        const newValues = [...currentValues, value];
+        console.log('🔄 Updating array field:', { field, newValues });
+        onApplySuggestion(field, newValues);
+        
+        // Show feedback
+        Alert.alert('Applied!', `Added "${value}" to ${field.replace('_', ' ')}`);
+      } else {
+        console.log('🔄 Value already exists in array:', value);
+        Alert.alert('Already Added', `"${value}" is already selected`);
       }
     } else {
       // For string fields, replace value
+      console.log('🔄 Updating string field:', { field, value });
       onApplySuggestion(field, value);
+      
+      // Show feedback
+      Alert.alert('Applied!', `Set ${field.replace('_', ' ')} to "${value}"`);
     }
   };
 

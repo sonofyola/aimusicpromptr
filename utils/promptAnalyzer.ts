@@ -103,16 +103,18 @@ export async function generateSmartSuggestions(formData: MusicPromptData): Promi
           role: 'system',
           content: `You are an AI music expert. Based on the current form data, suggest improvements for empty or weak fields.
 
-Available fields:
-- subject: Theme or concept
-- genres_primary: Main genres (array)
-- mood: Emotional tone (array)
-- tempo_bpm: Beats per minute
-- energy: Energy level
-- bass: Bass style (array)
-- length: Track duration
-- weirdness_level: Experimental level
-- general_freeform: Additional details
+Available fields and their valid options:
+- subject: Theme or concept (string)
+- genres_primary: Main genres (array) - options: House, Techno, Pop, Rock, Hip Hop, Jazz, etc.
+- mood: Emotional tone (array) - options: Happy, Sad, Energetic, Calm, Romantic, Melancholic, Uplifting, Dark, Mysterious, Nostalgic, Aggressive, Peaceful, Dramatic, Playful, Intense, Dreamy, Confident
+- tempo_bpm: Beats per minute (string) - format like "120 BPM"
+- energy: Energy level (string) - options: Very Low, Low, Medium, High, Very High
+- bass: Bass style (array) - options: Deep, Heavy, Sub, Punchy, Warm, Tight, etc.
+- length: Track duration (string) - options: Short (30-60 seconds), Medium (1-2 minutes), etc.
+- weirdness_level: Experimental level (string) - options: Very Normal, Slightly Unusual, etc.
+- general_freeform: Additional details (string)
+
+IMPORTANT: Use exact values from the options above. For mood suggestions, use exactly: Happy, Sad, Energetic, Calm, Romantic, Melancholic, Uplifting, Dark, Mysterious, Nostalgic, Aggressive, Peaceful, Dramatic, Playful, Intense, Dreamy, Confident
 
 Provide 3-5 smart suggestions with reasons. Focus on fields that are empty or could be enhanced.
 
@@ -136,7 +138,7 @@ Respond in this exact JSON format:
     return suggestions;
   } catch (error) {
     console.error('Error generating smart suggestions:', error);
-    // Return fallback suggestions
+    // Return fallback suggestions with exact mood values
     return [
       {
         field: 'mood',
@@ -147,6 +149,11 @@ Respond in this exact JSON format:
         field: 'tempo_bpm',
         suggestions: ['120 BPM', '128 BPM', '140 BPM'],
         reason: 'Specific tempo gives AI better guidance for rhythm and energy'
+      },
+      {
+        field: 'energy',
+        suggestions: ['High', 'Medium', 'Very High'],
+        reason: 'Energy level helps set the overall intensity of the track'
       }
     ];
   }
