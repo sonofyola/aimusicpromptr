@@ -272,6 +272,14 @@ function AppContent() {
         ]}
       />
       <View style={styles.appContainer}>
+        {/* App Header */}
+        <View style={styles.appHeader}>
+          <View style={styles.titleContainer}>
+            <IconFallback name="music-note" size={24} color="#4CAF50" />
+            <Text style={styles.appTitle}>AI Music Prompter</Text>
+          </View>
+        </View>
+
         {/* Navigation Bar */}
         <View style={styles.navbar}>
 
@@ -344,6 +352,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#1a1a1a',
   },
+  appHeader: {
+    backgroundColor: '#2a2a2a',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: '#444444',
+    alignItems: 'center',
+  },
+  appTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
   navbar: {
     flexDirection: 'row',
     backgroundColor: '#2a2a2a',
@@ -396,8 +417,7 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    marginBottom: 10,
+    gap: 8,
   },
   title: {
     fontSize: 28,
@@ -453,10 +473,8 @@ const styles = StyleSheet.create({
   },
   fabContainer: {
     position: 'absolute',
-    bottom: 57,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
+    bottom: 20,
+    right: 20,
     zIndex: 999,
   },
   fab: {
@@ -482,8 +500,8 @@ const styles = StyleSheet.create({
   supportButton: {
     backgroundColor: '#4CAF50',
     paddingHorizontal: 24,
-    paddingVertical: 8,
-    borderRadius: 20,
+    paddingVertical: 12,
+    borderRadius: 25,
     elevation: 4,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -492,7 +510,7 @@ const styles = StyleSheet.create({
   },
   supportButtonText: {
     color: '#ffffff',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 'bold',
     textAlign: 'center',
   },
