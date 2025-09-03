@@ -276,120 +276,64 @@ export default function PromptFormScreen({
           <MultiSelectField
             label="Primary Genres"
             selectedValues={formData.genres_primary}
-            options={musicData.genres_primary}
+            options={musicData.genres}
             onSelectionChange={(values) => updateField('genres_primary', values)}
             placeholder="Select primary genres"
           />
 
           <MultiSelectField
-            label="Electronic Genres"
-            selectedValues={formData.genres_electronic}
-            options={musicData.genres_electronic}
-            onSelectionChange={(values) => updateField('genres_electronic', values)}
-            placeholder="Select electronic genres"
-          />
-
-          <MultiSelectField
             label="Mood"
             selectedValues={formData.mood}
-            options={musicData.mood}
+            options={musicData.moods}
             onSelectionChange={(values) => updateField('mood', values)}
             placeholder="Select mood"
           />
 
           <PickerField
             label="Tempo (BPM)"
-            selectedValue={formData.tempo_bpm}
+            value={formData.tempo_bpm}
             onValueChange={(value) => updateField('tempo_bpm', value)}
-            options={musicData.tempo_bpm}
+            items={musicData.tempos}
             placeholder="Select tempo"
           />
 
           <PickerField
-            label="Key/Scale"
-            selectedValue={formData.key_scale}
-            onValueChange={(value) => updateField('key_scale', value)}
-            options={musicData.key_scale}
-            placeholder="Select key/scale"
-          />
-
-          <PickerField
             label="Energy Level"
-            selectedValue={formData.energy}
+            value={formData.energy}
             onValueChange={(value) => updateField('energy', value)}
-            options={musicData.energy}
+            items={musicData.energyLevels}
             placeholder="Select energy level"
           />
 
           <MultiSelectField
-            label="Beat/Rhythm"
-            selectedValues={formData.beat}
-            options={musicData.beat}
-            onSelectionChange={(values) => updateField('beat', values)}
-            placeholder="Select beat/rhythm"
-          />
-
-          <MultiSelectField
-            label="Bass"
+            label="Bass Style"
             selectedValues={formData.bass}
-            options={musicData.bass}
+            options={musicData.bassStyles}
             onSelectionChange={(values) => updateField('bass', values)}
             placeholder="Select bass style"
           />
 
-          <PickerField
-            label="Groove/Swing"
-            selectedValue={formData.groove_swing}
-            onValueChange={(value) => updateField('groove_swing', value)}
-            options={musicData.groove_swing}
-            placeholder="Select groove/swing"
-          />
-
-          <PickerField
-            label="Vocal Gender"
-            selectedValue={formData.vocal_gender}
-            onValueChange={(value) => updateField('vocal_gender', value)}
-            options={musicData.vocal_gender}
-            placeholder="Select vocal gender"
-          />
-
-          <PickerField
-            label="Vocal Delivery"
-            selectedValue={formData.vocal_delivery}
-            onValueChange={(value) => updateField('vocal_delivery', value)}
-            options={musicData.vocal_delivery}
-            placeholder="Select vocal delivery"
-          />
-
-          <PickerField
-            label="Era/Decade"
-            selectedValue={formData.era}
-            onValueChange={(value) => updateField('era', value)}
-            options={musicData.era}
-            placeholder="Select era/decade"
-          />
-
-          <FormField
-            label="Master Notes"
-            value={formData.master_notes}
-            onChangeText={(value) => updateField('master_notes', value)}
-            placeholder="Additional production notes"
-            multiline
+          <MultiSelectField
+            label="Vocals"
+            selectedValues={formData.genres_electronic}
+            options={musicData.vocals}
+            onSelectionChange={(values) => updateField('genres_electronic', values)}
+            placeholder="Select vocal style"
           />
 
           <PickerField
             label="Track Length"
-            selectedValue={formData.length}
+            value={formData.length}
             onValueChange={(value) => updateField('length', value)}
-            options={musicData.length}
+            items={musicData.trackLengths}
             placeholder="Select track length"
           />
 
           <PickerField
             label="Weirdness Level"
-            selectedValue={formData.weirdness_level}
+            value={formData.weirdness_level}
             onValueChange={(value) => updateField('weirdness_level', value)}
-            options={musicData.weirdness_level}
+            items={musicData.weirdnessLevels}
             placeholder="Select weirdness level"
           />
 
