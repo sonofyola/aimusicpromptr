@@ -94,32 +94,14 @@ export default function BlogScreen({ onNavigateToPrompt }: BlogScreenProps) {
 
           {/* Social Sharing */}
           <View style={styles.socialSharing}>
-            <Text style={styles.socialTitle}>Share this article:</Text>
-            <View style={styles.socialButtons}>
-              <TouchableOpacity 
-                style={[styles.socialButton, styles.twitterButton]}
-                onPress={() => Linking.openURL(selectedPost.social.twitter)}
-              >
-                <IconFallback name="share" size={16} color="#ffffff" />
-                <Text style={styles.socialButtonText}>Twitter</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={[styles.socialButton, styles.facebookButton]}
-                onPress={() => Linking.openURL(selectedPost.social.facebook)}
-              >
-                <IconFallback name="share" size={16} color="#ffffff" />
-                <Text style={styles.socialButtonText}>Facebook</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={[styles.socialButton, styles.linkedinButton]}
-                onPress={() => Linking.openURL(selectedPost.social.linkedin)}
-              >
-                <IconFallback name="business" size={16} color="#ffffff" />
-                <Text style={styles.socialButtonText}>LinkedIn</Text>
-              </TouchableOpacity>
-            </View>
+            <Text style={styles.socialTitle}>Found this helpful?</Text>
+            <TouchableOpacity 
+              style={styles.feedbackButton}
+              onPress={() => Linking.openURL(`mailto:drremotework@gmail.com?subject=Feedback on: ${selectedPost.title}`)}
+            >
+              <IconFallback name="feedback" size={16} color="#ffffff" />
+              <Text style={styles.feedbackButtonText}>Send Feedback</Text>
+            </TouchableOpacity>
           </View>
 
           {/* Call to Action */}
@@ -327,32 +309,14 @@ export default function BlogScreen({ onNavigateToPrompt }: BlogScreenProps) {
 
         {/* Social Follow */}
         <View style={styles.followSection}>
-          <Text style={styles.followTitle}>Follow us for updates:</Text>
-          <View style={styles.followButtons}>
-            <TouchableOpacity 
-              style={[styles.followButton, styles.twitterButton]}
-              onPress={() => Linking.openURL('https://twitter.com/aimusicpromptr')}
-            >
-              <IconFallback name="share" size={16} color="#ffffff" />
-              <Text style={styles.followButtonText}>Twitter</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={[styles.followButton, styles.facebookButton]}
-              onPress={() => Linking.openURL('https://facebook.com/aimusicpromptr')}
-            >
-              <IconFallback name="share" size={16} color="#ffffff" />
-              <Text style={styles.followButtonText}>Facebook</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={[styles.followButton, styles.linkedinButton]}
-              onPress={() => Linking.openURL('https://linkedin.com/company/aimusicpromptr')}
-            >
-              <IconFallback name="business" size={16} color="#ffffff" />
-              <Text style={styles.followButtonText}>LinkedIn</Text>
-            </TouchableOpacity>
-          </View>
+          <Text style={styles.followTitle}>Questions or feedback?</Text>
+          <TouchableOpacity 
+            style={styles.contactButton}
+            onPress={() => Linking.openURL('mailto:drremotework@gmail.com?subject=Blog Feedback')}
+          >
+            <IconFallback name="email" size={16} color="#ffffff" />
+            <Text style={styles.contactButtonText}>Contact Us</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -741,106 +705,19 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginBottom: 16,
   },
-  socialButtons: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  socialButton: {
+  feedbackButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: '#4CAF50',
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 8,
     gap: 6,
   },
-  socialButtonText: {
+  feedbackButtonText: {
     color: '#ffffff',
     fontSize: 14,
     fontWeight: '500',
-  },
-  twitterButton: {
-    backgroundColor: '#1DA1F2',
-  },
-  facebookButton: {
-    backgroundColor: '#4267B2',
-  },
-  linkedinButton: {
-    backgroundColor: '#0077B5',
-  },
-
-  // CTA Section Styles
-  ctaSection: {
-    backgroundColor: '#2a2a2a',
-    margin: 20,
-    padding: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    borderWidth: 2,
-    borderColor: '#4CAF50',
-  },
-  ctaTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    textAlign: 'center',
-    marginBottom: 12,
-  },
-  ctaDescription: {
-    fontSize: 14,
-    color: '#cccccc',
-    textAlign: 'center',
-    marginBottom: 20,
-    lineHeight: 20,
-  },
-  ctaButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#4CAF50',
-    paddingHorizontal: 24,
-    paddingVertical: 14,
-    borderRadius: 8,
-    gap: 8,
-  },
-  ctaButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-
-  // Newsletter Styles
-  newsletterSection: {
-    backgroundColor: '#2a2a2a',
-    margin: 16,
-    padding: 20,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-  newsletterTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    marginBottom: 8,
-  },
-  newsletterDescription: {
-    fontSize: 14,
-    color: '#cccccc',
-    textAlign: 'center',
-    marginBottom: 16,
-    lineHeight: 20,
-  },
-  newsletterButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#2196F3',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-    gap: 8,
-  },
-  newsletterButtonText: {
-    color: '#ffffff',
-    fontSize: 14,
-    fontWeight: '600',
   },
 
   // Follow Section Styles
@@ -854,21 +731,18 @@ const styles = StyleSheet.create({
     color: '#cccccc',
     marginBottom: 12,
   },
-  followButtons: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  followButton: {
+  contactButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 6,
-    gap: 4,
+    backgroundColor: '#4CAF50',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 8,
+    gap: 6,
   },
-  followButtonText: {
+  contactButtonText: {
     color: '#ffffff',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '500',
   },
 });

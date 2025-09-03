@@ -113,32 +113,11 @@ export default function AboutContact({ onClose }: AboutContactProps) {
 
           {/* Social Media */}
           <View style={styles.socialSection}>
-            <Text style={styles.sectionTitle}>Follow Us</Text>
-            <View style={styles.socialButtons}>
-              <TouchableOpacity 
-                style={[styles.socialButton, styles.twitterButton]}
-                onPress={() => Linking.openURL('https://twitter.com/aimusicpromptr')}
-              >
-                <IconFallback name="share" size={20} color="#ffffff" />
-                <Text style={styles.socialButtonText}>Twitter</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={[styles.socialButton, styles.facebookButton]}
-                onPress={() => Linking.openURL('https://facebook.com/aimusicpromptr')}
-              >
-                <IconFallback name="share" size={20} color="#ffffff" />
-                <Text style={styles.socialButtonText}>Facebook</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={[styles.socialButton, styles.linkedinButton]}
-                onPress={() => Linking.openURL('https://linkedin.com/company/aimusicpromptr')}
-              >
-                <IconFallback name="business" size={20} color="#ffffff" />
-                <Text style={styles.socialButtonText}>LinkedIn</Text>
-              </TouchableOpacity>
-            </View>
+            <Text style={styles.sectionTitle}>Stay Connected</Text>
+            <Text style={styles.paragraph}>
+              Follow our blog and newsletter for the latest AI music tips, tutorials, and updates. 
+              We regularly publish new content to help you master AI music generation.
+            </Text>
           </View>
 
           {/* Contact Form */}

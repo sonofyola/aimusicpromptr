@@ -116,15 +116,6 @@ export default function SupportCenter({ onClose }: SupportCenterProps) {
               <Text style={styles.contactOptionText}>Email Support</Text>
               <Text style={styles.contactOptionSubtext}>drremotework@gmail.com</Text>
             </TouchableOpacity>
-
-            <TouchableOpacity 
-              style={styles.contactOption}
-              onPress={() => Linking.openURL('https://twitter.com/aimusicpromptr')}
-            >
-              <IconFallback name="share" size={20} color="#1DA1F2" />
-              <Text style={styles.contactOptionText}>Twitter Support</Text>
-              <Text style={styles.contactOptionSubtext}>@aimusicpromptr</Text>
-            </TouchableOpacity>
           </View>
         </View>
 
