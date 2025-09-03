@@ -308,64 +308,36 @@ function AppContent() {
             style={[styles.navButton, currentScreen === 'prompt' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('prompt')}
           >
-            <View style={styles.navButtonContent}>
-              <MaterialIcons 
-                name="create" 
-                size={16} 
-                color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} 
-              />
-              <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
-                Prompter
-              </Text>
-            </View>
+            <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
+              Prompter
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'history' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('history')}
           >
-            <View style={styles.navButtonContent}>
-              <MaterialIcons 
-                name="history" 
-                size={16} 
-                color={currentScreen === 'history' ? '#ffffff' : '#cccccc'} 
-              />
-              <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
-                History
-              </Text>
-            </View>
+            <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
+              History
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'blog' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('blog')}
           >
-            <View style={styles.navButtonContent}>
-              <MaterialIcons 
-                name="article" 
-                size={16} 
-                color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} 
-              />
-              <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
-                Blog
-              </Text>
-            </View>
+            <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
+              Blog
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity 
             style={[styles.navButton, currentScreen === 'subscription' && styles.activeNavButton]}
             onPress={() => setCurrentScreen('subscription')}
           >
-            <View style={styles.navButtonContent}>
-              <MaterialIcons 
-                name="star" 
-                size={16} 
-                color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} 
-              />
-              <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
-                Pro
-              </Text>
-            </View>
+            <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
+              Pro
+            </Text>
           </TouchableOpacity>
 
           {isAdmin && (
@@ -373,16 +345,9 @@ function AppContent() {
               style={[styles.navButton, currentScreen === 'admin' && styles.activeNavButton]}
               onPress={() => setCurrentScreen('admin')}
             >
-              <View style={styles.navButtonContent}>
-                <MaterialIcons 
-                  name="admin-panel-settings" 
-                  size={16} 
-                  color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} 
-                />
-                <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
-                  Admin
-                </Text>
-              </View>
+              <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
+                Admin
+              </Text>
             </TouchableOpacity>
           )}
 
@@ -390,7 +355,7 @@ function AppContent() {
             style={styles.logoutButton}
             onPress={handleLogout}
           >
-            <MaterialIcons name="exit-to-app" size={16} color="#ffffff" />
+            <Text style={styles.logoutButtonText}>Logout</Text>
           </TouchableOpacity>
         </View>
 
@@ -483,10 +448,11 @@ const styles = StyleSheet.create({
   navButton: {
     flex: 1,
     paddingVertical: 12,
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     marginHorizontal: 1,
     borderRadius: 8,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   navButtonContent: {
     alignItems: 'center',
@@ -497,7 +463,7 @@ const styles = StyleSheet.create({
   },
   navButtonText: {
     color: '#cccccc',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -505,8 +471,8 @@ const styles = StyleSheet.create({
     color: '#ffffff',
   },
   logoutButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
     marginLeft: 5,
     borderRadius: 6,
     backgroundColor: '#f44336',
@@ -515,7 +481,8 @@ const styles = StyleSheet.create({
   },
   logoutButtonText: {
     color: '#ffffff',
-    fontSize: 16,
+    fontSize: 12,
+    fontWeight: '600',
   },
   screenContainer: {
     flex: 1,
