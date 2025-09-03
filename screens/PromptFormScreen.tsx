@@ -1,6 +1,14 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+  Dimensions,
+} from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useBasic } from '@basictech/expo';
 import FormField from '../components/FormField';
@@ -25,7 +33,8 @@ interface PromptFormScreenProps {
   onShowSupport?: () => void;
 }
 
-export default function PromptFormScreen({ onNavigateToSubscription, onNavigateToBlog, onShowSupport }: PromptFormScreenProps) {
+export default function PromptFormScreen() {
+  const insets = useSafeAreaInsets();
   const { user } = useBasic();
   const { savePrompt } = usePromptHistory();
   const [refreshTrigger, setRefreshTrigger] = useState(0);
@@ -222,7 +231,7 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         {/* App Title */}
         <View style={styles.titleContainer}>
@@ -478,14 +487,14 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
         currentFormData={formData}
         currentGeneratedPrompt={generatedPrompt}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#f5f5f5',
   },
   scrollView: {
     flex: 1,
@@ -585,7 +594,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 20,
     paddingHorizontal: 20,
-    marginTop: 10,
   },
   title: {
     fontSize: 28,
