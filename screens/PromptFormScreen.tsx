@@ -416,26 +416,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontStyle: 'italic',
   },
-  headerActions: {
-    flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 20,
-    paddingBottom: 16,
-  },
-  headerButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#2a2a2a',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 20,
-    gap: 6,
-  },
-  headerButtonText: {
-    color: '#4CAF50',
-    fontSize: 14,
-    fontWeight: '500',
-  },
   titleContainer: {
     alignItems: 'center',
     paddingVertical: 20,
