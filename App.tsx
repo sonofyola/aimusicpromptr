@@ -396,14 +396,20 @@ function AppContent() {
 
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <ThemeProvider>
-        <BasicProvider project_id={schema.project_id} schema={schema}>
-          <AppContent />
-          <CookieConsent />
-        </BasicProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <BasicProvider project_id={schema.project_id} schema={schema}>
+      <PromptHistoryProvider>
+        <ThemeProvider>
+          <NotificationProvider>
+            <UsageProvider>
+              <MaintenanceProvider>
+                <AppContent />
+                <CookieConsent />
+              </MaintenanceProvider>
+            </UsageProvider>
+          </NotificationProvider>
+        </ThemeProvider>
+      </PromptHistoryProvider>
+    </BasicProvider>
   );
 }
 

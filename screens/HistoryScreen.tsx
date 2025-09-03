@@ -23,29 +23,13 @@ interface HistoryScreenProps {
 export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps) {
   const { colors } = useTheme();
   const { prompts, deletePrompt, isLoading, loadPrompts } = usePromptHistory();
-  const { user, db } = useBasic();
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const styles = createStyles(colors);
 
-  // Debug logging
-  console.log('🔍 HistoryScreen render:', {
-    promptsLength: prompts.length,
-    isLoading,
-    promptsData: prompts.map(p => ({ id: p.id, name: p.name }))
-  });
-
-  console.log('🔍 Prompts array details:', {
-    prompts: prompts.slice(0, 2), // Show first 2 prompts to avoid too much logging
-    promptsType: typeof prompts,
-    isArray: Array.isArray(prompts)
-  });
-
   const handleRefresh = async () => {
-    console.log('🔄 Manual refresh triggered');
     try {
       await loadPrompts();
-      console.log('✅ Manual refresh completed');
     } catch (error) {
       console.error('❌ Manual refresh failed:', error);
     }
@@ -77,16 +61,11 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
   };
 
   const handleViewPrompt = (prompt: any) => {
-    console.log('View prompt pressed for:', prompt.name);
-    console.log('Prompt data:', prompt);
-    
-    // Make sure we have the prompt data
     if (!prompt || !prompt.generatedPrompt) {
       Alert.alert('Error', 'No prompt data available');
       return;
     }
     
-    // Use custom modal instead of Alert
     setSelectedPrompt(prompt);
     setModalVisible(true);
   };
@@ -101,94 +80,6 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
       await handleCopyPrompt(selectedPrompt.generatedPrompt);
       handleCloseModal();
     }
-  };
-
-  const renderPrompt = ({ item, index }: { item: any; index: number }) => {
-    // Add safety check
-    if (!item) {
-      console.log('⚠️ Rendering null/undefined item at index:', index);
-      return (
-        <View style={{ padding: 20, backgroundColor: 'red' }}>
-          <Text style={{ color: 'white' }}>NULL ITEM at index {index}</Text>
-        </View>
-      );
-    }
-    
-    console.log('🔍 Rendering prompt item:', { index, id: item.id, name: item.name });
-    
-    return (
-      <View style={[styles.promptCard, { borderWidth: 2, borderColor: 'green' }]}>
-        <Text style={{ color: 'green', fontWeight: 'bold' }}>RENDER TEST {index}</Text>
-        <View style={styles.promptHeader}>
-          <View style={styles.promptInfo}>
-            <Text style={styles.promptName}>{item.name || 'Untitled'}</Text>
-            <Text style={styles.promptDate}>
-              {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'No date'}
-            </Text>
-          </View>
-          <View style={styles.promptActions}>
-            <TouchableOpacity
-              style={[styles.actionButton, styles.viewButton]}
-              onPress={() => {
-                console.log('Eye button pressed for:', item.name);
-                console.log('Item data:', item);
-                handleViewPrompt(item);
-              }}
-              activeOpacity={0.7}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            >
-              <IconFallback name="eye" size={20} color={colors.primary} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.actionButton}
-              onPress={() => handleCopyPrompt(item.generatedPrompt)}
-              activeOpacity={0.7}
-            >
-              <IconFallback name="copy" size={20} color={colors.success} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.actionButton}
-              onPress={() => handleDeletePrompt(item.id, item.name)}
-              activeOpacity={0.7}
-            >
-              <IconFallback name="delete" size={20} color={colors.error} />
-            </TouchableOpacity>
-          </View>
-        </View>
-        
-        {/* Preview of key settings */}
-        <View style={styles.promptPreview}>
-          {item.formData?.subject && (
-            <Text style={styles.previewText} numberOfLines={1}>
-              Subject: {item.formData.subject}
-            </Text>
-          )}
-          {item.formData?.genres_primary && item.formData.genres_primary.length > 0 && (
-            <Text style={styles.previewText} numberOfLines={1}>
-              Genres: {item.formData.genres_primary.join(', ')}
-            </Text>
-          )}
-          {item.formData?.tempo_bpm && (
-            <Text style={styles.previewText}>
-              Tempo: {item.formData.tempo_bpm}
-            </Text>
-          )}
-          {item.formData?.energy && (
-            <Text style={styles.previewText}>
-              Energy: {item.formData.energy}
-            </Text>
-          )}
-        </View>
-
-        {/* Generated prompt preview */}
-        <View style={styles.generatedPreview}>
-          <Text style={styles.generatedLabel}>Generated Prompt:</Text>
-          <Text style={styles.generatedText} numberOfLines={3}>
-            {item.generatedPrompt || 'No prompt generated'}
-          </Text>
-        </View>
-      </View>
-    );
   };
 
   if (isLoading) {
@@ -223,34 +114,6 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           {prompts.length} saved prompt{prompts.length !== 1 ? 's' : ''}
         </Text>
         
-        {/* Debug Info */}
-        <Text style={{ color: colors.text, fontSize: 12, marginTop: 5 }}>
-          Debug: {prompts.length} prompts in state, isLoading: {isLoading ? 'true' : 'false'}
-        </Text>
-        
-        {/* Debug user info */}
-        <Text style={{ color: colors.text, fontSize: 12, marginTop: 5 }}>
-          User: {JSON.stringify({ id: user?.id, email: user?.email })}
-        </Text>
-        
-        {/* Debug Raw Prompts */}
-        <TouchableOpacity 
-          style={styles.refreshButton}
-          onPress={async () => {
-            if (db) {
-              const rawPrompts = await db.from('prompt_history').getAll();
-              console.log('🔍 All raw prompts:', rawPrompts?.map(p => ({
-                id: p.id,
-                name: p.name,
-                user_id: p.user_id
-              })));
-            }
-          }}
-        >
-          <Text style={styles.refreshButtonText}>🔍 Debug Raw Data</Text>
-        </TouchableOpacity>
-        
-        {/* Debug Refresh Button */}
         <TouchableOpacity 
           style={styles.refreshButton}
           onPress={handleRefresh}
@@ -285,33 +148,15 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
           data={prompts}
           renderItem={({ item }) => (
             <TouchableOpacity
-              style={[styles.promptCard, { backgroundColor: colors.card }]}
-              onPress={() => setSelectedPrompt(item)}
+              style={[styles.promptCard, { backgroundColor: colors.surface }]}
+              onPress={() => handleViewPrompt(item)}
             >
               <View style={styles.promptHeader}>
                 <Text style={[styles.promptTitle, { color: colors.text }]} numberOfLines={1}>
                   {item.name || 'Untitled Prompt'}
                 </Text>
                 <Text style={[styles.promptDate, { color: colors.text + '80' }]}>
-                  {(() => {
-                    try {
-                      const date = new Date(item.createdAt);
-                      // Check if the year is less than 2000, likely a parsing issue
-                      if (date.getFullYear() < 2000) {
-                        // Try to parse as MM-DD-YY format and assume 20XX
-                        const parts = item.createdAt.split('-');
-                        if (parts.length === 3) {
-                          const [month, day, year] = parts;
-                          const fullYear = parseInt(year) < 50 ? `20${year}` : `19${year}`;
-                          const correctedDate = new Date(`${month}/${day}/${fullYear}`);
-                          return correctedDate.toLocaleDateString();
-                        }
-                      }
-                      return date.toLocaleDateString();
-                    } catch (error) {
-                      return item.createdAt; // Fallback to raw string
-                    }
-                  })()}
+                  {new Date(item.createdAt).toLocaleDateString()}
                 </Text>
               </View>
               
@@ -326,11 +171,24 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
               
               <View style={styles.promptFooter}>
                 <Text style={[styles.promptGenre, { color: colors.primary }]}>
-                  {item.formData?.genre || 'No Genre'}
+                  {item.formData?.genres_primary?.[0] || 'No Genre'}
                 </Text>
-                <Text style={[styles.promptMood, { color: colors.text + '80' }]}>
-                  {item.formData?.mood || 'No Mood'}
-                </Text>
+                <View style={styles.promptActions}>
+                  <TouchableOpacity
+                    style={styles.actionButton}
+                    onPress={() => handleCopyPrompt(item.generatedPrompt)}
+                    activeOpacity={0.7}
+                  >
+                    <IconFallback name="copy" size={16} color={colors.success} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.actionButton}
+                    onPress={() => handleDeletePrompt(item.id, item.name)}
+                    activeOpacity={0.7}
+                  >
+                    <IconFallback name="delete" size={16} color={colors.error} />
+                  </TouchableOpacity>
+                </View>
               </View>
             </TouchableOpacity>
           )}
@@ -355,28 +213,61 @@ export default function HistoryScreen({ onNavigateToPrompt }: HistoryScreenProps
 const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: colors.background,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    fontSize: 16,
+    color: colors.text,
+  },
+  backButton: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    backgroundColor: colors.primary,
+    margin: 10,
+    borderRadius: 8,
+  },
+  backButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E5E5',
+    borderBottomColor: colors.border,
   },
-  headerTitle: {
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  title: {
     fontSize: 24,
     fontWeight: 'bold',
+    color: colors.text,
+    marginLeft: 10,
   },
-  clearButton: {
-    paddingHorizontal: 15,
+  subtitle: {
+    fontSize: 16,
+    color: colors.text + '80',
+    marginBottom: 10,
+  },
+  refreshButton: {
+    backgroundColor: colors.primary,
+    paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 8,
-    backgroundColor: '#FF6B6B',
+    borderRadius: 6,
+    alignSelf: 'flex-start',
   },
-  clearButtonText: {
+  refreshButtonText: {
     color: 'white',
+    fontSize: 14,
     fontWeight: '600',
   },
   promptsList: {
@@ -387,12 +278,9 @@ const createStyles = (colors: any) => StyleSheet.create({
     marginBottom: 12,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E5E5',
+    borderColor: colors.border,
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 3.84,
     elevation: 5,
@@ -428,9 +316,12 @@ const createStyles = (colors: any) => StyleSheet.create({
     fontWeight: '600',
     textTransform: 'uppercase',
   },
-  promptMood: {
-    fontSize: 12,
-    fontStyle: 'italic',
+  promptActions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  actionButton: {
+    padding: 8,
   },
   emptyState: {
     flex: 1,
@@ -447,17 +338,19 @@ const createStyles = (colors: any) => StyleSheet.create({
   emptyTitle: {
     fontSize: 24,
     fontWeight: 'bold',
+    color: colors.text,
     marginBottom: 10,
     textAlign: 'center',
   },
   emptySubtitle: {
     fontSize: 16,
+    color: colors.text + '80',
     textAlign: 'center',
     marginBottom: 30,
     lineHeight: 24,
   },
   createFirstButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 25,
@@ -465,18 +358,6 @@ const createStyles = (colors: any) => StyleSheet.create({
   createFirstButtonText: {
     color: 'white',
     fontSize: 16,
-    fontWeight: '600',
-  },
-  refreshButton: {
-    backgroundColor: '#2196F3',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 6,
-    marginTop: 10,
-  },
-  refreshButtonText: {
-    color: 'white',
-    fontSize: 14,
     fontWeight: '600',
   },
 });
