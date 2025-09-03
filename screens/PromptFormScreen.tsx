@@ -21,9 +21,11 @@ import { MusicPromptData } from '../types';
 
 interface PromptFormScreenProps {
   onNavigateToSubscription?: () => void;
+  onNavigateToBlog?: () => void;
+  onShowSupport?: () => void;
 }
 
-export default function PromptFormScreen({ onNavigateToSubscription }: PromptFormScreenProps) {
+export default function PromptFormScreen({ onNavigateToSubscription, onNavigateToBlog, onShowSupport }: PromptFormScreenProps) {
   const { user } = useBasic();
   const { savePrompt } = usePromptHistory();
   const [refreshTrigger, setRefreshTrigger] = useState(0);
@@ -269,6 +271,22 @@ export default function PromptFormScreen({ onNavigateToSubscription }: PromptFor
               <Text style={styles.actionButtonText}>History</Text>
             </View>
           </TouchableOpacity>
+        </View>
+
+        <View style={styles.headerActions}>
+          {onNavigateToBlog && (
+            <TouchableOpacity style={styles.headerButton} onPress={onNavigateToBlog}>
+              <IconFallback name="menu-book" size={20} color="#4CAF50" />
+              <Text style={styles.headerButtonText}>Blog</Text>
+            </TouchableOpacity>
+          )}
+          
+          {onShowSupport && (
+            <TouchableOpacity style={styles.headerButton} onPress={onShowSupport}>
+              <IconFallback name="help" size={20} color="#4CAF50" />
+              <Text style={styles.headerButtonText}>Support</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         <View style={styles.form}>
@@ -567,5 +585,25 @@ const styles = StyleSheet.create({
     color: '#888888',
     textAlign: 'center',
     fontStyle: 'italic',
+  },
+  headerActions: {
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 20,
+    paddingBottom: 16,
+  },
+  headerButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#2a2a2a',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    gap: 6,
+  },
+  headerButtonText: {
+    color: '#4CAF50',
+    fontSize: 14,
+    fontWeight: '500',
   },
 });

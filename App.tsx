@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { BasicProvider, useBasic } from '@basictech/expo';
 import { schema } from './basic.config';
@@ -15,6 +15,12 @@ import SEOHead from './components/SEOHead';
 import IconFallback from './components/IconFallback';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PromptHistoryProvider } from './contexts/PromptHistoryContext';
+import SupportCenter from './components/SupportCenter';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfService from './components/TermsOfService';
+import AboutContact from './components/AboutContact';
+import Disclaimer from './components/Disclaimer';
+import AppMenu from './components/AppMenu';
 
 type Screen = 'prompt' | 'history' | 'admin' | 'subscription' | 'blog' | 'debug';
 
@@ -22,6 +28,7 @@ function AppContent() {
   const { isLoading, isSignedIn, user, login, signout } = useBasic();
   const [currentScreen, setCurrentScreen] = React.useState<Screen>('prompt');
   const [showLandingPage, setShowLandingPage] = React.useState(true);
+  const [showModal, setShowModal] = useState<string | null>(null);
 
   // Debug logging
   React.useEffect(() => {
@@ -338,15 +345,86 @@ function AppContent() {
 }
 
 export default function App() {
+  const [currentScreen, setCurrentScreen] = useState('prompter');
+  const [showModal, setShowModal] = useState<string | null>(null);
+
+  const renderModal = () => {
+    switch (showModal) {
+      case 'menu':
+        return (
+          <AppMenu
+            onClose={() => setShowModal(null)}
+            onShowSupport={() => setShowModal('support')}
+            onShowPrivacy={() => setShowModal('privacy')}
+            onShowTerms={() => setShowModal('terms')}
+            onShowAbout={() => setShowModal('about')}
+            onShowDisclaimer={() => setShowModal('disclaimer')}
+            onNavigateToBlog={() => {
+              setShowModal(null);
+              setCurrentScreen('blog');
+            }}
+          />
+        );
+      case 'support':
+        return <SupportCenter onClose={() => setShowModal(null)} />;
+      case 'privacy':
+        return <PrivacyPolicy onClose={() => setShowModal(null)} />;
+      case 'terms':
+        return <TermsOfService onClose={() => setShowModal(null)} />;
+      case 'about':
+        return <AboutContact onClose={() => setShowModal(null)} />;
+      case 'disclaimer':
+        return <Disclaimer onClose={() => setShowModal(null)} />;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <BasicProvider project_id={schema.project_id} schema={schema}>
-      <SafeAreaProvider>
-        <ThemeProvider>
-          <AppContent />
-          <CookieConsent />
-        </ThemeProvider>
-      </SafeAreaProvider>
-    </BasicProvider>
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <View style={styles.container}>
+        {/* Main Content */}
+        {currentScreen === 'prompter' && (
+          <PromptFormScreen 
+            onNavigateToBlog={() => setCurrentScreen('blog')}
+            onShowMenu={() => setShowModal('menu')}
+          />
+        )}
+        
+        {currentScreen === 'blog' && (
+          <BlogScreen 
+            onNavigateToPrompt={() => setCurrentScreen('prompter')}
+          />
+        )}
+
+        {/* Modal Overlay */}
+        {showModal && (
+          <View style={styles.modalOverlay}>
+            {renderModal()}
+          </View>
+        )}
+
+        {/* Floating Action Buttons */}
+        <View style={styles.fabContainer}>
+          {/* Menu FAB */}
+          <TouchableOpacity 
+            style={[styles.fab, styles.menuFab]}
+            onPress={() => setShowModal('menu')}
+          >
+            <IconFallback name="menu" size={24} color="#ffffff" />
+          </TouchableOpacity>
+
+          {/* Support FAB */}
+          <TouchableOpacity 
+            style={[styles.fab, styles.supportFab]}
+            onPress={() => setShowModal('support')}
+          >
+            <IconFallback name="help" size={24} color="#ffffff" />
+          </TouchableOpacity>
+        </View>
+      </View>
+    </SafeAreaProvider>
   );
 }
 
@@ -459,5 +537,56 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  modalOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+    zIndex: 1000,
+  },
+  supportFab: {
+    position: 'absolute',
+    bottom: 20,
+    right: 20,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#4CAF50',
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    zIndex: 999,
+  },
+  fabContainer: {
+    position: 'absolute',
+    bottom: 20,
+    right: 20,
+    gap: 12,
+    zIndex: 999,
+  },
+  fab: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+  },
+  menuFab: {
+    backgroundColor: '#2196F3',
+  },
+  supportFab: {
+    backgroundColor: '#4CAF50',
   },
 });
