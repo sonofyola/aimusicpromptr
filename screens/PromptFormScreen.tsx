@@ -33,7 +33,11 @@ interface PromptFormScreenProps {
   onShowSupport?: () => void;
 }
 
-export default function PromptFormScreen() {
+export default function PromptFormScreen({ 
+  onNavigateToSubscription, 
+  onNavigateToBlog, 
+  onShowSupport 
+}: PromptFormScreenProps = {}) {
   const insets = useSafeAreaInsets();
   const { user } = useBasic();
   const { savePrompt } = usePromptHistory();
