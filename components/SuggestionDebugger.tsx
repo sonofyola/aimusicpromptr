@@ -28,6 +28,12 @@ export default function SuggestionDebugger({ formData, onApplySuggestion }: Sugg
     onApplySuggestion('tempo_bpm', '128 BPM');
   };
 
+  const testKeySuggestion = () => {
+    console.log('🔍 Current key_scale:', formData.key_scale);
+    console.log('🔍 Setting key to "D minor"...');
+    onApplySuggestion('key_scale', 'D minor');
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Debug Suggestions</Text>
@@ -35,15 +41,20 @@ export default function SuggestionDebugger({ formData, onApplySuggestion }: Sugg
       <View style={styles.debugInfo}>
         <Text style={styles.debugText}>Current mood: {JSON.stringify(formData.mood)}</Text>
         <Text style={styles.debugText}>Current tempo: {formData.tempo_bpm || 'empty'}</Text>
+        <Text style={styles.debugText}>Current key: {formData.key_scale || 'empty'}</Text>
       </View>
 
       <View style={styles.buttons}>
         <TouchableOpacity style={styles.button} onPress={testMoodSuggestion}>
-          <Text style={styles.buttonText}>Test Mood: Add "Energetic"</Text>
+          <Text style={styles.buttonText}>Test Mood: Add &quot;Energetic&quot;</Text>
         </TouchableOpacity>
         
         <TouchableOpacity style={styles.button} onPress={testTempoSuggestion}>
-          <Text style={styles.buttonText}>Test Tempo: Set "128 BPM"</Text>
+          <Text style={styles.buttonText}>Test Tempo: Set &quot;128 BPM&quot;</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.button} onPress={testKeySuggestion}>
+          <Text style={styles.buttonText}>Test Key: Set &quot;D minor&quot;</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -79,11 +90,10 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   buttons: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     gap: 8,
   },
   button: {
-    flex: 1,
     backgroundColor: '#FF5722',
     paddingVertical: 8,
     paddingHorizontal: 12,

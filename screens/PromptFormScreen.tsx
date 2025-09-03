@@ -324,6 +324,14 @@ export default function PromptFormScreen({
           />
 
           <PickerField
+            label="Key/Scale"
+            value={formData.key_scale}
+            onValueChange={(value) => updateField('key_scale', value)}
+            items={musicData.keyScales}
+            placeholder="Select key/scale"
+          />
+
+          <PickerField
             label="Energy Level"
             value={formData.energy}
             onValueChange={(value) => updateField('energy', value)}

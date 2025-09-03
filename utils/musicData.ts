@@ -28,6 +28,14 @@ export const musicData = {
     'Fast (120-140 BPM)', 'Very Fast (140+ BPM)'
   ],
   
+  keyScales: [
+    'C major', 'C minor', 'C# major', 'C# minor', 'D major', 'D minor', 
+    'D# major', 'D# minor', 'E major', 'E minor', 'F major', 'F minor',
+    'F# major', 'F# minor', 'G major', 'G minor', 'G# major', 'G# minor',
+    'A major', 'A minor', 'A# major', 'A# minor', 'B major', 'B minor',
+    'Bb major', 'Bb minor'
+  ],
+  
   trackLengths: [
     'Short (30-60 seconds)', 'Medium (1-2 minutes)', 'Standard (2-4 minutes)', 
     'Long (4-6 minutes)', 'Extended (6+ minutes)', 'Loop (seamless)'
@@ -87,6 +95,7 @@ export const musicParameters = [
   { key: 'genre', label: 'Genre', options: musicData.genres },
   { key: 'mood', label: 'Mood', options: musicData.moods },
   { key: 'tempo', label: 'Tempo', options: musicData.tempos },
+  { key: 'keyScale', label: 'Key/Scale', options: musicData.keyScales },
   { key: 'trackLength', label: 'Track Length', options: musicData.trackLengths },
   { key: 'weirdness', label: 'Weirdness', options: musicData.weirdnessLevels },
   { key: 'instruments', label: 'Instruments', options: musicData.instruments, multiSelect: true },
