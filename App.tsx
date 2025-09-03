@@ -1,30 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MaterialIcons, Ionicons } from '@expo/vector-icons';
-import { BasicProvider, useBasic } from '@basictech/expo';
-import { schema } from './basic.config';
-import PromptFormScreen from './screens/PromptFormScreen';
-import AdminScreen from './screens/AdminScreen';
-import HistoryScreen from './screens/HistoryScreen';
-import SubscriptionScreen from './screens/SubscriptionScreen';
-import BlogScreen from './screens/BlogScreen';
-import ModernLandingPage from './components/ModernLandingPage';
-import CookieConsent from './components/CookieConsent';
-import AuthDebug from './components/AuthDebug';
-import SEOHead from './components/SEOHead';
-import IconFallback from './components/IconFallback';
-import { ThemeProvider } from './contexts/ThemeContext';
-import { PromptHistoryProvider } from './contexts/PromptHistoryContext';
-import { NotificationProvider } from './contexts/NotificationContext';
-import { UsageProvider } from './contexts/UsageContext';
-import { MaintenanceProvider } from './contexts/MaintenanceContext';
-import SupportCenter from './components/SupportCenter';
-import PrivacyPolicy from './components/PrivacyPolicy';
-import TermsOfService from './components/TermsOfService';
-import AboutContact from './components/AboutContact';
-import Disclaimer from './components/Disclaimer';
-import AppMenu from './components/AppMenu';
+import { MaterialIcons } from '@expo/vector-icons';
 
 type Screen = 'prompt' | 'history' | 'admin' | 'subscription' | 'blog' | 'debug';
 
@@ -304,7 +281,7 @@ function AppContent() {
           >
             <View style={styles.navButtonContent}>
               <MaterialIcons 
-                name="edit" 
+                name="create" 
                 size={16} 
                 color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} 
               />
@@ -336,7 +313,7 @@ function AppContent() {
           >
             <View style={styles.navButtonContent}>
               <MaterialIcons 
-                name="menu-book" 
+                name="article" 
                 size={16} 
                 color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} 
               />
@@ -351,8 +328,8 @@ function AppContent() {
             onPress={() => setCurrentScreen('subscription')}
           >
             <View style={styles.navButtonContent}>
-              <Ionicons 
-                name="diamond" 
+              <MaterialIcons 
+                name="star" 
                 size={16} 
                 color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} 
               />
@@ -369,7 +346,7 @@ function AppContent() {
             >
               <View style={styles.navButtonContent}>
                 <MaterialIcons 
-                  name="settings" 
+                  name="admin-panel-settings" 
                   size={16} 
                   color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} 
                 />
@@ -384,7 +361,7 @@ function AppContent() {
             style={styles.logoutButton}
             onPress={handleLogout}
           >
-            <MaterialIcons name="logout" size={16} color="#ffffff" />
+            <MaterialIcons name="exit-to-app" size={16} color="#ffffff" />
           </TouchableOpacity>
         </View>
 
