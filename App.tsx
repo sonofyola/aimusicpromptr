@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform, Image } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MaterialIcons } from '@expo/vector-icons';
 import { useBasic, BasicProvider } from '@basictech/expo';
 import { schema } from './basic.config';
 
@@ -154,7 +153,11 @@ function AppContent() {
           description="Sign in to AI Music Prompter to access professional music prompt generation, save your prompts, and unlock advanced features."
         />
         <View style={styles.titleContainer}>
-          <IconFallback name="music-note" size={28} color="#ffffff" />
+          <Image 
+            source={require('./assets/images/ff0f3bfe-d5db-43e6-a3d1-2553a8a65707.png')}
+            style={styles.titleLogo}
+            resizeMode="contain"
+          />
           <Text style={styles.title}>AI Music Prompter</Text>
         </View>
         <Text style={styles.subtitle}>Sign in to create professional music prompts</Text>
@@ -304,7 +307,14 @@ function AppContent() {
           </TouchableOpacity>
           
           <View style={styles.navTitle}>
-            <Text style={styles.navTitleText}>AI Music Prompter</Text>
+            <View style={styles.titleWithLogo}>
+              <Image 
+                source={require('./assets/images/ff0f3bfe-d5db-43e6-a3d1-2553a8a65707.png')}
+                style={styles.logo}
+                resizeMode="contain"
+              />
+              <Text style={styles.navTitleText}>AI Music Prompter</Text>
+            </View>
           </View>
           
           <TouchableOpacity 
@@ -422,6 +432,15 @@ const styles = StyleSheet.create({
   navTitle: {
     alignItems: 'center',
   },
+  titleWithLogo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  logo: {
+    width: 24,
+    height: 24,
+  },
   navTitleText: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -472,7 +491,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
-    gap: 10,
+    gap: 12,
+  },
+  titleLogo: {
+    width: 32,
+    height: 32,
   },
   title: {
     fontSize: 24,
