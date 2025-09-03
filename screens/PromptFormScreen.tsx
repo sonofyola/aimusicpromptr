@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -6,9 +6,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   Alert,
-  Dimensions,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useBasic } from '@basictech/expo';
 import FormField from '../components/FormField';
@@ -19,7 +18,9 @@ import TemplatesModal from '../components/TemplatesModal';
 import RandomTrackModal from '../components/RandomTrackModal';
 import UsageIndicator from '../components/UsageIndicator';
 import PromptHistoryModal from '../components/PromptHistoryModal';
-import IconFallback from '../components/IconFallback';
+import PromptAnalyzer from '../components/PromptAnalyzer';
+import SmartSuggestions from '../components/SmartSuggestions';
+import FeatureGuide from '../components/FeatureGuide';
 import { usePromptHistory } from '../contexts/PromptHistoryContext';
 import { formatPrompt } from '../utils/promptFormatter';
 import { musicData } from '../utils/musicData';
@@ -38,7 +39,6 @@ export default function PromptFormScreen({
   onNavigateToBlog, 
   onShowSupport 
 }: PromptFormScreenProps = {}) {
-  const insets = useSafeAreaInsets();
   const { user } = useBasic();
   const { savePrompt } = usePromptHistory();
   const [refreshTrigger, setRefreshTrigger] = useState(0);
@@ -69,6 +69,7 @@ export default function PromptFormScreen({
   const [templatesVisible, setTemplatesVisible] = useState(false);
   const [randomTrackVisible, setRandomTrackVisible] = useState(false);
   const [historyVisible, setHistoryVisible] = useState(false);
+  const [guideVisible, setGuideVisible] = useState(false);
 
   const updateField = (field: keyof MusicPromptData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -243,6 +244,18 @@ export default function PromptFormScreen({
           refreshTrigger={refreshTrigger}
         />
 
+        {/* Prompt Analyzer */}
+        <PromptAnalyzer 
+          formData={formData}
+          onSuggestionApply={updateField}
+        />
+
+        {/* Smart Suggestions */}
+        <SmartSuggestions 
+          formData={formData}
+          onApplySuggestion={updateField}
+        />
+
         {/* Action Buttons */}
         <View style={styles.actionButtons}>
           <TouchableOpacity 
@@ -262,6 +275,12 @@ export default function PromptFormScreen({
             onPress={() => setHistoryVisible(true)}
           >
             <Text style={styles.actionButtonText}>HISTORY</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={[styles.actionButton, styles.newFeatureButton]} 
+            onPress={() => setGuideVisible(true)}
+          >
+            <Text style={styles.actionButtonText}>AI GUIDE</Text>
           </TouchableOpacity>
         </View>
 
@@ -407,6 +426,11 @@ export default function PromptFormScreen({
         currentFormData={formData}
         currentGeneratedPrompt={generatedPrompt}
       />
+
+      <FeatureGuide
+        visible={guideVisible}
+        onClose={() => setGuideVisible(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -503,5 +527,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#4CAF50',
     textAlign: 'center',
+  },
+  newFeatureButton: {
+    backgroundColor: '#9C27B0',
+    borderColor: '#7B1FA2',
   },
 });
