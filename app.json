@@ -62,7 +62,14 @@
         "entertainment"
       ]
     },
-    "plugins": [],
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": false
+        }
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "your-eas-project-id"
@@ -74,6 +81,10 @@
       "ios",
       "android",
       "web"
-    ]
+    ],
+    "experiments": {
+      "tsconfigPaths": true,
+      "typedRoutes": false
+    }
   }
 }

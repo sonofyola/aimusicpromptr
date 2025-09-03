@@ -6,15 +6,19 @@
     "node": "22.x"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "expo start --clear",
+    "start:tunnel": "expo start --tunnel --clear",
+    "start:localhost": "expo start --localhost --clear",
     "android": "expo start --android",
     "ios": "expo start --ios", 
-    "web": "expo start --web",
+    "web": "expo start --web --clear",
     "build": "expo export -p web",
     "vercel-build": "expo export -p web",
     "lint": "expo lint",
     "clear-cache": "node scripts/clear-cache.js",
-    "dev": "expo start --clear --dev-client"
+    "dev": "expo start --clear --dev-client",
+    "reset": "expo start --clear --reset-cache",
+    "reset-dev": "node scripts/reset-dev-server.js"
   },
   "dependencies": {
     "@ai-sdk/openai": "^2.0.17",
