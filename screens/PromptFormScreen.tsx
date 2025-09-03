@@ -424,6 +424,13 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
           </TouchableOpacity>
 
           <TouchableOpacity 
+            style={[styles.button, styles.helpButton]} 
+            onPress={onShowSupport}
+          >
+            <Text style={styles.buttonText}>Help</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity 
             style={[styles.button, styles.clearButton]} 
             onPress={clearForm}
           >
@@ -528,6 +535,11 @@ const styles = StyleSheet.create({
   },
   clearButton: {
     backgroundColor: '#f44336',
+  },
+  helpButton: {
+    backgroundColor: '#4CAF50',
+    borderWidth: 1,
+    borderColor: '#45a049',
   },
   buttonText: {
     color: '#ffffff',

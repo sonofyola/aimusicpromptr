@@ -39,6 +39,7 @@ function AppContent() {
   const [currentScreen, setCurrentScreen] = React.useState<Screen>('prompt');
   const [showLandingPage, setShowLandingPage] = React.useState(true);
   const [showModal, setShowModal] = useState<string | null>(null);
+  const [showSupport, setShowSupport] = useState<boolean>(false);
   const insets = useSafeAreaInsets();
 
   // Calculate safe top padding - use the larger of StatusBar height or safe area inset
@@ -259,7 +260,11 @@ function AppContent() {
   const renderScreen = () => {
     switch (currentScreen) {
       case 'prompt':
-        return <PromptFormScreen onNavigateToSubscription={navigateToSubscription} />;
+        return <PromptFormScreen 
+          onNavigateToSubscription={() => setCurrentScreen('subscription')}
+          onNavigateToBlog={() => setCurrentScreen('blog')}
+          onShowSupport={() => setShowSupport(true)}
+        />;
       case 'history':
         return <HistoryScreen onNavigateToPrompt={handleNavigateToPrompt} />;
       case 'admin':
@@ -271,121 +276,20 @@ function AppContent() {
       case 'debug':
         return <AuthDebug />;
       default:
-        return <PromptFormScreen onNavigateToSubscription={navigateToSubscription} />;
+        return <PromptFormScreen 
+          onNavigateToSubscription={() => setCurrentScreen('subscription')}
+          onNavigateToBlog={() => setCurrentScreen('blog')}
+          onShowSupport={() => setShowSupport(true)}
+        />;
     }
   };
 
   const isAdmin = user?.email === 'drremotework@gmail.com';
 
   return (
-    <>
-      <SEOHead 
-        title={getPageTitle()}
-        description={getPageDescription()}
-        keywords={[
-          'AI music prompts',
-          'Suno AI prompts',
-          'Udio prompts',
-          'AI music generation',
-          'music prompt generator',
-          'AI music tool',
-          'music production AI',
-          'prompt engineering music'
-        ]}
-      />
-      <View style={[styles.appContainer, { paddingTop: safeTopPadding }]}>
-        {/* App Header */}
-        <View style={styles.appHeader}>
-          <View style={styles.titleContainer}>
-            <Image 
-              source={require('./assets/images/ff0f3bfe-d5db-43e6-a3d1-2553a8a65707.png')} 
-              style={styles.logoImageLarge}
-              resizeMode="contain"
-            />
-            <Text style={styles.title}>AI Music Prompter</Text>
-          </View>
-        </View>
-
-        {/* Navigation Bar */}
-        <View style={styles.navbar}>
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'prompt' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('prompt')}
-          >
-            <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
-              Prompter
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'history' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('history')}
-          >
-            <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
-              History
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'blog' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('blog')}
-          >
-            <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
-              Blog
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'subscription' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('subscription')}
-          >
-            <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
-              Pro
-            </Text>
-          </TouchableOpacity>
-
-          {isAdmin && (
-            <TouchableOpacity 
-              style={[styles.navButton, currentScreen === 'admin' && styles.activeNavButton]}
-              onPress={() => setCurrentScreen('admin')}
-            >
-              <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
-                Admin
-              </Text>
-            </TouchableOpacity>
-          )}
-
-          <TouchableOpacity 
-            style={styles.logoutButton}
-            onPress={handleLogout}
-          >
-            <Text style={styles.logoutButtonText}>Logout</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Screen Content */}
-        <View style={styles.screenContainer}>
-          {renderScreen()}
-        </View>
-
-        {/* Modal Overlay */}
-        {showModal && (
-          <View style={styles.modalOverlay}>
-            {renderModal()}
-          </View>
-        )}
-
-        {/* Floating Action Buttons */}
-        <View style={styles.fabContainer}>
-          <TouchableOpacity 
-            style={styles.supportButton}
-            onPress={() => setShowModal('support')}
-          >
-            <Text style={styles.supportButtonText}>HELP</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </>
+    <View style={styles.container}>
+      {renderScreen()}
+    </View>
   );
 }
 
@@ -411,198 +315,8 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#1a1a1a',
-  },
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     backgroundColor: '#1a1a1a',
-    padding: 20,
-  },
-  appContainer: {
-    flex: 1,
-    backgroundColor: '#1a1a1a',
-  },
-  appHeader: {
-    backgroundColor: '#2a2a2a',
-    paddingVertical: 25,
-    paddingHorizontal: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#444444',
-    alignItems: 'center',
-    minHeight: 80,
-  },
-  appTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#ffffff',
-  },
-  navbar: {
-    flexDirection: 'row',
-    backgroundColor: '#2a2a2a',
-    paddingVertical: 10,
-    paddingHorizontal: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: '#444444',
-    alignItems: 'center',
-  },
-  navButton: {
-    flex: 1,
-    paddingVertical: 12,
-    paddingHorizontal: 8,
-    marginHorizontal: 1,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  navButtonContent: {
-    alignItems: 'center',
-    gap: 2,
-  },
-  activeNavButton: {
-    backgroundColor: '#4CAF50',
-  },
-  navButtonText: {
-    color: '#cccccc',
-    fontSize: 12,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  activeNavButtonText: {
-    color: '#ffffff',
-  },
-  logoutButton: {
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    marginLeft: 5,
-    borderRadius: 6,
-    backgroundColor: '#f44336',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoutButtonText: {
-    color: '#ffffff',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  screenContainer: {
-    flex: 1,
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  logoImage: {
-    width: 32,
-    height: 32,
-  },
-  logoImageLarge: {
-    width: 40,
-    height: 40,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#cccccc',
-    textAlign: 'center',
-    marginBottom: 30,
-  },
-  text: {
-    fontSize: 18,
-    color: '#ffffff',
-    textAlign: 'center',
-  },
-  button: {
-    backgroundColor: '#2196F3',
-    paddingHorizontal: 30,
-    paddingVertical: 15,
-    borderRadius: 8,
-    marginTop: 20,
-    alignItems: 'center',
-  },
-  buttonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  backButton: {
-    backgroundColor: '#666666',
-    marginTop: 10,
-  },
-  blogButton: {
-    backgroundColor: '#4CAF50',
-    marginTop: 10,
-  },
-  buttonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  modalOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-    zIndex: 1000,
-  },
-  fabContainer: {
-    position: 'absolute',
-    bottom: 200,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    zIndex: 999,
-  },
-  fab: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-  },
-  menuFab: {
-    backgroundColor: '#2196F3',
-  },
-  supportFab: {
-    backgroundColor: '#4CAF50',
-  },
-  supportButton: {
-    backgroundColor: '#4CAF50',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 20,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-  },
-  supportButtonText: {
-    color: '#ffffff',
-    fontSize: 12,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  fabText: {
-    color: '#ffffff',
-    fontSize: 12,
-    fontWeight: 'bold',
-    textAlign: 'center',
   },
 });
