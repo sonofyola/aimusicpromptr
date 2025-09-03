@@ -288,7 +288,92 @@ function AppContent() {
 
   return (
     <View style={styles.container}>
-      {renderScreen()}
+      <SEOHead 
+        title={getPageTitle()}
+        description={getPageDescription()}
+      />
+      
+      {/* Navigation Bar */}
+      <SafeAreaView style={[styles.navBar, { paddingTop: safeTopPadding }]} edges={['top', 'left', 'right']}>
+        <View style={styles.navContent}>
+          <TouchableOpacity 
+            style={styles.navButton}
+            onPress={() => setShowModal('menu')}
+          >
+            <IconFallback name="menu" size={24} color="#4CAF50" />
+          </TouchableOpacity>
+          
+          <View style={styles.navTitle}>
+            <IconFallback name="music-note" size={20} color="#4CAF50" />
+            <Text style={styles.navTitleText}>AI Music Prompter</Text>
+          </View>
+          
+          <TouchableOpacity 
+            style={styles.navButton}
+            onPress={handleLogout}
+          >
+            <IconFallback name="logout" size={24} color="#4CAF50" />
+          </TouchableOpacity>
+        </View>
+        
+        {/* Tab Navigation */}
+        <View style={styles.tabBar}>
+          <TouchableOpacity 
+            style={[styles.tab, currentScreen === 'prompt' && styles.activeTab]}
+            onPress={() => setCurrentScreen('prompt')}
+          >
+            <IconFallback name="create" size={20} color={currentScreen === 'prompt' ? '#4CAF50' : '#888'} />
+            <Text style={[styles.tabText, currentScreen === 'prompt' && styles.activeTabText]}>Prompt</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={[styles.tab, currentScreen === 'history' && styles.activeTab]}
+            onPress={() => setCurrentScreen('history')}
+          >
+            <IconFallback name="history" size={20} color={currentScreen === 'history' ? '#4CAF50' : '#888'} />
+            <Text style={[styles.tabText, currentScreen === 'history' && styles.activeTabText]}>History</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={[styles.tab, currentScreen === 'blog' && styles.activeTab]}
+            onPress={() => setCurrentScreen('blog')}
+          >
+            <IconFallback name="article" size={20} color={currentScreen === 'blog' ? '#4CAF50' : '#888'} />
+            <Text style={[styles.tabText, currentScreen === 'blog' && styles.activeTabText]}>Blog</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={[styles.tab, currentScreen === 'subscription' && styles.activeTab]}
+            onPress={() => setCurrentScreen('subscription')}
+          >
+            <IconFallback name="star" size={20} color={currentScreen === 'subscription' ? '#4CAF50' : '#888'} />
+            <Text style={[styles.tabText, currentScreen === 'subscription' && styles.activeTabText]}>Pro</Text>
+          </TouchableOpacity>
+          
+          {isAdmin && (
+            <TouchableOpacity 
+              style={[styles.tab, currentScreen === 'admin' && styles.activeTab]}
+              onPress={() => setCurrentScreen('admin')}
+            >
+              <IconFallback name="admin-panel-settings" size={20} color={currentScreen === 'admin' ? '#4CAF50' : '#888'} />
+              <Text style={[styles.tabText, currentScreen === 'admin' && styles.activeTabText]}>Admin</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </SafeAreaView>
+
+      {/* Main Content */}
+      <View style={styles.content}>
+        {renderScreen()}
+      </View>
+
+      {/* Modals */}
+      {renderModal()}
+      
+      {/* Support Modal */}
+      {showSupport && (
+        <SupportCenter onClose={() => setShowSupport(false)} />
+      )}
     </View>
   );
 }
@@ -318,5 +403,106 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#1a1a1a',
+  },
+  navBar: {
+    backgroundColor: '#1a1a1a',
+    borderBottomWidth: 1,
+    borderBottomColor: '#333',
+  },
+  navContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  navButton: {
+    padding: 8,
+  },
+  navTitle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  navTitleText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#4CAF50',
+  },
+  tabBar: {
+    flexDirection: 'row',
+    backgroundColor: '#2a2a2a',
+    paddingVertical: 8,
+  },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+  },
+  activeTab: {
+    backgroundColor: '#333',
+    borderRadius: 8,
+    marginHorizontal: 4,
+  },
+  tabText: {
+    fontSize: 12,
+    color: '#888',
+    marginTop: 2,
+  },
+  activeTabText: {
+    color: '#4CAF50',
+    fontWeight: '600',
+  },
+  content: {
+    flex: 1,
+  },
+  text: {
+    color: '#ffffff',
+    fontSize: 18,
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  subtitle: {
+    color: '#cccccc',
+    fontSize: 14,
+    textAlign: 'center',
+    marginBottom: 30,
+  },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 20,
+    gap: 10,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  button: {
+    backgroundColor: '#4CAF50',
+    paddingVertical: 15,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+    marginVertical: 10,
+    alignItems: 'center',
+  },
+  backButton: {
+    backgroundColor: '#666666',
+  },
+  blogButton: {
+    backgroundColor: '#2196F3',
+  },
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

@@ -236,263 +236,256 @@ export default function PromptFormScreen({
 
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right', 'bottom']}>
-      <View style={{ paddingTop: insets.top }}>
-        <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-          {/* App Title */}
-          <View style={styles.titleContainer}>
-            <Text style={styles.title}>AI Music Prompter</Text>
-          </View>
+      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {/* Usage Indicator */}
+        <UsageIndicator 
+          onUpgradePress={onNavigateToSubscription}
+          refreshTrigger={refreshTrigger}
+        />
 
-          {/* Usage Indicator */}
-          <UsageIndicator 
-            onUpgradePress={onNavigateToSubscription}
-            refreshTrigger={refreshTrigger}
+        {/* Action Buttons */}
+        <View style={styles.actionButtons}>
+          <TouchableOpacity 
+            style={styles.actionButton} 
+            onPress={() => setTemplatesVisible(true)}
+          >
+            <Text style={styles.actionButtonText}>TEMPLATES</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionButton} 
+            onPress={() => setRandomTrackVisible(true)}
+          >
+            <Text style={styles.actionButtonText}>RANDOM</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionButton} 
+            onPress={() => setHistoryVisible(true)}
+          >
+            <Text style={styles.actionButtonText}>HISTORY</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.headerActions}>
+          {onNavigateToBlog && (
+            <TouchableOpacity style={styles.headerButton} onPress={onNavigateToBlog}>
+              <IconFallback name="menu-book" size={20} color="#4CAF50" />
+              <Text style={styles.headerButtonText}>Blog</Text>
+            </TouchableOpacity>
+          )}
+          
+          {onShowSupport && (
+            <TouchableOpacity style={styles.headerButton} onPress={onShowSupport}>
+              <IconFallback name="help" size={20} color="#4CAF50" />
+              <Text style={styles.headerButtonText}>Support</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        <View style={styles.form}>
+          <FormField
+            label="Subject/Theme"
+            value={formData.subject}
+            onChangeText={(value) => updateField('subject', value)}
+            placeholder="e.g., love, adventure, nostalgia..."
+            multiline
           />
 
-          {/* Action Buttons */}
-          <View style={styles.actionButtons}>
-            <TouchableOpacity 
-              style={styles.actionButton} 
-              onPress={() => setTemplatesVisible(true)}
-            >
-              <Text style={styles.actionButtonText}>TEMPLATES</Text>
-            </TouchableOpacity>
-            <TouchableOpacity 
-              style={styles.actionButton} 
-              onPress={() => setRandomTrackVisible(true)}
-            >
-              <Text style={styles.actionButtonText}>RANDOM</Text>
-            </TouchableOpacity>
-            <TouchableOpacity 
-              style={styles.actionButton} 
-              onPress={() => setHistoryVisible(true)}
-            >
-              <Text style={styles.actionButtonText}>HISTORY</Text>
-            </TouchableOpacity>
-          </View>
+          <MultiSelectField
+            label="Primary Genres"
+            selectedValues={formData.genres_primary}
+            onSelectionChange={(values) => updateField('genres_primary', values)}
+            options={musicData.genres}
+            placeholder="Select primary genres..."
+          />
 
-          <View style={styles.headerActions}>
-            {onNavigateToBlog && (
-              <TouchableOpacity style={styles.headerButton} onPress={onNavigateToBlog}>
-                <IconFallback name="menu-book" size={20} color="#4CAF50" />
-                <Text style={styles.headerButtonText}>Blog</Text>
-              </TouchableOpacity>
+          <MultiSelectField
+            label="Electronic Genres"
+            selectedValues={formData.genres_electronic}
+            onSelectionChange={(values) => updateField('genres_electronic', values)}
+            options={musicData.genres.filter(genre => 
+              genre.toLowerCase().includes('electronic') || 
+              genre.toLowerCase().includes('techno') ||
+              genre.toLowerCase().includes('house') ||
+              genre.toLowerCase().includes('trance') ||
+              genre.toLowerCase().includes('dubstep')
             )}
-            
-            {onShowSupport && (
-              <TouchableOpacity style={styles.headerButton} onPress={onShowSupport}>
-                <IconFallback name="help" size={20} color="#4CAF50" />
-                <Text style={styles.headerButtonText}>Support</Text>
-              </TouchableOpacity>
-            )}
-          </View>
+            placeholder="Select electronic genres..."
+          />
 
-          <View style={styles.form}>
-            <FormField
-              label="Subject/Theme"
-              value={formData.subject}
-              onChangeText={(value) => updateField('subject', value)}
-              placeholder="e.g., love, adventure, nostalgia..."
-              multiline
-            />
+          <MultiSelectField
+            label="Mood"
+            selectedValues={formData.mood}
+            onSelectionChange={(values) => updateField('mood', values)}
+            options={musicData.moods}
+            placeholder="Select moods..."
+          />
 
-            <MultiSelectField
-              label="Primary Genres"
-              selectedValues={formData.genres_primary}
-              onSelectionChange={(values) => updateField('genres_primary', values)}
-              options={musicData.genres}
-              placeholder="Select primary genres..."
-            />
+          <FormField
+            label="Tempo (BPM)"
+            value={formData.tempo_bpm}
+            onChangeText={(value) => updateField('tempo_bpm', value)}
+            placeholder="e.g., 120, 140, slow, fast..."
+          />
 
-            <MultiSelectField
-              label="Electronic Genres"
-              selectedValues={formData.genres_electronic}
-              onSelectionChange={(values) => updateField('genres_electronic', values)}
-              options={musicData.genres.filter(genre => 
-                genre.toLowerCase().includes('electronic') || 
-                genre.toLowerCase().includes('techno') ||
-                genre.toLowerCase().includes('house') ||
-                genre.toLowerCase().includes('trance') ||
-                genre.toLowerCase().includes('dubstep')
-              )}
-              placeholder="Select electronic genres..."
-            />
+          <PickerField
+            label="Key/Scale"
+            value={formData.key_scale}
+            onValueChange={(value) => updateField('key_scale', value)}
+            items={['C Major', 'G Major', 'D Major', 'A Major', 'E Major', 'B Major', 'F# Major', 'C# Major', 'F Major', 'Bb Major', 'Eb Major', 'Ab Major', 'Db Major', 'Gb Major', 'Cb Major', 'A Minor', 'E Minor', 'B Minor', 'F# Minor', 'C# Minor', 'G# Minor', 'D# Minor', 'A# Minor', 'D Minor', 'G Minor', 'C Minor', 'F Minor', 'Bb Minor', 'Eb Minor', 'Ab Minor']}
+            placeholder="Select key/scale..."
+          />
 
-            <MultiSelectField
-              label="Mood"
-              selectedValues={formData.mood}
-              onSelectionChange={(values) => updateField('mood', values)}
-              options={musicData.moods}
-              placeholder="Select moods..."
-            />
+          <PickerField
+            label="Energy Level"
+            value={formData.energy}
+            onValueChange={(value) => updateField('energy', value)}
+            items={musicData.energyLevels}
+            placeholder="Select energy level..."
+          />
 
-            <FormField
-              label="Tempo (BPM)"
-              value={formData.tempo_bpm}
-              onChangeText={(value) => updateField('tempo_bpm', value)}
-              placeholder="e.g., 120, 140, slow, fast..."
-            />
+          <MultiSelectField
+            label="Beat Style"
+            selectedValues={formData.beat}
+            onSelectionChange={(values) => updateField('beat', values)}
+            options={['4/4', '3/4', '6/8', '2/4', 'syncopated', 'straight', 'swing', 'shuffle', 'latin', 'polyrhythmic']}
+            placeholder="Select beat styles..."
+          />
 
-            <PickerField
-              label="Key/Scale"
-              value={formData.key_scale}
-              onValueChange={(value) => updateField('key_scale', value)}
-              items={['C Major', 'G Major', 'D Major', 'A Major', 'E Major', 'B Major', 'F# Major', 'C# Major', 'F Major', 'Bb Major', 'Eb Major', 'Ab Major', 'Db Major', 'Gb Major', 'Cb Major', 'A Minor', 'E Minor', 'B Minor', 'F# Minor', 'C# Minor', 'G# Minor', 'D# Minor', 'A# Minor', 'D Minor', 'G Minor', 'C Minor', 'F Minor', 'Bb Minor', 'Eb Minor', 'Ab Minor']}
-              placeholder="Select key/scale..."
-            />
+          <MultiSelectField
+            label="Bass Style"
+            selectedValues={formData.bass}
+            onSelectionChange={(values) => updateField('bass', values)}
+            options={musicData.bassStyles}
+            placeholder="Select bass styles..."
+          />
 
-            <PickerField
-              label="Energy Level"
-              value={formData.energy}
-              onValueChange={(value) => updateField('energy', value)}
-              items={musicData.energyLevels}
-              placeholder="Select energy level..."
-            />
+          <PickerField
+            label="Groove/Swing"
+            value={formData.groove_swing}
+            onValueChange={(value) => updateField('groove_swing', value)}
+            items={['straight', 'swing', 'shuffle', 'latin groove', 'funk groove', 'jazz groove', 'rock groove']}
+            placeholder="Select groove style..."
+          />
 
-            <MultiSelectField
-              label="Beat Style"
-              selectedValues={formData.beat}
-              onSelectionChange={(values) => updateField('beat', values)}
-              options={['4/4', '3/4', '6/8', '2/4', 'syncopated', 'straight', 'swing', 'shuffle', 'latin', 'polyrhythmic']}
-              placeholder="Select beat styles..."
-            />
+          <PickerField
+            label="Vocal Gender"
+            value={formData.vocal_gender}
+            onValueChange={(value) => updateField('vocal_gender', value)}
+            items={['male', 'female', 'mixed', 'choir', 'children', 'elderly']}
+            placeholder="Select vocal gender..."
+          />
 
-            <MultiSelectField
-              label="Bass Style"
-              selectedValues={formData.bass}
-              onSelectionChange={(values) => updateField('bass', values)}
-              options={musicData.bassStyles}
-              placeholder="Select bass styles..."
-            />
+          <PickerField
+            label="Vocal Delivery"
+            value={formData.vocal_delivery}
+            onValueChange={(value) => updateField('vocal_delivery', value)}
+            items={musicData.vocals}
+            placeholder="Select vocal delivery..."
+          />
 
-            <PickerField
-              label="Groove/Swing"
-              value={formData.groove_swing}
-              onValueChange={(value) => updateField('groove_swing', value)}
-              items={['straight', 'swing', 'shuffle', 'latin groove', 'funk groove', 'jazz groove', 'rock groove']}
-              placeholder="Select groove style..."
-            />
+          <PickerField
+            label="Era/Time Period"
+            value={formData.era}
+            onValueChange={(value) => updateField('era', value)}
+            items={['1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s', 'medieval', 'renaissance', 'baroque', 'classical', 'romantic', 'modern', 'contemporary', 'futuristic']}
+            placeholder="Select era..."
+          />
 
-            <PickerField
-              label="Vocal Gender"
-              value={formData.vocal_gender}
-              onValueChange={(value) => updateField('vocal_gender', value)}
-              items={['male', 'female', 'mixed', 'choir', 'children', 'elderly']}
-              placeholder="Select vocal gender..."
-            />
+          <FormField
+            label="Master Notes"
+            value={formData.master_notes}
+            onChangeText={(value) => updateField('master_notes', value)}
+            placeholder="Additional production notes..."
+            multiline
+          />
 
-            <PickerField
-              label="Vocal Delivery"
-              value={formData.vocal_delivery}
-              onValueChange={(value) => updateField('vocal_delivery', value)}
-              items={musicData.vocals}
-              placeholder="Select vocal delivery..."
-            />
+          <PickerField
+            label="Track Length"
+            value={formData.length}
+            onValueChange={(value) => updateField('length', value)}
+            items={musicData.trackLengths}
+            placeholder="Select track length..."
+          />
 
-            <PickerField
-              label="Era/Time Period"
-              value={formData.era}
-              onValueChange={(value) => updateField('era', value)}
-              items={['1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s', 'medieval', 'renaissance', 'baroque', 'classical', 'romantic', 'modern', 'contemporary', 'futuristic']}
-              placeholder="Select era..."
-            />
+          <PickerField
+            label="Weirdness Level"
+            value={formData.weirdness_level}
+            onValueChange={(value) => updateField('weirdness_level', value)}
+            items={musicData.weirdnessLevels}
+            placeholder="Select weirdness level..."
+          />
 
-            <FormField
-              label="Master Notes"
-              value={formData.master_notes}
-              onChangeText={(value) => updateField('master_notes', value)}
-              placeholder="Additional production notes..."
-              multiline
-            />
+          <FormField
+            label="General Freeform Instructions"
+            value={formData.general_freeform}
+            onChangeText={(value) => updateField('general_freeform', value)}
+            placeholder="Add any specific instructions or details..."
+            multiline
+            numberOfLines={3}
+          />
+        </View>
 
-            <PickerField
-              label="Track Length"
-              value={formData.length}
-              onValueChange={(value) => updateField('length', value)}
-              items={musicData.trackLengths}
-              placeholder="Select track length..."
-            />
-
-            <PickerField
-              label="Weirdness Level"
-              value={formData.weirdness_level}
-              onValueChange={(value) => updateField('weirdness_level', value)}
-              items={musicData.weirdnessLevels}
-              placeholder="Select weirdness level..."
-            />
-
-            <FormField
-              label="General Freeform Instructions"
-              value={formData.general_freeform}
-              onChangeText={(value) => updateField('general_freeform', value)}
-              placeholder="Add any specific instructions or details..."
-              multiline
-              numberOfLines={3}
-            />
-          </View>
-
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity 
-              style={[styles.button, styles.generateButton]} 
-              onPress={generatePrompt}
-              disabled={isGenerating}
-            >
-              <Text style={styles.buttonText}>
-                {isGenerating ? 'Generating...' : 'Generate Prompt'}
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity 
-              style={[styles.button, styles.helpButton]} 
-              onPress={onShowSupport}
-            >
-              <Text style={styles.buttonText}>Help</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity 
-              style={[styles.button, styles.clearButton]} 
-              onPress={clearForm}
-            >
-              <Text style={styles.buttonText}>Clear Form</Text>
-            </TouchableOpacity>
-          </View>
-
-          {generatedPrompt && (
-            <GeneratedPrompt 
-              prompt={generatedPrompt}
-              formData={formData}
-              onCopy={() => Alert.alert('Copied!', 'Prompt copied to clipboard')}
-            />
-          )}
-
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>
-              Perfect for Riffusion, Suno, Udio, MusicGen, and other AI music tools
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity 
+            style={[styles.button, styles.generateButton]} 
+            onPress={generatePrompt}
+            disabled={isGenerating}
+          >
+            <Text style={styles.buttonText}>
+              {isGenerating ? 'Generating...' : 'Generate Prompt'}
             </Text>
-          </View>
-        </ScrollView>
+          </TouchableOpacity>
 
-        <TemplatesModal
-          visible={templatesVisible}
-          onClose={() => setTemplatesVisible(false)}
-          onSelectTemplate={handleSelectTemplate}
-        />
+          <TouchableOpacity 
+            style={[styles.button, styles.helpButton]} 
+            onPress={onShowSupport}
+          >
+            <Text style={styles.buttonText}>Help</Text>
+          </TouchableOpacity>
 
-        <RandomTrackModal
-          visible={randomTrackVisible}
-          onClose={() => setRandomTrackVisible(false)}
-          onUseTrack={handleUseRandomTrack}
-        />
+          <TouchableOpacity 
+            style={[styles.button, styles.clearButton]} 
+            onPress={clearForm}
+          >
+            <Text style={styles.buttonText}>Clear Form</Text>
+          </TouchableOpacity>
+        </View>
 
-        <PromptHistoryModal
-          visible={historyVisible}
-          onClose={() => setHistoryVisible(false)}
-          onLoadPrompt={handleLoadPrompt}
-          onSaveCurrentPrompt={handleSavePrompt}
-          currentFormData={formData}
-          currentGeneratedPrompt={generatedPrompt}
-        />
-      </View>
+        {generatedPrompt && (
+          <GeneratedPrompt 
+            prompt={generatedPrompt}
+            formData={formData}
+            onCopy={() => Alert.alert('Copied!', 'Prompt copied to clipboard')}
+          />
+        )}
+
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>
+            Perfect for Riffusion, Suno, Udio, MusicGen, and other AI music tools
+          </Text>
+        </View>
+      </ScrollView>
+
+      <TemplatesModal
+        visible={templatesVisible}
+        onClose={() => setTemplatesVisible(false)}
+        onSelectTemplate={handleSelectTemplate}
+      />
+
+      <RandomTrackModal
+        visible={randomTrackVisible}
+        onClose={() => setRandomTrackVisible(false)}
+        onUseTrack={handleUseRandomTrack}
+      />
+
+      <PromptHistoryModal
+        visible={historyVisible}
+        onClose={() => setHistoryVisible(false)}
+        onLoadPrompt={handleLoadPrompt}
+        onSaveCurrentPrompt={handleSavePrompt}
+        currentFormData={formData}
+        currentGeneratedPrompt={generatedPrompt}
+      />
     </SafeAreaView>
   );
 }
@@ -500,7 +493,7 @@ export default function PromptFormScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#1a1a1a',
   },
   scrollView: {
     flex: 1,
@@ -510,6 +503,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 20,
     marginBottom: 10,
+    marginTop: 20,
     gap: 15,
   },
   actionButton: {
