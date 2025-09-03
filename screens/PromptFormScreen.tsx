@@ -251,12 +251,6 @@ export default function PromptFormScreen({
           onSuggestionApply={updateField}
         />
 
-        {/* Debug Component - Remove this after testing */}
-        <SuggestionDebugger 
-          formData={formData}
-          onApplySuggestion={updateField}
-        />
-
         {/* Smart Suggestions */}
         <SmartSuggestions 
           formData={formData}
