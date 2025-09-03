@@ -271,28 +271,6 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
               <Text style={styles.actionButtonText}>History</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity 
-            style={[styles.actionButton, { backgroundColor: '#FF9800' }]} 
-            onPress={async () => {
-              if (!generatedPrompt) {
-                Alert.alert('Debug', 'Generate a prompt first');
-                return;
-              }
-              try {
-                console.log('🧪 Debug save test starting...');
-                await handleSavePrompt('Debug Test Prompt');
-                console.log('🧪 Debug save test completed');
-              } catch (error) {
-                console.error('🧪 Debug save test failed:', error);
-                Alert.alert('Debug Error', error instanceof Error ? error.message : 'Unknown error');
-              }
-            }}
-          >
-            <View style={styles.actionButtonContent}>
-              <IconFallback name="bug-report" size={16} color="#ffffff" />
-              <Text style={styles.actionButtonText}>Test Save</Text>
-            </View>
-          </TouchableOpacity>
         </View>
 
         <View style={styles.headerActions}>
