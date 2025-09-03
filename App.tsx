@@ -303,7 +303,7 @@ function AppContent() {
           >
             <View style={styles.navButtonContent}>
               <IconFallback 
-                name="create" 
+                name="edit" 
                 size={16} 
                 color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} 
               />
@@ -319,7 +319,7 @@ function AppContent() {
           >
             <View style={styles.navButtonContent}>
               <IconFallback 
-                name="time" 
+                name="history" 
                 size={16} 
                 color={currentScreen === 'history' ? '#ffffff' : '#cccccc'} 
               />
@@ -335,7 +335,7 @@ function AppContent() {
           >
             <View style={styles.navButtonContent}>
               <IconFallback 
-                name="menu" 
+                name="book" 
                 size={16} 
                 color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} 
               />
@@ -351,7 +351,7 @@ function AppContent() {
           >
             <View style={styles.navButtonContent}>
               <IconFallback 
-                name="star" 
+                name="diamond" 
                 size={16} 
                 color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} 
               />
@@ -368,7 +368,7 @@ function AppContent() {
             >
               <View style={styles.navButtonContent}>
                 <IconFallback 
-                  name="settings" 
+                  name="cog" 
                   size={16} 
                   color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} 
                 />
@@ -383,7 +383,7 @@ function AppContent() {
             style={styles.logoutButton}
             onPress={handleLogout}
           >
-            <IconFallback name="exit" size={16} color="#ffffff" />
+            <IconFallback name="log-out" size={16} color="#ffffff" />
           </TouchableOpacity>
         </View>
 
