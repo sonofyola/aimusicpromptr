@@ -1,244 +1,226 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { useTheme } from '../utils/theme';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import IconFallback from './IconFallback';
 
 interface PrivacyPolicyProps {
-  onClose: () => void;
+  onClose?: () => void;
 }
 
 export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
-  const { colors } = useTheme();
-  const styles = createStyles(colors);
-
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Privacy Policy</Text>
-        <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-          <IconFallback name="close" size={24} color={colors.text} />
-        </TouchableOpacity>
+        {onClose && (
+          <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+            <IconFallback name="close" size={20} color="#ffffff" />
+          </TouchableOpacity>
+        )}
       </View>
+      
+      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        <View style={styles.content}>
+          <Text style={styles.lastUpdated}>Last updated: January 2024</Text>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.lastUpdated}>Last updated: {new Date().toLocaleDateString()}</Text>
-
-        <View style={styles.section}>
           <Text style={styles.sectionTitle}>1. Information We Collect</Text>
-          <Text style={styles.text}>
-            AI Music Prompter collects the following information:
+          <Text style={styles.paragraph}>
+            AI Music Prompter ("we," "our," or "us") collects information you provide directly to us, such as when you create prompts, use our services, or contact us for support.
           </Text>
-          <Text style={styles.bulletPoint}>• Email address (for account creation)</Text>
-          <Text style={styles.bulletPoint}>• Music prompts you create (stored locally and in your account)</Text>
-          <Text style={styles.bulletPoint}>• Usage analytics (anonymous)</Text>
-          <Text style={styles.bulletPoint}>• Device information (for optimization)</Text>
-        </View>
+          
+          <Text style={styles.subTitle}>Information You Provide:</Text>
+          <Text style={styles.bulletPoint}>• Music prompts and preferences you create</Text>
+          <Text style={styles.bulletPoint}>• Account information (if you create an account)</Text>
+          <Text style={styles.bulletPoint}>• Contact information when you reach out to support</Text>
+          <Text style={styles.bulletPoint}>• Feedback and survey responses</Text>
 
-        <View style={styles.section}>
+          <Text style={styles.subTitle}>Automatically Collected Information:</Text>
+          <Text style={styles.bulletPoint}>• Device information and identifiers</Text>
+          <Text style={styles.bulletPoint}>• Usage data and app interactions</Text>
+          <Text style={styles.bulletPoint}>• IP address and location data (general location only)</Text>
+          <Text style={styles.bulletPoint}>• Cookies and similar tracking technologies</Text>
+
           <Text style={styles.sectionTitle}>2. How We Use Your Information</Text>
-          <Text style={styles.text}>We use your information to:</Text>
-          <Text style={styles.bulletPoint}>• Provide and improve our service</Text>
-          <Text style={styles.bulletPoint}>• Save your prompt history</Text>
-          <Text style={styles.bulletPoint}>• Send important service updates</Text>
-          <Text style={styles.bulletPoint}>• Analyze usage patterns to improve the app</Text>
-        </View>
+          <Text style={styles.paragraph}>
+            We use the information we collect to:
+          </Text>
+          <Text style={styles.bulletPoint}>• Provide and improve our AI music prompt services</Text>
+          <Text style={styles.bulletPoint}>• Personalize your experience and save your preferences</Text>
+          <Text style={styles.bulletPoint}>• Respond to your questions and provide customer support</Text>
+          <Text style={styles.bulletPoint}>• Send you updates about our services (with your consent)</Text>
+          <Text style={styles.bulletPoint}>• Analyze usage patterns to improve our app</Text>
+          <Text style={styles.bulletPoint}>• Ensure security and prevent fraud</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>3. Advertising & Google AdSense</Text>
-          <Text style={styles.text}>
-            AI Music Prompter uses Google AdSense to display advertisements. This helps us keep our service free. Here's what you need to know:
+          <Text style={styles.sectionTitle}>3. Information Sharing and Disclosure</Text>
+          <Text style={styles.paragraph}>
+            We do not sell, trade, or otherwise transfer your personal information to third parties except as described below:
           </Text>
-          <Text style={styles.bulletPoint}>• Google AdSense uses cookies to show personalized ads based on your interests</Text>
-          <Text style={styles.bulletPoint}>• Ad cookies help measure ad performance and prevent fraud</Text>
-          <Text style={styles.bulletPoint}>• You can opt out of personalized advertising in your privacy settings</Text>
-          <Text style={styles.bulletPoint}>• We do not control the content of third-party advertisements</Text>
-          <Text style={styles.bulletPoint}>• Ad revenue helps us maintain and improve our free service</Text>
-          <Text style={styles.text}>
-            To learn more about Google's advertising practices, visit: https://policies.google.com/technologies/ads
+          
+          <Text style={styles.subTitle}>Service Providers:</Text>
+          <Text style={styles.paragraph}>
+            We may share information with trusted third-party service providers who assist us in operating our app, conducting our business, or serving our users, provided they agree to keep this information confidential.
           </Text>
-          <Text style={styles.text}>
-            You can opt out of personalized advertising by visiting: https://adssettings.google.com/
-          </Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>4. Cookies & Tracking Technologies</Text>
-          <Text style={styles.text}>We use several types of cookies and similar technologies:</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Necessary Cookies:</Text> Essential for app functionality</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Analytics Cookies:</Text> Help us understand how you use our app</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Advertising Cookies:</Text> Used by Google AdSense for personalized ads</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Preference Cookies:</Text> Remember your settings and preferences</Text>
-          <Text style={styles.text}>
-            You can control cookie settings through your browser or our privacy settings. Note that disabling certain cookies may affect app functionality.
+          <Text style={styles.subTitle}>Legal Requirements:</Text>
+          <Text style={styles.paragraph}>
+            We may disclose your information if required by law or in response to valid requests by public authorities.
           </Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>5. Third-Party Services</Text>
-          <Text style={styles.text}>We work with trusted third-party services:</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Google AdSense:</Text> Advertising platform (privacy policy: https://policies.google.com/privacy)</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Google Analytics:</Text> Usage analytics (privacy policy: https://policies.google.com/privacy)</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Basic Tech:</Text> Authentication and data storage</Text>
-          <Text style={styles.text}>
-            These services may collect information according to their own privacy policies. We recommend reviewing their policies.
+          <Text style={styles.subTitle}>Business Transfers:</Text>
+          <Text style={styles.paragraph}>
+            In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction.
           </Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>6. Data Sharing & Disclosure</Text>
-          <Text style={styles.text}>
-            We do not sell, trade, or rent your personal information. We may share data in these limited circumstances:
+          <Text style={styles.sectionTitle}>4. Data Storage and Security</Text>
+          <Text style={styles.paragraph}>
+            We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet or electronic storage is 100% secure.
           </Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Google AdSense:</Text> For advertising purposes (anonymous data)</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Analytics providers:</Text> Anonymous usage data only</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Legal requirements:</Text> If required by law or to protect our rights</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Business transfers:</Text> In case of merger or acquisition (with notice)</Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>7. Your Privacy Rights & Choices</Text>
-          <Text style={styles.text}>You have several rights regarding your personal information:</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Access:</Text> Request a copy of your personal data</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Correction:</Text> Update inaccurate information</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Deletion:</Text> Delete your account and associated data</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Opt-out:</Text> Disable personalized advertising</Text>
-          <Text style={styles.bulletPoint}>• <Text style={styles.bold}>Data portability:</Text> Export your data in a readable format</Text>
-          <Text style={styles.text}>
-            To exercise these rights, contact us at privacy@aimusicpromptr.com or use the settings in your account.
+          <Text style={styles.sectionTitle}>5. Cookies and Tracking Technologies</Text>
+          <Text style={styles.paragraph}>
+            We use cookies and similar tracking technologies to enhance your experience, analyze usage, and provide personalized content. You can control cookie settings through your browser or device settings.
           </Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>8. International Data Transfers</Text>
-          <Text style={styles.text}>
-            Your information may be transferred to and processed in countries other than your own. 
-            We ensure appropriate safeguards are in place to protect your data during international transfers.
-          </Text>
-        </View>
+          <Text style={styles.subTitle}>Types of Cookies We Use:</Text>
+          <Text style={styles.bulletPoint}>• Essential cookies for app functionality</Text>
+          <Text style={styles.bulletPoint}>• Analytics cookies to understand usage patterns</Text>
+          <Text style={styles.bulletPoint}>• Preference cookies to remember your settings</Text>
+          <Text style={styles.bulletPoint}>• Advertising cookies (with your consent)</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>9. Data Retention</Text>
-          <Text style={styles.text}>
-            We retain your information only as long as necessary to provide our services and comply with legal obligations:
+          <Text style={styles.sectionTitle}>6. Third-Party Services</Text>
+          <Text style={styles.paragraph}>
+            Our app may contain links to third-party websites or integrate with third-party services (such as AI music platforms). We are not responsible for the privacy practices of these third parties. We encourage you to read their privacy policies.
           </Text>
-          <Text style={styles.bulletPoint}>• Account data: Until you delete your account</Text>
-          <Text style={styles.bulletPoint}>• Usage analytics: Up to 26 months (Google Analytics standard)</Text>
-          <Text style={styles.bulletPoint}>• Ad data: As determined by Google AdSense policies</Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>10. Children's Privacy (COPPA Compliance)</Text>
-          <Text style={styles.text}>
-            AI Music Prompter is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. 
-            If we discover we have collected information from a child under 13, we will delete it immediately.
-          </Text>
-        </View>
+          <Text style={styles.subTitle}>Third-Party Services We May Use:</Text>
+          <Text style={styles.bulletPoint}>• Analytics services (Google Analytics)</Text>
+          <Text style={styles.bulletPoint}>• Advertising networks (Google AdSense)</Text>
+          <Text style={styles.bulletPoint}>• Cloud storage providers</Text>
+          <Text style={styles.bulletPoint}>• Payment processors</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>11. California Privacy Rights (CCPA)</Text>
-          <Text style={styles.text}>
-            California residents have additional rights under the California Consumer Privacy Act (CCPA):
+          <Text style={styles.sectionTitle}>7. Your Rights and Choices</Text>
+          <Text style={styles.paragraph}>
+            Depending on your location, you may have certain rights regarding your personal information:
           </Text>
-          <Text style={styles.bulletPoint}>• Right to know what personal information is collected</Text>
-          <Text style={styles.bulletPoint}>• Right to delete personal information</Text>
-          <Text style={styles.bulletPoint}>• Right to opt-out of the sale of personal information</Text>
-          <Text style={styles.bulletPoint}>• Right to non-discrimination for exercising privacy rights</Text>
-          <Text style={styles.text}>
-            Note: We do not sell personal information to third parties.
-          </Text>
-        </View>
+          <Text style={styles.bulletPoint}>• Access: Request access to your personal information</Text>
+          <Text style={styles.bulletPoint}>• Correction: Request correction of inaccurate information</Text>
+          <Text style={styles.bulletPoint}>• Deletion: Request deletion of your personal information</Text>
+          <Text style={styles.bulletPoint}>• Portability: Request a copy of your data in a portable format</Text>
+          <Text style={styles.bulletPoint}>• Opt-out: Unsubscribe from marketing communications</Text>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>12. European Privacy Rights (GDPR)</Text>
-          <Text style={styles.text}>
-            If you are in the European Economic Area (EEA), you have additional rights under the General Data Protection Regulation (GDPR):
+          <Text style={styles.sectionTitle}>8. Children's Privacy</Text>
+          <Text style={styles.paragraph}>
+            Our service is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.
           </Text>
-          <Text style={styles.bulletPoint}>• Right to access your personal data</Text>
-          <Text style={styles.bulletPoint}>• Right to rectification of inaccurate data</Text>
-          <Text style={styles.bulletPoint}>• Right to erasure ("right to be forgotten")</Text>
-          <Text style={styles.bulletPoint}>• Right to restrict processing</Text>
-          <Text style={styles.bulletPoint}>• Right to data portability</Text>
-          <Text style={styles.bulletPoint}>• Right to object to processing</Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>13. Contact Us</Text>
-          <Text style={styles.text}>
-            If you have questions about this Privacy Policy or our privacy practices, contact us:
+          <Text style={styles.sectionTitle}>9. International Data Transfers</Text>
+          <Text style={styles.paragraph}>
+            Your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place to protect your information in accordance with applicable data protection laws.
+          </Text>
+
+          <Text style={styles.sectionTitle}>10. Data Retention</Text>
+          <Text style={styles.paragraph}>
+            We retain your personal information only as long as necessary to fulfill the purposes outlined in this privacy policy, unless a longer retention period is required or permitted by law.
+          </Text>
+
+          <Text style={styles.sectionTitle}>11. Changes to This Privacy Policy</Text>
+          <Text style={styles.paragraph}>
+            We may update this privacy policy from time to time. We will notify you of any changes by posting the new privacy policy on this page and updating the "Last updated" date. Your continued use of our service after any changes constitutes acceptance of the new privacy policy.
+          </Text>
+
+          <Text style={styles.sectionTitle}>12. Contact Us</Text>
+          <Text style={styles.paragraph}>
+            If you have any questions about this privacy policy or our privacy practices, please contact us:
           </Text>
           <Text style={styles.bulletPoint}>• Email: privacy@aimusicpromptr.com</Text>
+          <Text style={styles.bulletPoint}>• Support: support@aimusicpromptr.com</Text>
           <Text style={styles.bulletPoint}>• Website: https://aimusicpromptr.com/contact</Text>
-          <Text style={styles.bulletPoint}>• Address: [Your business address]</Text>
-        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>14. Changes to This Policy</Text>
-          <Text style={styles.text}>
-            We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. 
-            We will notify you of material changes by posting the updated policy on our website and updating the "Last updated" date. 
-            Continued use of our service after changes constitutes acceptance of the updated policy.
-          </Text>
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              This privacy policy is designed to comply with GDPR, CCPA, and other applicable privacy laws. 
+              We are committed to protecting your privacy and handling your data responsibly.
+            </Text>
+          </View>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
-const createStyles = (colors: any) => StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: '#1a1a1a',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
+    padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    backgroundColor: colors.surface,
+    borderBottomColor: '#333333',
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: 'bold',
-    color: colors.text,
+    color: '#ffffff',
   },
   closeButton: {
     padding: 8,
+    backgroundColor: '#333333',
+    borderRadius: 20,
+  },
+  scrollView: {
+    flex: 1,
   },
   content: {
-    flex: 1,
-    padding: 16,
+    padding: 20,
   },
   lastUpdated: {
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 14,
+    color: '#888888',
     marginBottom: 24,
     fontStyle: 'italic',
   },
-  section: {
-    marginBottom: 24,
-  },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: colors.text,
+    color: '#4CAF50',
+    marginTop: 24,
+    marginBottom: 12,
+  },
+  subTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+    marginTop: 16,
     marginBottom: 8,
   },
-  text: {
+  paragraph: {
     fontSize: 14,
-    color: colors.text,
+    color: '#cccccc',
     lineHeight: 20,
-    marginBottom: 8,
+    marginBottom: 12,
   },
   bulletPoint: {
     fontSize: 14,
-    color: colors.text,
+    color: '#cccccc',
     lineHeight: 20,
-    marginBottom: 4,
+    marginBottom: 6,
     marginLeft: 8,
   },
-  bold: {
-    fontWeight: 'bold',
+  footer: {
+    backgroundColor: '#2a2a2a',
+    padding: 16,
+    borderRadius: 8,
+    marginTop: 24,
+    marginBottom: 40,
+  },
+  footerText: {
+    fontSize: 12,
+    color: '#888888',
+    lineHeight: 18,
+    textAlign: 'center',
   },
 });
