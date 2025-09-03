@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BasicProvider, useBasic } from '@basictech/expo';
 import { schema } from './basic.config';
 import PromptFormScreen from './screens/PromptFormScreen';
@@ -271,50 +271,52 @@ function AppContent() {
           'prompt engineering music'
         ]}
       />
-      <View style={styles.appContainer}>
-        {/* App Header */}
-        <View style={styles.appHeader}>
-          <View style={styles.titleContainer}>
-            <IconFallback name="music-note" size={24} color="#4CAF50" />
-            <Text style={styles.appTitle}>AI Music Prompter</Text>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.appContainer}>
+          {/* App Header */}
+          <View style={styles.appHeader}>
+            <View style={styles.titleContainer}>
+              <IconFallback name="music-note" size={24} color="#4CAF50" />
+              <Text style={styles.appTitle}>AI Music Prompter</Text>
+            </View>
+          </View>
+
+          {/* Navigation Bar */}
+          <View style={styles.navbar}>
+
+            {/* Support Button - Thin Rectangle Centered */}
+            <TouchableOpacity 
+              style={styles.supportButton}
+              onPress={() => setShowModal('support')}
+            >
+              <Text style={styles.supportButtonText}>HELP</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Screen Content */}
+          <View style={styles.screenContainer}>
+            {renderScreen()}
+          </View>
+
+          {/* Modal Overlay */}
+          {showModal && (
+            <View style={styles.modalOverlay}>
+              {renderModal()}
+            </View>
+          )}
+
+          {/* Floating Action Buttons */}
+          <View style={styles.fabContainer}>
+            {/* Support Button - Bottom Right Corner */}
+            <TouchableOpacity 
+              style={styles.supportButton}
+              onPress={() => setShowModal('support')}
+            >
+              <Text style={styles.supportButtonText}>HELP</Text>
+            </TouchableOpacity>
           </View>
         </View>
-
-        {/* Navigation Bar */}
-        <View style={styles.navbar}>
-
-          {/* Support Button - Thin Rectangle Centered */}
-          <TouchableOpacity 
-            style={styles.supportButton}
-            onPress={() => setShowModal('support')}
-          >
-            <Text style={styles.supportButtonText}>HELP</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Screen Content */}
-        <View style={styles.screenContainer}>
-          {renderScreen()}
-        </View>
-
-        {/* Modal Overlay */}
-        {showModal && (
-          <View style={styles.modalOverlay}>
-            {renderModal()}
-          </View>
-        )}
-
-        {/* Floating Action Buttons */}
-        <View style={styles.fabContainer}>
-          {/* Support Button - Thin Rectangle Centered */}
-          <TouchableOpacity 
-            style={styles.supportButton}
-            onPress={() => setShowModal('support')}
-          >
-            <Text style={styles.supportButtonText}>HELP</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+      </SafeAreaView>
     </>
   );
 }
@@ -341,6 +343,10 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#1a1a1a',
+  },
   container: {
     flex: 1,
     justifyContent: 'center',
@@ -473,7 +479,7 @@ const styles = StyleSheet.create({
   },
   fabContainer: {
     position: 'absolute',
-    bottom: 20,
+    bottom: 30,
     right: 20,
     zIndex: 999,
   },
@@ -494,14 +500,12 @@ const styles = StyleSheet.create({
   },
   supportFab: {
     backgroundColor: '#4CAF50',
-    bottom: 20,
-    right: 20,
   },
   supportButton: {
     backgroundColor: '#4CAF50',
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 25,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 20,
     elevation: 4,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -510,7 +514,7 @@ const styles = StyleSheet.create({
   },
   supportButtonText: {
     color: '#ffffff',
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: 'bold',
     textAlign: 'center',
   },
