@@ -31,13 +31,6 @@ export default function AppMenu({
       color: '#4CAF50'
     },
     {
-      icon: 'help',
-      title: 'Support Center',
-      description: 'Get help with AI Music Prompter',
-      onPress: onShowSupport,
-      color: '#2196F3'
-    },
-    {
       icon: 'info',
       title: 'About & Contact',
       description: 'Learn about us and get in touch',
@@ -107,12 +100,12 @@ export default function AppMenu({
           <TouchableOpacity 
             style={styles.quickContactButton}
             onPress={() => {
-              onShowSupport?.();
+              onShowAbout?.();
               onClose?.();
             }}
           >
             <IconFallback name="email" size={16} color="#ffffff" />
-            <Text style={styles.quickContactText}>Contact Support</Text>
+            <Text style={styles.quickContactText}>Contact Us</Text>
           </TouchableOpacity>
         </View>
 
