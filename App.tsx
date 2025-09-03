@@ -386,7 +386,7 @@ function AppContent() {
             style={[styles.fab, styles.supportFab]}
             onPress={() => setShowModal('support')}
           >
-            <IconFallback name="help" size={24} color="#ffffff" />
+            <Text style={styles.fabText}>HELP</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -550,5 +550,13 @@ const styles = StyleSheet.create({
   },
   supportFab: {
     backgroundColor: '#4CAF50',
+    bottom: 20,
+    right: 20,
   },
+  fabText: {
+    color: '#ffffff',
+    fontSize: 12,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  }
 });
