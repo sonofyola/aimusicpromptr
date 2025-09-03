@@ -222,7 +222,7 @@ export default function PromptFormScreen({ onNavigateToSubscription, onNavigateT
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <View style={styles.titleContainer}>
@@ -501,6 +501,7 @@ const styles = StyleSheet.create({
   },
   header: {
     padding: 20,
+    paddingTop: 20,
     alignItems: 'center',
   },
   titleContainer: {
