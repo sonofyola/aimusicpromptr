@@ -558,7 +558,7 @@ const styles = StyleSheet.create({
   },
   fabContainer: {
     position: 'absolute',
-    bottom: 120,
+    bottom: 200,
     left: 0,
     right: 0,
     alignItems: 'center',
