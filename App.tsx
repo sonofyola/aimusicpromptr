@@ -272,101 +272,15 @@ function AppContent() {
         ]}
       />
       <View style={styles.appContainer}>
-        {/* Debug Info */}
-        <View style={{ padding: 10, backgroundColor: '#333', borderBottomWidth: 1, borderBottomColor: '#555' }}>
-          <Text style={{ color: '#fff', fontSize: 12 }}>
-            Debug: User: {user?.email || 'No email'} | Signed In: {isSignedIn ? 'Yes' : 'No'}
-          </Text>
-        </View>
-
         {/* Navigation Bar */}
         <View style={styles.navbar}>
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'prompt' && styles.activeNavButton]}
-            onPress={() => {
-              console.log('Prompter button pressed, forcing refresh');
-              // Force a refresh of the prompt screen even if already active
-              setCurrentScreen('history');
-              setTimeout(() => setCurrentScreen('prompt'), 50);
-            }}
-            activeOpacity={0.7}
-          >
-            <View style={styles.navButtonContent}>
-              <IconFallback name="music-note" size={12} color={currentScreen === 'prompt' ? '#ffffff' : '#cccccc'} />
-              <Text style={[styles.navButtonText, currentScreen === 'prompt' && styles.activeNavButtonText]}>
-                Prompter
-              </Text>
-            </View>
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'history' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('history')}
-          >
-            <View style={styles.navButtonContent}>
-              <IconFallback name="history" size={12} color={currentScreen === 'history' ? '#ffffff' : '#cccccc'} />
-              <Text style={[styles.navButtonText, currentScreen === 'history' && styles.activeNavButtonText]}>
-                History
-              </Text>
-            </View>
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'blog' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('blog')}
-          >
-            <View style={styles.navButtonContent}>
-              <IconFallback name="menu" size={12} color={currentScreen === 'blog' ? '#ffffff' : '#cccccc'} />
-              <Text style={[styles.navButtonText, currentScreen === 'blog' && styles.activeNavButtonText]}>
-                Blog
-              </Text>
-            </View>
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'subscription' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('subscription')}
-          >
-            <View style={styles.navButtonContent}>
-              <IconFallback name="star" size={12} color={currentScreen === 'subscription' ? '#ffffff' : '#cccccc'} />
-              <Text style={[styles.navButtonText, currentScreen === 'subscription' && styles.activeNavButtonText]}>
-                Pro
-              </Text>
-            </View>
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.navButton, currentScreen === 'debug' && styles.activeNavButton]}
-            onPress={() => setCurrentScreen('debug')}
-          >
-            <View style={styles.navButtonContent}>
-              <IconFallback name="search" size={12} color={currentScreen === 'debug' ? '#ffffff' : '#cccccc'} />
-              <Text style={[styles.navButtonText, currentScreen === 'debug' && styles.activeNavButtonText]}>
-                Debug
-              </Text>
-            </View>
-          </TouchableOpacity>
-          
-          {isAdmin && (
-            <TouchableOpacity 
-              style={[styles.navButton, currentScreen === 'admin' && styles.activeNavButton]}
-              onPress={() => setCurrentScreen('admin')}
-            >
-              <View style={styles.navButtonContent}>
-                <IconFallback name="settings" size={12} color={currentScreen === 'admin' ? '#ffffff' : '#cccccc'} />
-                <Text style={[styles.navButtonText, currentScreen === 'admin' && styles.activeNavButtonText]}>
-                  Admin
-                </Text>
-              </View>
-            </TouchableOpacity>
-          )}
 
-          {/* Logout Button */}
+          {/* Support Button - Thin Rectangle Centered */}
           <TouchableOpacity 
-            style={styles.logoutButton}
-            onPress={handleLogout}
+            style={styles.supportButton}
+            onPress={() => setShowModal('support')}
           >
-            <IconFallback name="logout" size={14} color="#ffffff" />
+            <Text style={styles.supportButtonText}>HELP</Text>
           </TouchableOpacity>
         </View>
 
