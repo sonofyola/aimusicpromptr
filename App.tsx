@@ -386,7 +386,7 @@ function AppContent() {
             style={[styles.fab, styles.supportFab]}
             onPress={() => setShowModal('support')}
           >
-            <IconFallback name="help" size={24} color="#ffffff" />
+            <IconFallback name="headset" size={24} color="#ffffff" />
           </TouchableOpacity>
         </View>
       </View>
