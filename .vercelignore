@@ -1,0 +1,23 @@
+# Source files that shouldn't be served
+index.ts
+App.tsx
+app/
+components/
+screens/
+utils/
+contexts/
+assets/
+polyfills/
+polyfills.js
+constants-polyfill.js
+*.config.js
+*.config.ts
+babel.config.*
+metro.config.*
+tsconfig.json
+package.json
+yarn.lock
+node_modules/
+.expo/
+.git/
+*.md

@@ -1,0 +1,90 @@
+{
+  "expo": {
+    "name": "AI Music Promptr",
+    "slug": "user-app-f9ba5f44",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png",
+    "userInterfaceStyle": "automatic",
+    "description": "AI Music Prompter generates professional AI music prompts for Suno AI, Udio, Riffusion, MusicGen and other AI music tools. Create detailed prompts with genre, mood, instruments, and advanced parameters. Free daily generations with premium unlimited access.",
+    "splash": {
+      "image": "./assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a1a"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.kiki.userapp.f9ba5f44",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "background-fetch",
+          "background-processing"
+        ],
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        },
+        "CFBundleDisplayName": "AI Music Prompter",
+        "CFBundleName": "AI Music Prompter"
+      }
+    },
+    "android": {
+      "package": "dev.kiki.userapp.pjlkfpee",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png",
+        "backgroundColor": "#1a1a1a"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/images/FINAL_LOGO_AI_MUSIC_PROMPTR.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "AI Music Prompter",
+      "shortName": "AI Prompter",
+      "description": "Professional AI music prompt generator for Suno AI, Udio, Riffusion, MusicGen and other AI music tools",
+      "themeColor": "#6366f1",
+      "backgroundColor": "#ffffff",
+      "startUrl": "/",
+      "display": "standalone",
+      "orientation": "portrait-primary",
+      "scope": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "categories": [
+        "music",
+        "productivity",
+        "entertainment"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": false
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id"
+      }
+    },
+    "scheme": "aimusicpromptr",
+    "privacy": "public",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "experiments": {
+      "tsconfigPaths": true,
+      "typedRoutes": false
+    }
+  }
+}
